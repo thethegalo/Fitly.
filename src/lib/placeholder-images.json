@@ -63,19 +63,19 @@
     {
       "id": "body-ecto-male",
       "description": "Ectomorph male body type",
-      "imageUrl": "https://picsum.photos/seed/ecto-male/400/300",
+      "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/cmnbokglz000f04jr9tz0nttk/blocks/wyca5czkxi0lsqkflwklllpo?v=1774784974671",
       "imageHint": "skinny man"
     },
     {
       "id": "body-meso-male",
       "description": "Mesomorph male body type",
-      "imageUrl": "https://picsum.photos/seed/meso-male/400/300",
+      "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/cmnbokglz000f04jr9tz0nttk/blocks/sf80fon3jglcq8z482326u9w?v=1774784983138",
       "imageHint": "athletic man"
     },
     {
       "id": "body-endo-male",
       "description": "Endomorph male body type",
-      "imageUrl": "https://picsum.photos/seed/endo-male/400/300",
+      "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/cmnbokglz000f04jr9tz0nttk/blocks/y41f9d5ccbckpksldjs38rj1?v=1774784991046",
       "imageHint": "heavy man"
     },
     {

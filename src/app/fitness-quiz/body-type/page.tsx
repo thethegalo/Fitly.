@@ -95,20 +95,26 @@ export default function BodyTypeSelectionPage() {
               <button
                 key={type.id}
                 onClick={() => handleSelectBodyType(type.id)}
-                className="w-full bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md active:scale-[0.98] transition-all flex items-center justify-between text-left group h-32"
+                className="w-full bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-md active:scale-[0.98] transition-all flex items-center justify-between text-left group h-36"
               >
-                <span className="pl-6 text-lg font-bold text-gray-800">
+                <span className="pl-8 text-xl font-bold text-gray-800">
                   {type.label}
                 </span>
-                <div className="relative w-40 h-full shrink-0">
-                  <Image
-                    src={imageData?.imageUrl || "https://picsum.photos/seed/body/400/300"}
-                    alt={type.label}
-                    fill
-                    className="object-contain object-right py-2 px-2 transition-transform group-hover:scale-105"
-                    data-ai-hint={imageData?.imageHint || "fitness body"}
-                    unoptimized
-                  />
+                <div className="relative w-44 h-full shrink-0">
+                  {imageData?.imageUrl ? (
+                    <Image
+                      src={imageData.imageUrl}
+                      alt={type.label}
+                      fill
+                      className="object-contain object-right py-2 px-2 transition-transform group-hover:scale-105"
+                      data-ai-hint={imageData.imageHint}
+                      unoptimized
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-gray-100 flex items-center justify-center">
+                      <span className="text-[10px] text-gray-400">Carregando...</span>
+                    </div>
+                  )}
                 </div>
               </button>
             );
