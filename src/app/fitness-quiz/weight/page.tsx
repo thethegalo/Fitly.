@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -42,7 +41,7 @@ export default function WeightSelectionPage() {
           <ArrowLeft className="w-5 h-5 text-gray-600" />
         </button>
         <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2">
-          Fitify.
+          Flivy.
         </h1>
         <div className="w-10" />
       </header>
@@ -54,7 +53,6 @@ export default function WeightSelectionPage() {
         </h2>
 
         <div className="w-full max-w-md flex flex-col items-center">
-          {/* Weight Input Container */}
           <div className="w-full border border-gray-300 rounded-xl p-4 mb-6 flex items-center justify-center relative bg-white">
             <div className="flex items-center gap-1">
               <input
@@ -64,13 +62,13 @@ export default function WeightSelectionPage() {
                 placeholder="0"
                 className="text-4xl font-bold text-center outline-none bg-transparent w-32 placeholder:text-gray-200"
                 autoFocus
+                inputMode="decimal"
               />
               <div className="w-[2px] h-8 bg-gray-200 mx-2" />
               <span className="text-sm font-bold text-gray-400 uppercase">{unit}</span>
             </div>
           </div>
 
-          {/* Unit Toggle */}
           <div className="bg-gray-50 p-1 rounded-full flex items-center gap-1 border border-gray-100">
             <button
               onClick={() => setUnit("kg")}
@@ -97,7 +95,6 @@ export default function WeightSelectionPage() {
           )}
         </div>
 
-        {/* Footer Button */}
         <div className="mt-auto w-full max-w-md pb-12">
           <Button 
             onClick={handleContinue}

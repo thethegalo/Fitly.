@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -38,7 +37,7 @@ export default function AgeSelectionPage() {
           <ArrowLeft className="w-5 h-5 text-gray-600" />
         </button>
         <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2">
-          Fitify.
+          Flivy.
         </h1>
         <div className="w-10" />
       </header>
@@ -58,6 +57,7 @@ export default function AgeSelectionPage() {
               placeholder="0"
               className="text-5xl font-bold text-center w-full outline-none bg-transparent placeholder:text-gray-200"
               autoFocus
+              inputMode="numeric"
             />
           </div>
           <span className="text-sm font-bold text-black uppercase tracking-[0.2em]">

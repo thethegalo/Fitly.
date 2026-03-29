@@ -13,7 +13,7 @@ export default function Home() {
     <div className="min-h-screen bg-[#f4f4f4] flex flex-col items-center py-8 px-4 font-['Montserrat']">
       {/* Logo */}
       <header className="mb-12">
-        <h1 className="text-4xl font-[900] tracking-tighter">Fitify.</h1>
+        <h1 className="text-4xl font-[900] tracking-tighter">Flivy.</h1>
       </header>
 
       {/* Hero Section */}

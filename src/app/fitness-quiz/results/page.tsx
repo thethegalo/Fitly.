@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
@@ -57,11 +56,9 @@ export default function ResultsPage() {
           <ArrowLeft className="w-5 h-5 text-gray-600" />
         </button>
         <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2">
-          Fitify.
+          Flivy.
         </h1>
-        <div className="w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center text-xs font-bold text-gray-400">
-          a
-        </div>
+        <div className="w-10" />
       </header>
 
       {/* Main Content */}
@@ -70,74 +67,26 @@ export default function ResultsPage() {
           O seu Plano está pronto
         </h2>
 
-        {/* Results Summary and Image Container */}
         <div className="flex justify-between items-start relative min-h-[500px]">
           {/* Summary Items */}
           <div className="space-y-6 z-10 w-1/2">
-            {/* Goal */}
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-[#007bff] rounded-full flex items-center justify-center text-white shrink-0 shadow-lg shadow-blue-100">
-                <Target className="w-6 h-6" />
+            {[
+              { icon: Target, label: goalLabels[goalId], sub: "Objetivo" },
+              { icon: Calendar, label: planDuration[commitment], sub: "Duração" },
+              { icon: Timer, label: durationLabels[durationId], sub: "Exercício" },
+              { icon: Dumbbell, label: levelLabels[levelId], sub: "Nível" },
+              { icon: Scale, label: `${weight} kg`, sub: "Desejado" },
+            ].map((item, i) => (
+              <div key={i} className="flex items-center gap-3">
+                <div className="w-10 h-10 bg-[#007bff] rounded-full flex items-center justify-center text-white shrink-0 shadow-lg shadow-blue-100">
+                  <item.icon className="w-5 h-5" />
+                </div>
+                <div>
+                  <p className="text-sm font-bold text-black leading-tight">{item.label}</p>
+                  <p className="text-[10px] font-medium text-gray-400">{item.sub}</p>
+                </div>
               </div>
-              <div>
-                <p className="text-[17px] font-bold text-black leading-tight">
-                  {goalLabels[goalId]}
-                </p>
-                <p className="text-sm font-medium text-gray-400">Objetivo</p>
-              </div>
-            </div>
-
-            {/* Duration */}
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-[#007bff] rounded-full flex items-center justify-center text-white shrink-0 shadow-lg shadow-blue-100">
-                <Calendar className="w-6 h-6" />
-              </div>
-              <div>
-                <p className="text-[17px] font-bold text-black leading-tight">
-                  {planDuration[commitment]}
-                </p>
-                <p className="text-sm font-medium text-gray-400">Duração</p>
-              </div>
-            </div>
-
-            {/* Exercise Duration */}
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-[#007bff] rounded-full flex items-center justify-center text-white shrink-0 shadow-lg shadow-blue-100">
-                <Timer className="w-6 h-6" />
-              </div>
-              <div>
-                <p className="text-[17px] font-bold text-black leading-tight">
-                  {durationLabels[durationId]}
-                </p>
-                <p className="text-sm font-medium text-gray-400">Duração do Exercício</p>
-              </div>
-            </div>
-
-            {/* Level */}
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-[#007bff] rounded-full flex items-center justify-center text-white shrink-0 shadow-lg shadow-blue-100">
-                <Dumbbell className="w-6 h-6" />
-              </div>
-              <div>
-                <p className="text-[17px] font-bold text-black leading-tight">
-                  {levelLabels[levelId]}
-                </p>
-                <p className="text-sm font-medium text-gray-400">Nível</p>
-              </div>
-            </div>
-
-            {/* Desired Weight */}
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-[#007bff] rounded-full flex items-center justify-center text-white shrink-0 shadow-lg shadow-blue-100">
-                <Scale className="w-6 h-6" />
-              </div>
-              <div>
-                <p className="text-[17px] font-bold text-black leading-tight">
-                  {weight} kg
-                </p>
-                <p className="text-sm font-medium text-gray-400">Peso Desejado</p>
-              </div>
-            </div>
+            ))}
           </div>
 
           {/* Athlete Image */}

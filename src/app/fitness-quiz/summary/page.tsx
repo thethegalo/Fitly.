@@ -22,7 +22,6 @@ export default function SummaryPage() {
     "get-fit": "entrar em forma"
   }[goal] || "atingir seus objetivos";
 
-  // Usando o número específico da imagem para o contexto feminino
   const helperCount = isMale ? "2.136.539" : "2.510.592";
 
   const imageId = isMale ? "summary-male" : "summary-female";
@@ -33,8 +32,8 @@ export default function SummaryPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white flex flex-col font-['Montserrat']">
-      {/* Progress Bar - Very early stage as seen in image */}
+    <div className="min-h-screen bg-white flex flex-col font-['Montserrat'] overflow-x-hidden">
+      {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
         <div className="w-[5%] h-full bg-[#007bff]" />
       </div>
@@ -48,7 +47,7 @@ export default function SummaryPage() {
           <ArrowLeft className="w-5 h-5 text-gray-600" />
         </button>
         <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2">
-          Fitify.
+          Flivy.
         </h1>
         <div className="w-10" />
       </header>
