@@ -1,3 +1,196 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "female-athlete",
+      "description": "Female fitness athlete portrait",
+      "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/cmnbokglz000f04jr9tz0nttk/blocks/f2llcv5ucu1nqi4cpyzrz6q5?v=1774784145849",
+      "imageHint": "fitness woman"
+    },
+    {
+      "id": "male-athlete",
+      "description": "Male fitness athlete portrait",
+      "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/cmnbokglz000f04jr9tz0nttk/blocks/wolgzc6g8bv2km814as78cyr?v=1774784119513",
+      "imageHint": "fitness man"
+    },
+    {
+      "id": "goal-muscle-male",
+      "description": "Male athlete gaining muscle",
+      "imageUrl": "https://picsum.photos/seed/muscle-male/600/400",
+      "imageHint": "man muscles"
+    },
+    {
+      "id": "goal-muscle-female",
+      "description": "Female athlete gaining muscle",
+      "imageUrl": "https://picsum.photos/seed/muscle-female/600/400",
+      "imageHint": "woman muscles"
+    },
+    {
+      "id": "goal-lose-weight-male",
+      "description": "Male athlete losing weight",
+      "imageUrl": "https://picsum.photos/seed/weightloss-male/600/400",
+      "imageHint": "man weightloss"
+    },
+    {
+      "id": "goal-lose-weight-female",
+      "description": "Female athlete losing weight",
+      "imageUrl": "https://picsum.photos/seed/weightloss-female/600/400",
+      "imageHint": "woman weightloss"
+    },
+    {
+      "id": "goal-fit-male",
+      "description": "Male athlete getting fit",
+      "imageUrl": "https://picsum.photos/seed/fit-male/600/400",
+      "imageHint": "man fitness"
+    },
+    {
+      "id": "goal-fit-female",
+      "description": "Female athlete getting fit",
+      "imageUrl": "https://picsum.photos/seed/fit-female/600/400",
+      "imageHint": "woman fitness"
+    },
+    {
+      "id": "summary-male",
+      "description": "Motivational male athlete",
+      "imageUrl": "https://picsum.photos/seed/summary-male/600/400",
+      "imageHint": "man workout"
+    },
+    {
+      "id": "summary-female",
+      "description": "Motivational female athlete",
+      "imageUrl": "https://picsum.photos/seed/summary-female/600/400",
+      "imageHint": "woman workout"
+    },
+    {
+      "id": "body-ecto-male",
+      "description": "Ectomorph male body type",
+      "imageUrl": "https://picsum.photos/seed/ecto-male/400/300",
+      "imageHint": "skinny man"
+    },
+    {
+      "id": "body-meso-male",
+      "description": "Mesomorph male body type",
+      "imageUrl": "https://picsum.photos/seed/meso-male/400/300",
+      "imageHint": "athletic man"
+    },
+    {
+      "id": "body-endo-male",
+      "description": "Endomorph male body type",
+      "imageUrl": "https://picsum.photos/seed/endo-male/400/300",
+      "imageHint": "heavy man"
+    },
+    {
+      "id": "body-hourglass-female",
+      "description": "Hourglass female body type",
+      "imageUrl": "https://picsum.photos/seed/hourglass-f/400/300",
+      "imageHint": "hourglass woman"
+    },
+    {
+      "id": "body-rectangle-female",
+      "description": "Rectangle female body type",
+      "imageUrl": "https://picsum.photos/seed/rect-f/400/300",
+      "imageHint": "rectangle woman"
+    },
+    {
+      "id": "body-pear-female",
+      "description": "Pear female body type",
+      "imageUrl": "https://picsum.photos/seed/pear-f/400/300",
+      "imageHint": "pear woman"
+    },
+    {
+      "id": "body-round-female",
+      "description": "Round female body type",
+      "imageUrl": "https://picsum.photos/seed/round-f/400/300",
+      "imageHint": "round woman"
+    },
+    {
+      "id": "dream-thin-female",
+      "description": "Thin dream female body",
+      "imageUrl": "https://picsum.photos/seed/dream-thin-f/400/300",
+      "imageHint": "thin body"
+    },
+    {
+      "id": "dream-toned-female",
+      "description": "Toned dream female body",
+      "imageUrl": "https://picsum.photos/seed/dream-toned-f/400/300",
+      "imageHint": "toned body"
+    },
+    {
+      "id": "dream-curvy-female",
+      "description": "Curvy dream female body",
+      "imageUrl": "https://picsum.photos/seed/dream-curvy-f/400/300",
+      "imageHint": "curvy body"
+    },
+    {
+      "id": "dream-atl-male",
+      "description": "Athletic dream male body",
+      "imageUrl": "https://picsum.photos/seed/dream-atl-m/400/300",
+      "imageHint": "athletic man"
+    },
+    {
+      "id": "dream-equi-male",
+      "description": "Balanced dream male body",
+      "imageUrl": "https://picsum.photos/seed/dream-equi-m/400/300",
+      "imageHint": "muscular man"
+    },
+    {
+      "id": "dream-forte-male",
+      "description": "Strong dream male body",
+      "imageUrl": "https://picsum.photos/seed/dream-forte-m/400/300",
+      "imageHint": "bodybuilder"
+    },
+    {
+      "id": "knee-pain-info",
+      "description": "Person with knee pain",
+      "imageUrl": "https://picsum.photos/seed/knee-restriction/600/400",
+      "imageHint": "knee pain"
+    },
+    {
+      "id": "celebration-plan",
+      "description": "Celebration with balloons and people",
+      "imageUrl": "https://picsum.photos/seed/celeb/600/400",
+      "imageHint": "celebration people"
+    },
+    {
+      "id": "result-athlete-male",
+      "description": "Fit male athlete for results page",
+      "imageUrl": "https://picsum.photos/seed/res-male/500/800",
+      "imageHint": "fitness man"
+    },
+    {
+      "id": "result-athlete-female",
+      "description": "Fit female athlete for results page",
+      "imageUrl": "https://picsum.photos/seed/res-female/500/800",
+      "imageHint": "fitness woman"
+    },
+    {
+      "id": "checkout-now-female",
+      "description": "Current body female",
+      "imageUrl": "https://picsum.photos/seed/now-f/400/600",
+      "imageHint": "sad woman"
+    },
+    {
+      "id": "checkout-goal-female",
+      "description": "Goal body female",
+      "imageUrl": "https://picsum.photos/seed/goal-f/400/600",
+      "imageHint": "happy woman"
+    },
+    {
+      "id": "checkout-now-male",
+      "description": "Current body male",
+      "imageUrl": "https://picsum.photos/seed/now-m/400/600",
+      "imageHint": "sad man"
+    },
+    {
+      "id": "checkout-goal-male",
+      "description": "Goal body male",
+      "imageUrl": "https://picsum.photos/seed/goal-m/400/600",
+      "imageHint": "happy man"
+    },
+    {
+      "id": "guarantee-badge",
+      "description": "Money back guarantee badge",
+      "imageUrl": "https://picsum.photos/seed/badge/200/200",
+      "imageHint": "guarantee badge"
+    }
+  ]
 }

@@ -37,13 +37,16 @@ export default function Home() {
           <Link href="/fitness-quiz/age?gender=female" className="group">
             <div className="bg-[#007bff] rounded-[3rem] overflow-hidden shadow-[0_20px_40px_rgba(0,123,255,0.1)] transition-all duration-300 hover:scale-[1.02]">
               <div className="aspect-[4/5] relative bg-gray-100">
-                <Image
-                  src={femaleImage?.imageUrl || "https://picsum.photos/seed/female/600/800"}
-                  alt="Feminino"
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  priority
-                />
+                {femaleImage?.imageUrl && (
+                  <Image
+                    src={femaleImage.imageUrl}
+                    alt="Feminino"
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    priority
+                    unoptimized
+                  />
+                )}
               </div>
               <div className="p-6 px-8 flex items-center justify-between text-white font-[900]">
                 <span className="text-2xl">Feminino</span>
@@ -58,13 +61,16 @@ export default function Home() {
           <Link href="/fitness-quiz/age?gender=male" className="group">
             <div className="bg-[#007bff] rounded-[3rem] overflow-hidden shadow-[0_20px_40px_rgba(0,123,255,0.1)] transition-all duration-300 hover:scale-[1.02]">
               <div className="aspect-[4/5] relative bg-gray-100">
-                <Image
-                  src={maleImage?.imageUrl || "https://picsum.photos/seed/male/600/800"}
-                  alt="Masculino"
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  priority
-                />
+                {maleImage?.imageUrl && (
+                  <Image
+                    src={maleImage.imageUrl}
+                    alt="Masculino"
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    priority
+                    unoptimized
+                  />
+                )}
               </div>
               <div className="p-6 px-8 flex items-center justify-between text-white font-[900]">
                 <span className="text-2xl">Masculino</span>
