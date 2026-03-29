@@ -30,15 +30,14 @@ export default function BadHabitsPage() {
   const handleContinue = () => {
     const params = new URLSearchParams(searchParams);
     params.set("badHabits", selectedHabits.join(","));
-    // Próxima etapa (ex: calculando resultados ou última pergunta)
-    router.push(`/fitness-quiz/calculating?${params.toString()}`);
+    router.push(`/fitness-quiz/sleep?${params.toString()}`);
   };
 
   return (
     <div className="min-h-screen bg-[#f8f9fa] flex flex-col font-['Montserrat']">
       {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
-        <div className="w-[100%] h-full bg-[#007bff]" />
+        <div className="w-[98%] h-full bg-[#007bff]" />
       </div>
 
       {/* Header */}
