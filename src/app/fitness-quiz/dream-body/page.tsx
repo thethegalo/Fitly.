@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
@@ -35,7 +34,7 @@ export default function DreamBodySelectionPage() {
   const handleSelectDreamBody = (dreamId: string) => {
     const params = new URLSearchParams(searchParams);
     params.set("dreamBody", dreamId);
-    router.push(`/fitness-quiz/calculating?${params.toString()}`);
+    router.push(`/fitness-quiz/focus?${params.toString()}`);
   };
 
   return (
