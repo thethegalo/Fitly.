@@ -1,0 +1,17 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "female-athlete",
+      "description": "Female fitness athlete portrait",
+      "imageUrl": "https://picsum.photos/seed/female-fit/600/800",
+      "imageHint": "fitness woman"
+    },
+    {
+      "id": "male-athlete",
+      "description": "Male fitness athlete portrait",
+      "imageUrl": "https://picsum.photos/seed/male-fit/600/800",
+      "imageHint": "fitness man"
+    }
+  ]
+}

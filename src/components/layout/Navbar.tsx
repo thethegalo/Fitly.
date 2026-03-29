@@ -1,9 +1,16 @@
+
 "use client";
 
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Hammer, Library } from "lucide-react";
 
 export function Navbar() {
+  const pathname = usePathname();
+  
+  // Ocultar navbar na landing page para manter o design limpo da imagem
+  if (pathname === "/") return null;
+
   return (
     <nav className="border-b bg-card sticky top-0 z-50">
       <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
