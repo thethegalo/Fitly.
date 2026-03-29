@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -43,7 +44,7 @@ export default function FocusSelectionPage() {
     if (selectedFocus.length > 0) {
       const params = new URLSearchParams(searchParams);
       params.set("focus", selectedFocus.join(","));
-      router.push(`/fitness-quiz/calculating?${params.toString()}`);
+      router.push(`/fitness-quiz/experience?${params.toString()}`);
     }
   };
 
