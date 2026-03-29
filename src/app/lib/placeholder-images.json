@@ -124,19 +124,19 @@
     {
       "id": "dream-atl-male",
       "description": "Athletic dream male body",
-      "imageUrl": "https://picsum.photos/seed/dream-atl-m/400/300",
+      "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/cmnbokglz000f04jr9tz0nttk/blocks/hmvnp7jb764aedjjuwfys3o2?v=1774785255389",
       "imageHint": "athletic man"
     },
     {
       "id": "dream-equi-male",
       "description": "Balanced dream male body",
-      "imageUrl": "https://picsum.photos/seed/dream-equi-m/400/300",
+      "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/cmnbokglz000f04jr9tz0nttk/blocks/qv57efl6hfcu4owu45ldzmqd?v=1774785265558",
       "imageHint": "muscular man"
     },
     {
       "id": "dream-forte-male",
       "description": "Strong dream male body",
-      "imageUrl": "https://picsum.photos/seed/dream-forte-m/400/300",
+      "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/cmnbokglz000f04jr9tz0nttk/blocks/dz7e5ju4vx5adndkkc02x7i8?v=1774785272678",
       "imageHint": "bodybuilder"
     },
     {
@@ -192,6 +192,12 @@
       "description": "Money back guarantee badge",
       "imageUrl": "https://picsum.photos/seed/badge/200/200",
       "imageHint": "guarantee badge"
+    },
+    {
+      "id": "fitness-chart",
+      "description": "Fitness progress chart",
+      "imageUrl": "https://join.gofitify.com/images/pitch/fitness-chart.webp",
+      "imageHint": "fitness chart"
     }
   ]
 }
