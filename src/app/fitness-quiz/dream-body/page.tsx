@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
@@ -10,26 +11,48 @@ export default function DreamBodySelectionPage() {
   const searchParams = useSearchParams();
   const gender = searchParams.get("gender") || "male";
   
-  const dreamBodies = [
+  const femaleDreamBodies = [
+    {
+      id: "good-as-is",
+      label: "O meu tá bom",
+      image: null
+    },
+    {
+      id: "thin",
+      label: "Fino",
+      image: "dream-thin-female"
+    },
+    {
+      id: "toned",
+      label: "Tonificado",
+      image: "dream-toned-female"
+    },
+    {
+      id: "curvy",
+      label: "Curvilíneo",
+      image: "dream-curvy-female"
+    }
+  ];
+
+  const maleDreamBodies = [
     {
       id: "athletic",
       label: "Atlético",
-      maleImage: "dream-atl-male",
-      femaleImage: "dream-atl-female"
+      image: "dream-atl-male"
     },
     {
       id: "balanced",
       label: "Equilibrado",
-      maleImage: "dream-equi-male",
-      femaleImage: "dream-equi-female"
+      image: "dream-equi-male"
     },
     {
       id: "strong",
       label: "Forte",
-      maleImage: "dream-forte-male",
-      femaleImage: "dream-forte-female"
+      image: "dream-forte-male"
     }
   ];
+
+  const dreamBodies = gender === "female" ? femaleDreamBodies : maleDreamBodies;
 
   const handleSelectDreamBody = (dreamId: string) => {
     const params = new URLSearchParams(searchParams);
@@ -39,9 +62,9 @@ export default function DreamBodySelectionPage() {
 
   return (
     <div className="min-h-screen bg-[#f8f9fa] flex flex-col font-['Montserrat']">
-      {/* Progress Bar */}
+      {/* Progress Bar - Adjusted to match the early stage in image */}
       <div className="w-full h-1 bg-gray-100">
-        <div className="w-[90%] h-full bg-[#007bff]" />
+        <div className="w-[15%] h-full bg-[#007bff]" />
       </div>
 
       {/* Header */}
@@ -59,34 +82,37 @@ export default function DreamBodySelectionPage() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col items-center px-6 pt-12">
-        <h2 className="text-[28px] font-[900] mb-12 text-center text-black leading-[1.1] max-w-xs">
+      <main className="flex-1 flex flex-col items-center px-6 pt-10">
+        <h2 className="text-[28px] font-[900] mb-12 text-left w-full max-w-md text-black leading-[1.1]">
           Qual a forma do corpo dos seus sonhos?
         </h2>
 
         <div className="w-full max-w-md space-y-4">
           {dreamBodies.map((body) => {
-            const imageId = gender === "female" ? body.femaleImage : body.maleImage;
-            const imageData = PlaceHolderImages.find(img => img.id === imageId);
+            const imageData = body.image ? PlaceHolderImages.find(img => img.id === body.image) : null;
             
             return (
               <button
                 key={body.id}
                 onClick={() => handleSelectDreamBody(body.id)}
-                className="w-full bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all flex items-center justify-between text-left group h-32"
+                className="w-full bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all flex items-center justify-between text-left group h-[110px]"
               >
                 <span className="pl-6 text-lg font-bold text-gray-800">
                   {body.label}
                 </span>
-                <div className="relative w-44 h-full shrink-0">
-                  <Image
-                    src={imageData?.imageUrl || "https://picsum.photos/seed/dream/400/300"}
-                    alt={body.label}
-                    fill
-                    className="object-contain object-right py-2 transition-transform group-hover:scale-105"
-                    data-ai-hint={imageData?.imageHint || "fitness dream body"}
-                  />
-                </div>
+                {imageData ? (
+                  <div className="relative w-44 h-full shrink-0">
+                    <Image
+                      src={imageData.imageUrl}
+                      alt={body.label}
+                      fill
+                      className="object-contain object-right py-2 transition-transform group-hover:scale-105"
+                      data-ai-hint={imageData.imageHint}
+                    />
+                  </div>
+                ) : (
+                  <div className="w-44 h-full" />
+                )}
               </button>
             );
           })}

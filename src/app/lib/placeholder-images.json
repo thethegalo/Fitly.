@@ -104,6 +104,24 @@
       "imageHint": "round woman"
     },
     {
+      "id": "dream-thin-female",
+      "description": "Thin dream female body",
+      "imageUrl": "https://picsum.photos/seed/dream-thin-f/400/300",
+      "imageHint": "thin body"
+    },
+    {
+      "id": "dream-toned-female",
+      "description": "Toned dream female body",
+      "imageUrl": "https://picsum.photos/seed/dream-toned-f/400/300",
+      "imageHint": "toned body"
+    },
+    {
+      "id": "dream-curvy-female",
+      "description": "Curvy dream female body",
+      "imageUrl": "https://picsum.photos/seed/dream-curvy-f/400/300",
+      "imageHint": "curvy body"
+    },
+    {
       "id": "dream-atl-male",
       "description": "Athletic dream male body",
       "imageUrl": "https://picsum.photos/seed/dream-atl-m/400/300",
@@ -120,24 +138,6 @@
       "description": "Strong dream male body",
       "imageUrl": "https://picsum.photos/seed/dream-forte-m/400/300",
       "imageHint": "bodybuilder"
-    },
-    {
-      "id": "dream-atl-female",
-      "description": "Athletic dream female body",
-      "imageUrl": "https://picsum.photos/seed/dream-atl-f/400/300",
-      "imageHint": "athletic woman"
-    },
-    {
-      "id": "dream-equi-female",
-      "description": "Balanced dream female body",
-      "imageUrl": "https://picsum.photos/seed/dream-equi-f/400/300",
-      "imageHint": "muscular woman"
-    },
-    {
-      "id": "dream-forte-female",
-      "description": "Strong dream female body",
-      "imageUrl": "https://picsum.photos/seed/dream-forte-f/400/300",
-      "imageHint": "fit woman"
     },
     {
       "id": "knee-pain-info",
