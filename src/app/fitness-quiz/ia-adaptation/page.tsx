@@ -10,14 +10,14 @@ export default function IAAdaptationPage() {
   const searchParams = useSearchParams();
 
   const handleContinue = () => {
-    router.push(`/fitness-quiz/calculating?${searchParams.toString()}`);
+    router.push(`/fitness-quiz/knee-pain?${searchParams.toString()}`);
   };
 
   return (
     <div className="min-h-screen bg-white flex flex-col font-['Montserrat']">
       {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
-        <div className="w-full h-full bg-[#007bff]" />
+        <div className="w-[99%] h-full bg-[#007bff]" />
       </div>
 
       {/* Header */}
