@@ -27,13 +27,12 @@ export default function SummaryPage() {
   const imageData = PlaceHolderImages.find(img => img.id === imageId);
 
   const handleContinue = () => {
-    // Próxima etapa seria o plano final ou checkout
-    router.push(`/fitness-quiz/calculating?${searchParams.toString()}`);
+    router.push(`/fitness-quiz/body-type?${searchParams.toString()}`);
   };
 
   return (
     <div className="min-h-screen bg-white flex flex-col font-['Montserrat']">
-      {/* Progress Bar - Reset logic or specific sliver as per image */}
+      {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
         <div className="w-[5%] h-full bg-[#007bff]" />
       </div>

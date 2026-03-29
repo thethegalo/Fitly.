@@ -60,6 +60,42 @@
       "description": "Motivational female athlete",
       "imageUrl": "https://picsum.photos/seed/summary-female/600/400",
       "imageHint": "woman workout"
+    },
+    {
+      "id": "body-ecto-male",
+      "description": "Ectomorph male body type",
+      "imageUrl": "https://picsum.photos/seed/ecto-male/400/300",
+      "imageHint": "skinny man"
+    },
+    {
+      "id": "body-meso-male",
+      "description": "Mesomorph male body type",
+      "imageUrl": "https://picsum.photos/seed/meso-male/400/300",
+      "imageHint": "athletic man"
+    },
+    {
+      "id": "body-endo-male",
+      "description": "Endomorph male body type",
+      "imageUrl": "https://picsum.photos/seed/endo-male/400/300",
+      "imageHint": "heavy man"
+    },
+    {
+      "id": "body-ecto-female",
+      "description": "Ectomorph female body type",
+      "imageUrl": "https://picsum.photos/seed/ecto-female/400/300",
+      "imageHint": "skinny woman"
+    },
+    {
+      "id": "body-meso-female",
+      "description": "Mesomorph female body type",
+      "imageUrl": "https://picsum.photos/seed/meso-female/400/300",
+      "imageHint": "athletic woman"
+    },
+    {
+      "id": "body-endo-female",
+      "description": "Endomorph female body type",
+      "imageUrl": "https://picsum.photos/seed/endo-female/400/300",
+      "imageHint": "heavy woman"
     }
   ]
 }
