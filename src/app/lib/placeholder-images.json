@@ -12,6 +12,24 @@
       "description": "Male fitness athlete portrait",
       "imageUrl": "https://picsum.photos/seed/male-fit/600/800",
       "imageHint": "fitness man"
+    },
+    {
+      "id": "goal-muscle",
+      "description": "Muscular athlete flexing",
+      "imageUrl": "https://picsum.photos/seed/muscle/400/300",
+      "imageHint": "bodybuilder flex"
+    },
+    {
+      "id": "goal-lose-weight",
+      "description": "Weight loss concept",
+      "imageUrl": "https://picsum.photos/seed/weightloss/400/300",
+      "imageHint": "weight loss"
+    },
+    {
+      "id": "goal-fit",
+      "description": "Fit person exercising",
+      "imageUrl": "https://picsum.photos/seed/fitness/400/300",
+      "imageHint": "fit athlete"
     }
   ]
 }

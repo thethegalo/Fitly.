@@ -1,0 +1,94 @@
+
+"use client";
+
+import { useRouter, useSearchParams } from "next/navigation";
+import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import { ArrowLeft } from "lucide-react";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
+
+const goals = [
+  {
+    id: "gain-muscle",
+    label: "Ganhar músculo",
+    imageId: "goal-muscle"
+  },
+  {
+    id: "lose-weight",
+    label: "Perder peso",
+    imageId: "goal-lose-weight"
+  },
+  {
+    id: "get-fit",
+    label: "Entre em forma",
+    imageId: "goal-fit"
+  }
+];
+
+export default function GoalSelectionPage() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  
+  const handleSelectGoal = (goalId: string) => {
+    const params = new URLSearchParams(searchParams);
+    params.set("goal", goalId);
+    // Próxima etapa seria nível de atividade ou resultados
+    router.push(`/fitness-quiz/summary?${params.toString()}`);
+  };
+
+  return (
+    <div className="min-h-screen bg-[#f8f9fa] flex flex-col font-['Montserrat']">
+      {/* Progress Bar */}
+      <div className="w-full h-1 bg-gray-100">
+        <div className="w-[60%] h-full bg-[#007bff]" />
+      </div>
+
+      {/* Header */}
+      <header className="px-4 h-16 flex items-center justify-between bg-white">
+        <button 
+          onClick={() => router.back()}
+          className="w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors"
+        >
+          <ArrowLeft className="w-5 h-5 text-gray-600" />
+        </button>
+        <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2">
+          Fitify.
+        </h1>
+        <div className="w-10" />
+      </header>
+
+      {/* Main Content */}
+      <main className="flex-1 flex flex-col items-center px-6 pt-12">
+        <h2 className="text-3xl font-[900] mb-12 text-center text-black leading-tight">
+          Qual é o seu objetivo?
+        </h2>
+
+        <div className="w-full max-w-md space-y-4">
+          {goals.map((goal) => {
+            const imageData = PlaceHolderImages.find(img => img.id === goal.imageId);
+            return (
+              <button
+                key={goal.id}
+                onClick={() => handleSelectGoal(goal.id)}
+                className="w-full bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all flex items-center justify-between text-left group"
+              >
+                <span className="pl-6 text-lg font-bold text-gray-800">
+                  {goal.label}
+                </span>
+                <div className="relative w-32 h-24 shrink-0">
+                  <Image
+                    src={imageData?.imageUrl || "https://picsum.photos/seed/goal/400/300"}
+                    alt={goal.label}
+                    fill
+                    className="object-cover transition-transform group-hover:scale-105"
+                    data-ai-hint={imageData?.imageHint || "fitness"}
+                  />
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </main>
+    </div>
+  );
+}

@@ -19,7 +19,6 @@ export default function WeightSelectionPage() {
 
   const handleContinue = () => {
     const weightNum = parseFloat(weight);
-    // Validação simples: entre 30kg e 400kg
     if (weightNum >= 30 && weightNum <= 400) {
       router.push(`/fitness-quiz/goal?gender=${gender}&age=${age}&height=${height}&weight=${weightNum}&unit=${unit}`);
     }
