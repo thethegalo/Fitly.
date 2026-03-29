@@ -20,7 +20,12 @@ export default function KneePainPage() {
     if (hasPain && severity) {
       params.set("kneeSeverity", severity);
     }
-    router.push(`/fitness-quiz/calculating?${params.toString()}`);
+
+    if (hasPain) {
+      router.push(`/fitness-quiz/knee-restriction?${params.toString()}`);
+    } else {
+      router.push(`/fitness-quiz/calculating?${params.toString()}`);
+    }
   };
 
   const isComplete = hasPain === false || (hasPain === true && severity !== null);

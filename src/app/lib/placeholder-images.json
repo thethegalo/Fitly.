@@ -132,6 +132,12 @@
       "description": "Strong dream female body",
       "imageUrl": "https://picsum.photos/seed/dream-forte-f/400/300",
       "imageHint": "fit woman"
+    },
+    {
+      "id": "knee-pain-info",
+      "description": "Person with knee pain",
+      "imageUrl": "https://picsum.photos/seed/knee-restriction/600/400",
+      "imageHint": "knee pain"
     }
   ]
 }
