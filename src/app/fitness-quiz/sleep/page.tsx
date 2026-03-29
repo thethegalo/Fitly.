@@ -18,8 +18,7 @@ export default function SleepPage() {
   const handleSelectSleep = (id: string) => {
     const params = new URLSearchParams(searchParams);
     params.set("sleep", id);
-    // Próxima etapa (ex: calculando resultados)
-    router.push(`/fitness-quiz/calculating?${params.toString()}`);
+    router.push(`/fitness-quiz/motivation?${params.toString()}`);
   };
 
   return (
