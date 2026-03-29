@@ -17,7 +17,7 @@ export default function WorkoutDurationPage() {
   const handleSelectDuration = (id: string) => {
     const params = new URLSearchParams(searchParams);
     params.set("workoutDuration", id);
-    router.push(`/fitness-quiz/calculating?${params.toString()}`);
+    router.push(`/fitness-quiz/name?${params.toString()}`);
   };
 
   return (
