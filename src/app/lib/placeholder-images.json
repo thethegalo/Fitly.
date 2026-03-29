@@ -144,6 +144,18 @@
       "description": "Celebration with balloons and people",
       "imageUrl": "https://picsum.photos/seed/celeb/600/400",
       "imageHint": "celebration people"
+    },
+    {
+      "id": "result-athlete-male",
+      "description": "Fit male athlete for results page",
+      "imageUrl": "https://picsum.photos/seed/res-male/500/800",
+      "imageHint": "fitness man"
+    },
+    {
+      "id": "result-athlete-female",
+      "description": "Fit female athlete for results page",
+      "imageUrl": "https://picsum.photos/seed/res-female/500/800",
+      "imageHint": "fitness woman"
     }
   ]
 }
