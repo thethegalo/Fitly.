@@ -31,8 +31,7 @@ export default function MotivationPage() {
   const handleContinue = () => {
     const params = new URLSearchParams(searchParams);
     params.set("motivations", selectedMotivations.join(","));
-    // Agora redireciona para a tela de evento importante
-    router.push(`/fitness-quiz/important-event?${params.toString()}`);
+    router.push(`/fitness-quiz/lifestyle-message?${params.toString()}`);
   };
 
   return (
@@ -51,7 +50,7 @@ export default function MotivationPage() {
           <ArrowLeft className="w-5 h-5 text-gray-600" />
         </button>
         <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2">
-          Fitify.
+          Flivy.
         </h1>
         <div className="w-10" />
       </header>
