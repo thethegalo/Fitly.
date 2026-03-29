@@ -4,7 +4,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Target, Calendar, Timer, Dumbbell } from "lucide-react";
+import { ArrowLeft, Target, Calendar, Timer, Dumbbell, Scale } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function ResultsPage() {
@@ -16,9 +16,10 @@ export default function ResultsPage() {
   const durationId = searchParams.get("workoutDuration") || "medium";
   const levelId = searchParams.get("fitnessLevel") || "good";
   const commitment = searchParams.get("commitment") || "three-months";
+  const weight = searchParams.get("weight") || "80";
 
   const goalLabels: Record<string, string> = {
-    "gain-muscle": "Ganhar músculo",
+    "gain-muscle": gender === "female" ? "Fique tonificada" : "Ganhar músculo",
     "lose-weight": "Perder peso",
     "get-fit": "Entrar em forma",
   };
@@ -70,9 +71,9 @@ export default function ResultsPage() {
         </h2>
 
         {/* Results Summary and Image Container */}
-        <div className="flex justify-between items-start relative min-h-[450px]">
+        <div className="flex justify-between items-start relative min-h-[500px]">
           {/* Summary Items */}
-          <div className="space-y-8 z-10 w-1/2">
+          <div className="space-y-6 z-10 w-1/2">
             {/* Goal */}
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 bg-[#007bff] rounded-full flex items-center justify-center text-white shrink-0 shadow-lg shadow-blue-100">
@@ -124,10 +125,23 @@ export default function ResultsPage() {
                 <p className="text-sm font-medium text-gray-400">Nível</p>
               </div>
             </div>
+
+            {/* Desired Weight */}
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 bg-[#007bff] rounded-full flex items-center justify-center text-white shrink-0 shadow-lg shadow-blue-100">
+                <Scale className="w-6 h-6" />
+              </div>
+              <div>
+                <p className="text-[17px] font-bold text-black leading-tight">
+                  {weight} kg
+                </p>
+                <p className="text-sm font-medium text-gray-400">Peso Desejado</p>
+              </div>
+            </div>
           </div>
 
           {/* Athlete Image */}
-          <div className="absolute top-[-20px] right-[-20px] w-[260px] h-[500px]">
+          <div className="absolute top-[-20px] right-[-20px] w-[260px] h-[550px]">
             <Image
               src={athleteImage?.imageUrl || "https://picsum.photos/seed/result/500/800"}
               alt="Athlete"
