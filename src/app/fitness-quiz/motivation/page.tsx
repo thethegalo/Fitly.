@@ -31,8 +31,8 @@ export default function MotivationPage() {
   const handleContinue = () => {
     const params = new URLSearchParams(searchParams);
     params.set("motivations", selectedMotivations.join(","));
-    // Agora redireciona para a tela de localização antes do incentivo final
-    router.push(`/fitness-quiz/location?${params.toString()}`);
+    // Agora redireciona para a tela de evento importante
+    router.push(`/fitness-quiz/important-event?${params.toString()}`);
   };
 
   return (
