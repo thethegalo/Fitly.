@@ -138,6 +138,12 @@
       "description": "Person with knee pain",
       "imageUrl": "https://picsum.photos/seed/knee-restriction/600/400",
       "imageHint": "knee pain"
+    },
+    {
+      "id": "celebration-plan",
+      "description": "Celebration with balloons and people",
+      "imageUrl": "https://picsum.photos/seed/celeb/600/400",
+      "imageHint": "celebration people"
     }
   ]
 }

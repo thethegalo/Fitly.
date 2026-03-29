@@ -10,8 +10,8 @@ export default function LifestyleMessagePage() {
   const searchParams = useSearchParams();
 
   const handleContinue = () => {
-    // Direciona para a tela de cálculo/processamento final
-    router.push(`/fitness-quiz/calculating?${searchParams.toString()}`);
+    // Agora direciona para a tela de previsão personalizada
+    router.push(`/fitness-quiz/prediction?${searchParams.toString()}`);
   };
 
   return (
