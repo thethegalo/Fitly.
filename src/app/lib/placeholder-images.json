@@ -156,6 +156,36 @@
       "description": "Fit female athlete for results page",
       "imageUrl": "https://picsum.photos/seed/res-female/500/800",
       "imageHint": "fitness woman"
+    },
+    {
+      "id": "checkout-now-female",
+      "description": "Current body female",
+      "imageUrl": "https://picsum.photos/seed/now-f/400/600",
+      "imageHint": "sad woman"
+    },
+    {
+      "id": "checkout-goal-female",
+      "description": "Goal body female",
+      "imageUrl": "https://picsum.photos/seed/goal-f/400/600",
+      "imageHint": "happy woman"
+    },
+    {
+      "id": "checkout-now-male",
+      "description": "Current body male",
+      "imageUrl": "https://picsum.photos/seed/now-m/400/600",
+      "imageHint": "sad man"
+    },
+    {
+      "id": "checkout-goal-male",
+      "description": "Goal body male",
+      "imageUrl": "https://picsum.photos/seed/goal-m/400/600",
+      "imageHint": "happy man"
+    },
+    {
+      "id": "guarantee-badge",
+      "description": "Money back guarantee badge",
+      "imageUrl": "https://picsum.photos/seed/badge/200/200",
+      "imageHint": "guarantee badge"
     }
   ]
 }

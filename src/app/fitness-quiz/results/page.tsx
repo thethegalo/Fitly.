@@ -143,7 +143,7 @@ export default function ResultsPage() {
         <div className="fixed bottom-0 left-0 right-0 bg-[#f8f9fa]/80 backdrop-blur-md px-6 pb-10 pt-4 flex justify-center">
           <div className="w-full max-w-md">
             <Button 
-              onClick={() => router.push("/")}
+              onClick={() => router.push(`/fitness-quiz/checkout?${searchParams.toString()}`)}
               className="w-full h-16 rounded-full text-lg font-extrabold bg-[#007bff] hover:bg-[#0056b3] text-white shadow-lg shadow-blue-100 transition-all"
             >
               Continuar
