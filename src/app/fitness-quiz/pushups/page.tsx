@@ -18,8 +18,7 @@ export default function PushupsPage() {
   const handleSelectPushups = (id: string) => {
     const params = new URLSearchParams(searchParams);
     params.set("pushups", id);
-    // Próxima etapa: Processamento de resultados
-    router.push(`/fitness-quiz/calculating?${params.toString()}`);
+    router.push(`/fitness-quiz/bad-habits?${params.toString()}`);
   };
 
   return (
