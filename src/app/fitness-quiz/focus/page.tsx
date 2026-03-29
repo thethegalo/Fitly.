@@ -24,12 +24,12 @@ export default function FocusSelectionPage() {
   ];
 
   const femaleFocusOptions = [
-    { id: "abs", label: "Abdômen definido" },
-    { id: "glutes", label: "Glúteos firmes" },
-    { id: "legs", label: "Pernas tonificadas" },
-    { id: "arms", label: "Braços tonificados" },
-    { id: "back", label: "Costas definidas" },
-    { id: "chest", label: "Peito firme" },
+    { id: "flat-belly", label: "Barriga chapada" },
+    { id: "slim-legs", label: "Pernas magras" },
+    { id: "firm-glutes", label: "Glúteos firmes" },
+    { id: "round-glutes", label: "Glúteos arredondados" },
+    { id: "toned-arms", label: "Braços tonificados" },
+    { id: "strong-back", label: "Costas fortes" },
   ];
 
   const options = gender === "female" ? femaleFocusOptions : maleFocusOptions;
@@ -52,7 +52,7 @@ export default function FocusSelectionPage() {
     <div className="min-h-screen bg-[#f8f9fa] flex flex-col font-['Montserrat']">
       {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
-        <div className="w-[95%] h-full bg-[#007bff]" />
+        <div className="w-[15%] h-full bg-[#007bff]" />
       </div>
 
       {/* Header */}
@@ -70,12 +70,12 @@ export default function FocusSelectionPage() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col items-center px-6 pt-12 pb-24">
-        <h2 className="text-3xl font-[900] mb-4 text-center text-black leading-tight">
+      <main className="flex-1 flex flex-col items-center px-6 pt-10 pb-24">
+        <h2 className="text-[28px] font-[900] mb-4 text-left w-full max-w-md text-black leading-tight">
           Em que você quer focar?
         </h2>
         
-        <p className="text-[#999] text-sm font-medium mb-10 text-center">
+        <p className="text-[#999] text-[15px] font-medium mb-10 text-left w-full max-w-md">
           Selecione todas as opções que se aplicam
         </p>
 
