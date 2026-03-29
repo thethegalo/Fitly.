@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
@@ -16,7 +17,7 @@ export default function CommitmentSelectionPage() {
   const handleSelectCommitment = (id: string) => {
     const params = new URLSearchParams(searchParams);
     params.set("commitment", id);
-    router.push(`/fitness-quiz/calculating?${params.toString()}`);
+    router.push(`/fitness-quiz/commitment-benefit?${params.toString()}`);
   };
 
   return (
