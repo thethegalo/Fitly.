@@ -17,8 +17,8 @@ export default function NameInputPage() {
     if (name.trim().length >= 2) {
       const params = new URLSearchParams(searchParams);
       params.set("name", name.trim());
-      // After name, we go to the final calculation/processing screen
-      router.push(`/fitness-quiz/calculating?${params.toString()}`);
+      // After name, we go to the motivation readiness screen
+      router.push(`/fitness-quiz/starting-motivation?${params.toString()}`);
     }
   };
 
