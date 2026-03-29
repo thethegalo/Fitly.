@@ -17,8 +17,8 @@ export default function StartingMotivationPage() {
   const handleSelectMotivation = (id: string) => {
     const params = new URLSearchParams(searchParams);
     params.set("startingMotivation", id);
-    // Finally routing to the calculating/processing screen
-    router.push(`/fitness-quiz/calculating?${params.toString()}`);
+    // Redireciona para a nova etapa de escolha de dias
+    router.push(`/fitness-quiz/workout-days?${params.toString()}`);
   };
 
   return (
