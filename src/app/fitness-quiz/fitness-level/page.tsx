@@ -17,7 +17,7 @@ export default function FitnessLevelPage() {
   const handleSelectLevel = (levelId: string) => {
     const params = new URLSearchParams(searchParams);
     params.set("fitnessLevel", levelId);
-    router.push(`/fitness-quiz/calculating?${params.toString()}`);
+    router.push(`/fitness-quiz/ia-adaptation?${params.toString()}`);
   };
 
   return (
