@@ -45,7 +45,7 @@ export default function ImportantEventPage() {
           <ArrowLeft className="w-5 h-5 text-gray-600" />
         </button>
         <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2">
-          Fitify.
+          Flivy.
         </h1>
         <div className="w-10" />
       </header>
@@ -69,7 +69,7 @@ export default function ImportantEventPage() {
                   key={event.id}
                   onClick={() => setSelectedEvent(event.id)}
                   className={cn(
-                    "w-full bg-white rounded-2xl h-16 px-6 flex items-center text-left transition-all border-2",
+                    "w-full bg-white rounded-2xl h-16 px-6 flex items-center text-left transition-all border-2 active:scale-[0.98]",
                     isSelected ? "border-[#007bff] shadow-sm" : "border-transparent"
                   )}
                 >
@@ -82,7 +82,6 @@ export default function ImportantEventPage() {
           </div>
         </div>
 
-        {/* Footer Button */}
         <div className="fixed bottom-0 left-0 right-0 bg-[#f8f9fa]/80 backdrop-blur-md px-6 pb-10 pt-4 flex justify-center">
           <div className="w-full max-w-md">
             <Button 

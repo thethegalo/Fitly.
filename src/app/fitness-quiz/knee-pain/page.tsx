@@ -46,7 +46,7 @@ export default function KneePainPage() {
           <ArrowLeft className="w-5 h-5 text-gray-600" />
         </button>
         <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2">
-          Fitify.
+          Flivy.
         </h1>
         <div className="w-10" />
       </header>
@@ -59,14 +59,13 @@ export default function KneePainPage() {
           </h2>
 
           <div className="space-y-3 mb-10">
-            {/* Option: Não */}
             <button
               onClick={() => {
                 setHasPain(false);
                 setSeverity(null);
               }}
               className={cn(
-                "w-full bg-white rounded-2xl h-16 px-6 flex items-center justify-between text-left transition-all border-2",
+                "w-full bg-white rounded-2xl h-16 px-6 flex items-center justify-between text-left transition-all border-2 active:scale-[0.98]",
                 hasPain === false ? "border-[#007bff] shadow-sm" : "border-transparent"
               )}
             >
@@ -74,11 +73,10 @@ export default function KneePainPage() {
               {hasPain === false && <CheckCircle2 className="w-6 h-6 text-[#007bff] fill-[#007bff] text-white" />}
             </button>
 
-            {/* Option: Sim */}
             <button
               onClick={() => setHasPain(true)}
               className={cn(
-                "w-full bg-white rounded-2xl h-16 px-6 flex items-center justify-between text-left transition-all border-2",
+                "w-full bg-white rounded-2xl h-16 px-6 flex items-center justify-between text-left transition-all border-2 active:scale-[0.98]",
                 hasPain === true ? "border-[#007bff] shadow-sm" : "border-transparent"
               )}
             >
@@ -87,7 +85,6 @@ export default function KneePainPage() {
             </button>
           </div>
 
-          {/* Conditional Severity Section */}
           {hasPain === true && (
             <div className="animate-in fade-in slide-in-from-top-4 duration-500">
               <h3 className="text-xl font-bold mb-6 text-black">
@@ -98,7 +95,7 @@ export default function KneePainPage() {
                 <button
                   onClick={() => setSeverity("mild")}
                   className={cn(
-                    "w-full bg-white rounded-2xl p-5 text-left transition-all border-2",
+                    "w-full bg-white rounded-2xl p-5 text-left transition-all border-2 active:scale-[0.98]",
                     severity === "mild" ? "border-[#007bff] shadow-sm" : "border-transparent"
                   )}
                 >
@@ -109,7 +106,7 @@ export default function KneePainPage() {
                 <button
                   onClick={() => setSeverity("serious")}
                   className={cn(
-                    "w-full bg-white rounded-2xl p-5 text-left transition-all border-2",
+                    "w-full bg-white rounded-2xl p-5 text-left transition-all border-2 active:scale-[0.98]",
                     severity === "serious" ? "border-[#007bff] shadow-sm" : "border-transparent"
                   )}
                 >
@@ -121,7 +118,6 @@ export default function KneePainPage() {
           )}
         </div>
 
-        {/* Footer Button */}
         <div className="fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-md px-6 pb-10 pt-4 flex justify-center border-t border-gray-50">
           <div className="w-full max-w-md">
             <Button 
