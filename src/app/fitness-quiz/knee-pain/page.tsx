@@ -24,7 +24,7 @@ export default function KneePainPage() {
     if (hasPain) {
       router.push(`/fitness-quiz/knee-restriction?${params.toString()}`);
     } else {
-      router.push(`/fitness-quiz/calculating?${params.toString()}`);
+      router.push(`/fitness-quiz/pushups?${params.toString()}`);
     }
   };
 

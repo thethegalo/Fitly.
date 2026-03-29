@@ -14,7 +14,7 @@ export default function KneeRestrictionPage() {
   const imageData = PlaceHolderImages.find(img => img.id === "knee-pain-info");
 
   const handleContinue = () => {
-    router.push(`/fitness-quiz/calculating?${searchParams.toString()}`);
+    router.push(`/fitness-quiz/pushups?${searchParams.toString()}`);
   };
 
   return (
