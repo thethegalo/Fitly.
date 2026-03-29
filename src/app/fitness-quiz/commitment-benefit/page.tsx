@@ -17,7 +17,7 @@ export default function CommitmentBenefitPage() {
   }[commitment || ""] || "seu objetivo";
 
   const handleContinue = () => {
-    router.push(`/fitness-quiz/calculating?${searchParams.toString()}`);
+    router.push(`/fitness-quiz/workout-duration?${searchParams.toString()}`);
   };
 
   return (
