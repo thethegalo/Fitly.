@@ -14,22 +14,52 @@
       "imageHint": "fitness man"
     },
     {
-      "id": "goal-muscle",
-      "description": "Muscular athlete flexing",
-      "imageUrl": "https://picsum.photos/seed/muscle/400/300",
-      "imageHint": "bodybuilder flex"
+      "id": "goal-muscle-male",
+      "description": "Male athlete gaining muscle",
+      "imageUrl": "https://picsum.photos/seed/muscle-male/600/400",
+      "imageHint": "man muscles"
     },
     {
-      "id": "goal-lose-weight",
-      "description": "Weight loss concept",
-      "imageUrl": "https://picsum.photos/seed/weightloss/400/300",
-      "imageHint": "weight loss"
+      "id": "goal-muscle-female",
+      "description": "Female athlete gaining muscle",
+      "imageUrl": "https://picsum.photos/seed/muscle-female/600/400",
+      "imageHint": "woman muscles"
     },
     {
-      "id": "goal-fit",
-      "description": "Fit person exercising",
-      "imageUrl": "https://picsum.photos/seed/fitness/400/300",
-      "imageHint": "fit athlete"
+      "id": "goal-lose-weight-male",
+      "description": "Male athlete losing weight",
+      "imageUrl": "https://picsum.photos/seed/weightloss-male/600/400",
+      "imageHint": "man weightloss"
+    },
+    {
+      "id": "goal-lose-weight-female",
+      "description": "Female athlete losing weight",
+      "imageUrl": "https://picsum.photos/seed/weightloss-female/600/400",
+      "imageHint": "woman weightloss"
+    },
+    {
+      "id": "goal-fit-male",
+      "description": "Male athlete getting fit",
+      "imageUrl": "https://picsum.photos/seed/fit-male/600/400",
+      "imageHint": "man fitness"
+    },
+    {
+      "id": "goal-fit-female",
+      "description": "Female athlete getting fit",
+      "imageUrl": "https://picsum.photos/seed/fit-female/600/400",
+      "imageHint": "woman fitness"
+    },
+    {
+      "id": "summary-male",
+      "description": "Motivational male athlete",
+      "imageUrl": "https://picsum.photos/seed/summary-male/600/400",
+      "imageHint": "man workout"
+    },
+    {
+      "id": "summary-female",
+      "description": "Motivational female athlete",
+      "imageUrl": "https://picsum.photos/seed/summary-female/600/400",
+      "imageHint": "woman workout"
     }
   ]
 }

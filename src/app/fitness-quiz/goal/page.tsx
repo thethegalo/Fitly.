@@ -3,36 +3,38 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
-import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-
-const goals = [
-  {
-    id: "gain-muscle",
-    label: "Ganhar músculo",
-    imageId: "goal-muscle"
-  },
-  {
-    id: "lose-weight",
-    label: "Perder peso",
-    imageId: "goal-lose-weight"
-  },
-  {
-    id: "get-fit",
-    label: "Entre em forma",
-    imageId: "goal-fit"
-  }
-];
 
 export default function GoalSelectionPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const gender = searchParams.get("gender") || "male";
   
+  const goals = [
+    {
+      id: "gain-muscle",
+      label: "Ganhar músculo",
+      maleImage: "goal-muscle-male",
+      femaleImage: "goal-muscle-female"
+    },
+    {
+      id: "lose-weight",
+      label: "Perder peso",
+      maleImage: "goal-lose-weight-male",
+      femaleImage: "goal-lose-weight-female"
+    },
+    {
+      id: "get-fit",
+      label: "Entre em forma",
+      maleImage: "goal-fit-male",
+      femaleImage: "goal-fit-female"
+    }
+  ];
+
   const handleSelectGoal = (goalId: string) => {
     const params = new URLSearchParams(searchParams);
     params.set("goal", goalId);
-    // Próxima etapa seria nível de atividade ou resultados
     router.push(`/fitness-quiz/summary?${params.toString()}`);
   };
 
@@ -65,7 +67,9 @@ export default function GoalSelectionPage() {
 
         <div className="w-full max-w-md space-y-4">
           {goals.map((goal) => {
-            const imageData = PlaceHolderImages.find(img => img.id === goal.imageId);
+            const imageId = gender === "female" ? goal.femaleImage : goal.maleImage;
+            const imageData = PlaceHolderImages.find(img => img.id === imageId);
+            
             return (
               <button
                 key={goal.id}
