@@ -194,10 +194,10 @@
       "imageHint": "guarantee badge"
     },
     {
-      "id": "fitness-chart",
-      "description": "Fitness progress chart",
-      "imageUrl": "https://join.gofitify.com/images/pitch/fitness-chart.webp",
-      "imageHint": "fitness chart"
+      "id": "ia-adaptation-image",
+      "description": "IA Adaptation visual",
+      "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/cmnbokglz000f04jr9tz0nttk/blocks/pu7kfp02u3p0nc106h5vno7t?v=1774786802666",
+      "imageHint": "ia evolution"
     }
   ]
 }

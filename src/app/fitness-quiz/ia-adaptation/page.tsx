@@ -11,7 +11,7 @@ export default function IAAdaptationPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   
-  const chartImage = PlaceHolderImages.find(img => img.id === "fitness-chart");
+  const iaImage = PlaceHolderImages.find(img => img.id === "ia-adaptation-image");
 
   const handleContinue = () => {
     router.push(`/fitness-quiz/knee-pain?${searchParams.toString()}`);
@@ -34,30 +34,32 @@ export default function IAAdaptationPage() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col items-center px-8 pt-10 text-center">
+      <main className="flex-1 flex flex-col items-center px-8 pt-6 text-center">
         <div className="max-w-md w-full">
-          <h2 className="text-[28px] font-[900] leading-tight mb-8 text-black px-2">
+          <h2 className="text-[28px] font-[900] leading-[1.2] mb-12 text-black px-2">
             Nossa IA <span className="text-[#007bff]">sempre se adaptará</span> ao seu progresso para chegar aos melhores resultados
           </h2>
 
-          {/* Chart Image */}
-          <div className="relative w-full aspect-[16/10] mb-12 rounded-[2rem] overflow-hidden shadow-2xl">
-            <Image 
-              src={chartImage?.imageUrl || "https://picsum.photos/seed/chart/600/400"}
-              alt="Gráfico de Evolução"
-              fill
-              className="object-cover"
-              data-ai-hint="fitness chart"
-              unoptimized
-            />
+          {/* IA Image */}
+          <div className="relative w-full aspect-[4/3] mb-12 rounded-[2.5rem] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.1)]">
+            {iaImage?.imageUrl && (
+              <Image 
+                src={iaImage.imageUrl}
+                alt="Adaptação IA"
+                fill
+                className="object-cover"
+                data-ai-hint={iaImage.imageHint}
+                unoptimized
+              />
+            )}
           </div>
 
-          <p className="text-[17px] font-medium text-black leading-relaxed px-4 mb-12">
+          <p className="text-[17px] font-medium text-black leading-relaxed px-2 mb-12">
             Seu plano de treino personalizado garantirá que você faça um progresso consistente.
           </p>
         </div>
 
-        {/* Footer Button */}
+        {/* Footer Button Container - Sticky at bottom for mobile */}
         <div className="mt-auto w-full max-w-md pb-12 px-6">
           <Button 
             onClick={handleContinue}
