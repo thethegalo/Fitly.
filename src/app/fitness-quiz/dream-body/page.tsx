@@ -61,29 +61,29 @@ export default function DreamBodySelectionPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8f9fa] flex flex-col font-['Montserrat']">
-      {/* Progress Bar - Adjusted to match the early stage in image */}
+    <div className="min-h-screen bg-white flex flex-col font-['Montserrat']">
+      {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
         <div className="w-[15%] h-full bg-[#007bff]" />
       </div>
 
       {/* Header */}
-      <header className="px-4 h-16 flex items-center justify-between bg-white">
+      <header className="px-4 h-16 flex items-center justify-between bg-white relative">
         <button 
           onClick={() => router.back()}
-          className="w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors"
+          className="w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center active:bg-gray-100 transition-colors z-10"
         >
           <ArrowLeft className="w-5 h-5 text-gray-600" />
         </button>
         <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2">
-          Fitify.
+          Flivy.
         </h1>
         <div className="w-10" />
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col items-center px-6 pt-10">
-        <h2 className="text-[28px] font-[900] mb-12 text-left w-full max-w-md text-black leading-[1.1]">
+      <main className="flex-1 flex flex-col items-center px-6 pt-10 pb-10">
+        <h2 className="text-[28px] font-[900] mb-12 text-center w-full max-w-md text-black leading-[1.1]">
           Qual a forma do corpo dos seus sonhos?
         </h2>
 
@@ -95,9 +95,9 @@ export default function DreamBodySelectionPage() {
               <button
                 key={body.id}
                 onClick={() => handleSelectDreamBody(body.id)}
-                className="w-full bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all flex items-center justify-between text-left group h-[110px]"
+                className="w-full bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-md active:scale-[0.98] transition-all flex items-center justify-between text-left group h-[110px] border border-gray-50"
               >
-                <span className="pl-6 text-lg font-bold text-gray-800">
+                <span className="pl-8 text-xl font-bold text-gray-800">
                   {body.label}
                 </span>
                 {imageData ? (
@@ -108,6 +108,7 @@ export default function DreamBodySelectionPage() {
                       fill
                       className="object-contain object-right py-2 transition-transform group-hover:scale-105"
                       data-ai-hint={imageData.imageHint}
+                      unoptimized
                     />
                   </div>
                 ) : (
