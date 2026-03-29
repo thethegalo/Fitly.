@@ -16,7 +16,7 @@ export default function GoalSelectionPage() {
   const goals = [
     {
       id: "gain-muscle",
-      label: isFemale ? "Fique tonificado" : "Ganhar músculo",
+      label: isFemale ? "Fique tonificada" : "Ganhar músculo",
       maleImage: "goal-muscle-male",
       femaleImage: "goal-muscle-female"
     },
@@ -56,7 +56,7 @@ export default function GoalSelectionPage() {
           <ArrowLeft className="w-5 h-5 text-gray-600" />
         </button>
         <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2">
-          Fitify.
+          Flivy.
         </h1>
         <div className="w-10" />
       </header>
@@ -88,6 +88,7 @@ export default function GoalSelectionPage() {
                     fill
                     className="object-contain object-right py-2 transition-transform group-hover:scale-105"
                     data-ai-hint={imageData?.imageHint || "fitness"}
+                    unoptimized
                   />
                 </div>
               </button>
