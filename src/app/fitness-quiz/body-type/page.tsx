@@ -35,8 +35,7 @@ export default function BodyTypeSelectionPage() {
   const handleSelectBodyType = (typeId: string) => {
     const params = new URLSearchParams(searchParams);
     params.set("bodyType", typeId);
-    // Próxima etapa seria o cálculo ou outra pergunta
-    router.push(`/fitness-quiz/calculating?${params.toString()}`);
+    router.push(`/fitness-quiz/dream-body?${params.toString()}`);
   };
 
   return (
