@@ -25,7 +25,7 @@ export default function ImportantEventPage() {
     if (selectedEvent) {
       const params = new URLSearchParams(searchParams);
       params.set("importantEvent", selectedEvent);
-      router.push(`/fitness-quiz/location?${params.toString()}`);
+      router.push(`/fitness-quiz/event-date?${params.toString()}`);
     }
   };
 
