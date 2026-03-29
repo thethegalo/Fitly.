@@ -11,10 +11,12 @@ export default function GoalSelectionPage() {
   const searchParams = useSearchParams();
   const gender = searchParams.get("gender") || "male";
   
+  const isFemale = gender === "female";
+
   const goals = [
     {
       id: "gain-muscle",
-      label: "Ganhar músculo",
+      label: isFemale ? "Fique tonificado" : "Ganhar músculo",
       maleImage: "goal-muscle-male",
       femaleImage: "goal-muscle-female"
     },
@@ -39,14 +41,14 @@ export default function GoalSelectionPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8f9fa] flex flex-col font-['Montserrat']">
+    <div className="min-h-screen bg-white flex flex-col font-['Montserrat']">
       {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
         <div className="w-[60%] h-full bg-[#007bff]" />
       </div>
 
       {/* Header */}
-      <header className="px-4 h-16 flex items-center justify-between bg-white">
+      <header className="px-4 h-16 flex items-center justify-between">
         <button 
           onClick={() => router.back()}
           className="w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors"
@@ -60,31 +62,31 @@ export default function GoalSelectionPage() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col items-center px-6 pt-12">
+      <main className="flex-1 flex flex-col items-center px-6 pt-10">
         <h2 className="text-3xl font-[900] mb-12 text-center text-black leading-tight">
           Qual é o seu objetivo?
         </h2>
 
         <div className="w-full max-w-md space-y-4">
           {goals.map((goal) => {
-            const imageId = gender === "female" ? goal.femaleImage : goal.maleImage;
+            const imageId = isFemale ? goal.femaleImage : goal.maleImage;
             const imageData = PlaceHolderImages.find(img => img.id === imageId);
             
             return (
               <button
                 key={goal.id}
                 onClick={() => handleSelectGoal(goal.id)}
-                className="w-full bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all flex items-center justify-between text-left group"
+                className="w-full bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all flex items-center justify-between text-left group border border-gray-100 h-28"
               >
-                <span className="pl-6 text-lg font-bold text-gray-800">
+                <span className="pl-8 text-[17px] font-bold text-gray-800">
                   {goal.label}
                 </span>
-                <div className="relative w-32 h-24 shrink-0">
+                <div className="relative w-40 h-full shrink-0">
                   <Image
                     src={imageData?.imageUrl || "https://picsum.photos/seed/goal/400/300"}
                     alt={goal.label}
                     fill
-                    className="object-cover transition-transform group-hover:scale-105"
+                    className="object-contain object-right py-2 transition-transform group-hover:scale-105"
                     data-ai-hint={imageData?.imageHint || "fitness"}
                   />
                 </div>
