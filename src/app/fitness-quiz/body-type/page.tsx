@@ -11,26 +11,48 @@ export default function BodyTypeSelectionPage() {
   const searchParams = useSearchParams();
   const gender = searchParams.get("gender") || "male";
   
-  const bodyTypes = [
+  const maleBodyTypes = [
     {
       id: "ectomorph",
       label: "Ectomorfo",
-      maleImage: "body-ecto-male",
-      femaleImage: "body-ecto-female"
+      image: "body-ecto-male"
     },
     {
       id: "mesomorph",
       label: "Mesomorfo",
-      maleImage: "body-meso-male",
-      femaleImage: "body-meso-female"
+      image: "body-meso-male"
     },
     {
       id: "endomorph",
       label: "Endomorfo",
-      maleImage: "body-endo-male",
-      femaleImage: "body-endo-female"
+      image: "body-endo-male"
     }
   ];
+
+  const femaleBodyTypes = [
+    {
+      id: "hourglass",
+      label: "Ampulheta",
+      image: "body-hourglass-female"
+    },
+    {
+      id: "rectangle",
+      label: "Retângulo",
+      image: "body-rectangle-female"
+    },
+    {
+      id: "pear",
+      label: "Pêra",
+      image: "body-pear-female"
+    },
+    {
+      id: "round",
+      label: "Rodada",
+      image: "body-round-female"
+    }
+  ];
+
+  const bodyTypes = gender === "female" ? femaleBodyTypes : maleBodyTypes;
 
   const handleSelectBodyType = (typeId: string) => {
     const params = new URLSearchParams(searchParams);
@@ -67,8 +89,7 @@ export default function BodyTypeSelectionPage() {
 
         <div className="w-full max-w-md space-y-4">
           {bodyTypes.map((type) => {
-            const imageId = gender === "female" ? type.femaleImage : type.maleImage;
-            const imageData = PlaceHolderImages.find(img => img.id === imageId);
+            const imageData = PlaceHolderImages.find(img => img.id === type.image);
             
             return (
               <button

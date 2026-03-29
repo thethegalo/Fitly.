@@ -80,22 +80,28 @@
       "imageHint": "heavy man"
     },
     {
-      "id": "body-ecto-female",
-      "description": "Ectomorph female body type",
-      "imageUrl": "https://picsum.photos/seed/ecto-female/400/300",
-      "imageHint": "skinny woman"
+      "id": "body-hourglass-female",
+      "description": "Hourglass female body type",
+      "imageUrl": "https://picsum.photos/seed/hourglass-f/400/300",
+      "imageHint": "hourglass woman"
     },
     {
-      "id": "body-meso-female",
-      "description": "Mesomorph female body type",
-      "imageUrl": "https://picsum.photos/seed/meso-female/400/300",
-      "imageHint": "athletic woman"
+      "id": "body-rectangle-female",
+      "description": "Rectangle female body type",
+      "imageUrl": "https://picsum.photos/seed/rect-f/400/300",
+      "imageHint": "rectangle woman"
     },
     {
-      "id": "body-endo-female",
-      "description": "Endomorph female body type",
-      "imageUrl": "https://picsum.photos/seed/endo-female/400/300",
-      "imageHint": "heavy woman"
+      "id": "body-pear-female",
+      "description": "Pear female body type",
+      "imageUrl": "https://picsum.photos/seed/pear-f/400/300",
+      "imageHint": "pear woman"
+    },
+    {
+      "id": "body-round-female",
+      "description": "Round female body type",
+      "imageUrl": "https://picsum.photos/seed/round-f/400/300",
+      "imageHint": "round woman"
     },
     {
       "id": "dream-atl-male",
