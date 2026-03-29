@@ -50,9 +50,9 @@
     },
     {
       "id": "summary-male",
-      "description": "Motivational male athlete",
-      "imageUrl": "https://picsum.photos/seed/summary-male/600/400",
-      "imageHint": "man workout"
+      "description": "Motivational male athlete for summary",
+      "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/cmnbokglz000f04jr9tz0nttk/blocks/fbggr4c94plmm6qv18i3844k?v=1774784840550",
+      "imageHint": "fitness results"
     },
     {
       "id": "summary-female",

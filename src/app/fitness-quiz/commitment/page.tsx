@@ -36,7 +36,7 @@ export default function CommitmentSelectionPage() {
           <ArrowLeft className="w-5 h-5 text-gray-600" />
         </button>
         <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2">
-          Fitify.
+          Flivy.
         </h1>
         <div className="w-10" />
       </header>
@@ -53,7 +53,7 @@ export default function CommitmentSelectionPage() {
               <button
                 key={option.id}
                 onClick={() => handleSelectCommitment(option.id)}
-                className="w-full bg-white rounded-2xl h-20 px-8 flex items-center text-left shadow-sm hover:shadow-md transition-all border border-transparent hover:border-gray-100 group"
+                className="w-full bg-white rounded-2xl h-20 px-8 flex items-center text-left shadow-sm hover:shadow-md active:scale-[0.98] transition-all border border-transparent hover:border-gray-100 group"
               >
                 <span className="text-lg font-bold text-gray-800 group-hover:text-black">
                   {option.label}

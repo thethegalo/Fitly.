@@ -76,7 +76,7 @@ export default function BodyTypeSelectionPage() {
           <ArrowLeft className="w-5 h-5 text-gray-600" />
         </button>
         <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2">
-          Fitify.
+          Flivy.
         </h1>
         <div className="w-10" />
       </header>
@@ -95,7 +95,7 @@ export default function BodyTypeSelectionPage() {
               <button
                 key={type.id}
                 onClick={() => handleSelectBodyType(type.id)}
-                className="w-full bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all flex items-center justify-between text-left group h-32"
+                className="w-full bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md active:scale-[0.98] transition-all flex items-center justify-between text-left group h-32"
               >
                 <span className="pl-6 text-lg font-bold text-gray-800">
                   {type.label}

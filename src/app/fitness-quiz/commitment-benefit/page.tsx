@@ -36,7 +36,7 @@ export default function CommitmentBenefitPage() {
           <ArrowLeft className="w-5 h-5 text-gray-600" />
         </button>
         <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2">
-          Fitify.
+          Flivy.
         </h1>
         <div className="w-10" />
       </header>
@@ -86,7 +86,7 @@ export default function CommitmentBenefitPage() {
         <div className="mt-auto w-full max-w-md pb-12 px-6">
           <Button 
             onClick={handleContinue}
-            className="w-full h-16 rounded-full text-lg font-extrabold bg-[#007bff] hover:bg-[#0056b3] text-white shadow-lg shadow-blue-100 transition-all"
+            className="w-full h-16 rounded-full text-lg font-extrabold bg-[#007bff] hover:bg-[#0056b3] text-white shadow-lg shadow-blue-100 active:scale-[0.98] transition-all"
           >
             Continuar
           </Button>
