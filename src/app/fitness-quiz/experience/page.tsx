@@ -18,7 +18,7 @@ export default function ExperienceSelectionPage() {
   const handleSelectExperience = (experienceId: string) => {
     const params = new URLSearchParams(searchParams);
     params.set("experience", experienceId);
-    router.push(`/fitness-quiz/calculating?${params.toString()}`);
+    router.push(`/fitness-quiz/fitness-level?${params.toString()}`);
   };
 
   return (
