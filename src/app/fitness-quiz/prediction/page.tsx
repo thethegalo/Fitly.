@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
@@ -32,15 +31,15 @@ export default function PredictionPage() {
   const celebrationImage = PlaceHolderImages.find(img => img.id === "celebration-plan");
 
   const handleContinue = () => {
-    // Próxima etapa (ex: tela de carregamento final ou oferta)
-    router.push(`/fitness-quiz/calculating?${searchParams.toString()}`);
+    // Redireciona para a nova etapa de compromisso de tempo
+    router.push(`/fitness-quiz/commitment?${searchParams.toString()}`);
   };
 
   return (
     <div className="min-h-screen bg-[#f8f9fa] flex flex-col font-['Montserrat']">
       {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
-        <div className="w-[75%] h-full bg-[#007bff]" />
+        <div className="w-[80%] h-full bg-[#007bff]" />
       </div>
 
       {/* Header */}
