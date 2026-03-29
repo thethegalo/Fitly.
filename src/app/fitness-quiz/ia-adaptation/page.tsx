@@ -41,15 +41,16 @@ export default function IAAdaptationPage() {
           </h2>
 
           {/* IA Image */}
-          <div className="relative w-full aspect-[4/3] mb-12 rounded-[2.5rem] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.1)]">
+          <div className="relative w-full aspect-[4/3] mb-12 rounded-[2.5rem] overflow-hidden shadow-[0_20px_50px_rgba(0,123,255,0.1)] bg-gray-50">
             {iaImage?.imageUrl && (
               <Image 
                 src={iaImage.imageUrl}
                 alt="Adaptação IA"
                 fill
-                className="object-cover"
+                className="object-contain"
                 data-ai-hint={iaImage.imageHint}
                 unoptimized
+                priority
               />
             )}
           </div>
