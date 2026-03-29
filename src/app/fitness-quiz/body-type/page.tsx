@@ -68,7 +68,7 @@ export default function BodyTypeSelectionPage() {
       </div>
 
       {/* Header */}
-      <header className="px-4 h-16 flex items-center justify-between bg-white">
+      <header className="px-4 h-16 flex items-center justify-between bg-white sticky top-0 z-10">
         <button 
           onClick={() => router.back()}
           className="w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors"
@@ -82,8 +82,8 @@ export default function BodyTypeSelectionPage() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col items-center px-6 pt-12">
-        <h2 className="text-3xl font-[900] mb-12 text-center text-black leading-tight">
+      <main className="flex-1 flex flex-col items-center px-6 pt-10">
+        <h2 className="text-[28px] font-[900] mb-12 text-center text-black leading-tight">
           Qual o seu tipo de corpo?
         </h2>
 
@@ -105,8 +105,9 @@ export default function BodyTypeSelectionPage() {
                     src={imageData?.imageUrl || "https://picsum.photos/seed/body/400/300"}
                     alt={type.label}
                     fill
-                    className="object-contain object-right py-2 transition-transform group-hover:scale-105"
+                    className="object-contain object-right py-2 px-2 transition-transform group-hover:scale-105"
                     data-ai-hint={imageData?.imageHint || "fitness body"}
+                    unoptimized
                   />
                 </div>
               </button>
