@@ -108,7 +108,7 @@ export default function BodyTypeSelectionPage() {
                       fill
                       className="object-contain object-right py-2 px-2 transition-transform group-hover:scale-105"
                       data-ai-hint={imageData.imageHint}
-                      unoptimized
+                      unoptimized={true}
                     />
                   ) : (
                     <div className="w-full h-full bg-gray-100 flex items-center justify-center">
