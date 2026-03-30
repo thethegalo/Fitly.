@@ -91,7 +91,7 @@ export default function ResultsPage() {
           </div>
 
           {/* Athlete Image */}
-          <div className="relative w-[180px] sm:w-[300px] aspect-[2/3] shrink-0 rounded-[2rem] overflow-hidden shadow-2xl">
+          <div className="relative w-[180px] sm:w-[300px] aspect-[2/3] shrink-0 rounded-[2.5rem] overflow-hidden shadow-2xl bg-gray-50">
             {athleteImage?.imageUrl && (
               <Image
                 src={athleteImage.imageUrl}
