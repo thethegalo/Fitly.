@@ -54,38 +54,37 @@ export default function SummaryPage() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col items-center px-6 pt-8 pb-24">
+      <main className="flex-1 flex flex-col items-center px-6 pt-8 pb-32">
         <div className="max-w-md w-full text-center">
-          <h2 className="text-[28px] font-[900] leading-[1.1] mb-12 text-black tracking-tight">
+          <h2 className="text-[28px] font-[900] leading-[1.2] mb-12 text-black tracking-tight px-4">
             Até o momento, ajudamos <span className="text-[#007bff]">{helperCount}</span> {genderText} a {goalText}
           </h2>
 
-          <div className="relative aspect-[4/3] w-full rounded-[2.5rem] overflow-hidden mb-12 shadow-2xl">
+          <div className="relative aspect-[4/3] w-full rounded-[2.5rem] overflow-hidden mb-12 shadow-[0_20px_50px_rgba(0,0,0,0.1)]">
             <Image
-              src={imageData?.imageUrl || "https://picsum.photos/seed/summary/600/400"}
+              src={imageData?.imageUrl || "https://join.gofitify.com/images/pitch/female-get-toned.webp"}
               alt="Resultado Fitness"
               fill
               className="object-cover"
               data-ai-hint={imageData?.imageHint || "fitness athlete"}
               unoptimized
+              priority
             />
           </div>
 
-          <p className="text-[17px] font-bold text-black px-4">
+          <p className="text-[17px] font-bold text-black px-4 mb-4">
             Você vai ser uma dessas pessoas?
           </p>
         </div>
 
-        {/* Footer Button Container - Mobile focus fixed position */}
-        <div className="fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-md px-6 pb-10 pt-4 flex justify-center border-t border-gray-50/50">
-          <div className="w-full max-w-md">
-            <Button 
-              onClick={handleContinue}
-              className="w-full h-16 rounded-full text-lg font-extrabold bg-[#007bff] hover:bg-[#0056b3] text-white shadow-xl shadow-blue-100 active:scale-[0.98] transition-all"
-            >
-              Continuar
-            </Button>
-          </div>
+        {/* Footer Button Container */}
+        <div className="mt-auto w-full max-w-md pb-12 px-6">
+          <Button 
+            onClick={handleContinue}
+            className="w-full h-16 rounded-full text-xl font-extrabold bg-[#007bff] hover:bg-[#0056b3] text-white shadow-xl shadow-blue-100 active:scale-[0.98] transition-all"
+          >
+            Continuar
+          </Button>
         </div>
       </main>
     </div>
