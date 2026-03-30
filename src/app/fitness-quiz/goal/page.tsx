@@ -48,7 +48,7 @@ export default function GoalSelectionPage() {
       </div>
 
       {/* Header */}
-      <header className="px-4 h-16 flex items-center justify-between">
+      <header className="px-4 h-16 flex items-center justify-between sticky top-0 bg-white z-10">
         <button 
           onClick={() => router.back()}
           className="w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors"
@@ -63,7 +63,7 @@ export default function GoalSelectionPage() {
 
       {/* Main Content */}
       <main className="flex-1 flex flex-col items-center px-6 pt-10">
-        <h2 className="text-3xl font-[900] mb-12 text-center text-black leading-tight">
+        <h2 className="text-[28px] font-[900] mb-12 text-center text-black leading-tight px-4">
           Qual é o seu objetivo?
         </h2>
 
@@ -76,9 +76,9 @@ export default function GoalSelectionPage() {
               <button
                 key={goal.id}
                 onClick={() => handleSelectGoal(goal.id)}
-                className="w-full bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all flex items-center justify-between text-left group border border-gray-100 h-28"
+                className="w-full bg-white rounded-[2rem] overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.1)] transition-all flex items-center justify-between text-left group border border-gray-50 h-32"
               >
-                <span className="pl-8 text-[17px] font-bold text-gray-800">
+                <span className="pl-8 text-[18px] font-black text-gray-800 leading-tight pr-4">
                   {goal.label}
                 </span>
                 <div className="relative w-40 h-full shrink-0">
@@ -86,7 +86,7 @@ export default function GoalSelectionPage() {
                     src={imageData?.imageUrl || "https://picsum.photos/seed/goal/400/300"}
                     alt={goal.label}
                     fill
-                    className="object-contain object-right py-2 transition-transform group-hover:scale-105"
+                    className="object-contain object-right py-3 pr-4 transition-transform group-hover:scale-105"
                     data-ai-hint={imageData?.imageHint || "fitness"}
                     unoptimized
                   />

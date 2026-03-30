@@ -21,7 +21,7 @@
     {
       "id": "goal-muscle-female",
       "description": "Female athlete gaining muscle",
-      "imageUrl": "https://picsum.photos/seed/muscle-female/600/400",
+      "imageUrl": "https://join.gofitify.com/images/onboarding/goal/branded_memoji/goal_female_toned_branded_memoji.webp",
       "imageHint": "woman muscles"
     },
     {
@@ -33,7 +33,7 @@
     {
       "id": "goal-lose-weight-female",
       "description": "Female athlete losing weight",
-      "imageUrl": "https://picsum.photos/seed/weightloss-female/600/400",
+      "imageUrl": "https://join.gofitify.com/images/onboarding/goal/branded_memoji/goal_female_weight_branded_memoji@2x.webp",
       "imageHint": "woman weightloss"
     },
     {
@@ -45,7 +45,7 @@
     {
       "id": "goal-fit-female",
       "description": "Female athlete getting fit",
-      "imageUrl": "https://picsum.photos/seed/fit-female/600/400",
+      "imageUrl": "https://join.gofitify.com/images/onboarding/goal/branded_memoji/goal_female_fitter_branded_memoji.webp",
       "imageHint": "woman fitness"
     },
     {
@@ -189,8 +189,14 @@
     {
       "id": "guarantee-badge",
       "description": "Money back guarantee badge",
-      "imageUrl": "https://picsum.photos/seed/badge/200/200",
+      "imageUrl": "https://join.gofitify.com/images/subscription/money-back/money_back.svg",
       "imageHint": "guarantee badge"
+    },
+    {
+      "id": "featured-in",
+      "description": "Featured in dark media logos",
+      "imageUrl": "https://join.gofitify.com/images/subscription/featured_in_dark.webp",
+      "imageHint": "featured logos"
     },
     {
       "id": "ia-adaptation-image",
