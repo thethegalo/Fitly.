@@ -165,26 +165,26 @@
     {
       "id": "checkout-now-female",
       "description": "Current body female",
-      "imageUrl": "https://join.gofitify.com/images/subscription/goal-body/paywall_comparison_before_bigger_m_01@2x.webp",
-      "imageHint": "sad woman"
+      "imageUrl": "https://join.gofitify.com/images/subscription/goal-body/paywall_comparison_before_midsized_f_01.webp",
+      "imageHint": "before body female"
     },
     {
       "id": "checkout-goal-female",
       "description": "Goal body female",
-      "imageUrl": "https://join.gofitify.com/images/subscription/goal-body/paywall_comparison_after_extra_bulky_m_01@2x.webp",
-      "imageHint": "happy woman"
+      "imageUrl": "https://join.gofitify.com/images/subscription/goal-body/paywall_comparison_after_curvy_f_01@2x.webp",
+      "imageHint": "after body female"
     },
     {
       "id": "checkout-now-male",
       "description": "Current body male",
       "imageUrl": "https://join.gofitify.com/images/subscription/goal-body/paywall_comparison_before_bigger_m_01@2x.webp",
-      "imageHint": "sad man"
+      "imageHint": "before body male"
     },
     {
       "id": "checkout-goal-male",
       "description": "Goal body male",
       "imageUrl": "https://join.gofitify.com/images/subscription/goal-body/paywall_comparison_after_extra_bulky_m_01@2x.webp",
-      "imageHint": "happy man"
+      "imageHint": "after body male"
     },
     {
       "id": "guarantee-badge",

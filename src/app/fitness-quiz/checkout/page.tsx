@@ -59,17 +59,17 @@ export default function CheckoutPage() {
       </header>
 
       <main className="flex-1 max-w-xl mx-auto w-full px-4 pt-8 space-y-12">
-        {/* Card de Comparação EXATO ao Screenshot */}
-        <section className="bg-white rounded-[3rem] p-6 sm:p-8 shadow-[0_15px_50px_rgba(0,0,0,0.04)] border border-gray-50">
+        {/* Card de Comparação EXATO ao Screenshot Fornecido */}
+        <section className="bg-white rounded-[2rem] p-6 shadow-[0_15px_50px_rgba(0,0,0,0.04)] border border-gray-50 overflow-hidden">
           <div className="flex gap-4">
             {/* AGORA */}
-            <div className="flex-1 space-y-5">
-              <p className="text-center text-[11px] font-black text-gray-300 uppercase tracking-[0.2em] border-b border-gray-50 pb-3">Agora</p>
-              <div className="relative aspect-[1/1.3] rounded-[2.5rem] overflow-hidden bg-gray-50 border border-gray-100 shadow-sm">
+            <div className="flex-1 space-y-4">
+              <div className="text-center font-[900] text-lg py-2 border-b border-gray-50">Agora</div>
+              <div className="relative aspect-[1/1.2] rounded-[1.5rem] overflow-hidden bg-gray-50 border border-gray-100">
                 {images.now && (
                   <Image 
                     src={images.now} 
-                    alt="Corpo Atual" 
+                    alt="Agora" 
                     fill 
                     className="object-cover" 
                     unoptimized={true} 
@@ -78,31 +78,35 @@ export default function CheckoutPage() {
                 )}
               </div>
               <div className="space-y-4 px-1">
-                <div className="text-center space-y-1">
-                  <p className="text-[10px] text-gray-300 font-bold uppercase tracking-wider">Gordura corporal</p>
-                  <p className="text-[14px] font-black text-black leading-none">Muito alta</p>
-                  <div className="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden mt-1.5">
-                    <div className="w-[85%] h-full bg-gray-200" />
+                <div>
+                  <p className="text-[11px] text-gray-400 font-bold uppercase tracking-wide">Gordura corporal</p>
+                  <p className="text-[14px] font-black text-black">Normal</p>
+                  <div className="flex gap-1 mt-1">
+                    <div className="flex-1 h-1.5 bg-[#007bff] rounded-full"></div>
+                    <div className="flex-1 h-1.5 bg-[#007bff] rounded-full"></div>
+                    <div className="flex-1 h-1.5 bg-gray-100 rounded-full"></div>
                   </div>
                 </div>
-                <div className="text-center space-y-1">
-                  <p className="text-[10px] text-gray-300 font-bold uppercase tracking-wider">Nível de fitness</p>
-                  <p className="text-[14px] font-black text-black leading-none">Iniciante</p>
-                  <div className="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden mt-1.5">
-                    <div className="w-[20%] h-full bg-gray-200" />
+                <div>
+                  <p className="text-[11px] text-gray-400 font-bold uppercase tracking-wide">Massa muscular</p>
+                  <p className="text-[14px] font-black text-black">Média</p>
+                  <div className="flex gap-1 mt-1">
+                    <div className="flex-1 h-1.5 bg-[#007bff] rounded-full"></div>
+                    <div className="flex-1 h-1.5 bg-gray-100 rounded-full"></div>
+                    <div className="flex-1 h-1.5 bg-gray-100 rounded-full"></div>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* SEU OBJETIVO */}
-            <div className="flex-1 space-y-5">
-              <p className="text-center text-[11px] font-black text-[#007bff] uppercase tracking-[0.2em] border-b border-blue-50 pb-3">Seu objetivo</p>
-              <div className="relative aspect-[1/1.3] rounded-[2.5rem] overflow-hidden bg-blue-50 border border-blue-100 shadow-inner">
+            <div className="flex-1 space-y-4">
+              <div className="text-center font-[900] text-lg py-2 border-b border-gray-50">Seu objetivo</div>
+              <div className="relative aspect-[1/1.2] rounded-[1.5rem] overflow-hidden bg-blue-50 border border-blue-100">
                 {images.goal && (
                   <Image 
                     src={images.goal} 
-                    alt="Corpo Desejado" 
+                    alt="Seu objetivo" 
                     fill 
                     className="object-cover" 
                     unoptimized={true} 
@@ -111,18 +115,22 @@ export default function CheckoutPage() {
                 )}
               </div>
               <div className="space-y-4 px-1">
-                <div className="text-center space-y-1">
-                  <p className="text-[10px] text-gray-300 font-bold uppercase tracking-wider">Gordura corporal</p>
-                  <p className="text-[14px] font-black text-black leading-none">Normal</p>
-                  <div className="w-full h-1.5 bg-blue-50 rounded-full overflow-hidden mt-1.5">
-                    <div className="w-[45%] h-full bg-[#007bff]" />
+                <div>
+                  <p className="text-[11px] text-gray-400 font-bold uppercase tracking-wide">Gordura corporal</p>
+                  <p className="text-[14px] font-black text-black">Normal</p>
+                  <div className="flex gap-1 mt-1">
+                    <div className="flex-1 h-1.5 bg-[#007bff] rounded-full"></div>
+                    <div className="flex-1 h-1.5 bg-gray-100 rounded-full"></div>
+                    <div className="flex-1 h-1.5 bg-gray-100 rounded-full"></div>
                   </div>
                 </div>
-                <div className="text-center space-y-1">
-                  <p className="text-[10px] text-gray-300 font-bold uppercase tracking-wider">Nível de fitness</p>
-                  <p className="text-[14px] font-black text-black leading-none">Avançado</p>
-                  <div className="w-full h-1.5 bg-blue-50 rounded-full overflow-hidden mt-1.5">
-                    <div className="w-[95%] h-full bg-[#007bff]" />
+                <div>
+                  <p className="text-[11px] text-gray-400 font-bold uppercase tracking-wide">Massa muscular</p>
+                  <p className="text-[14px] font-black text-black">Alta</p>
+                  <div className="flex gap-1 mt-1">
+                    <div className="flex-1 h-1.5 bg-[#007bff] rounded-full"></div>
+                    <div className="flex-1 h-1.5 bg-[#007bff] rounded-full"></div>
+                    <div className="flex-1 h-1.5 bg-[#007bff] rounded-full"></div>
                   </div>
                 </div>
               </div>
