@@ -18,14 +18,14 @@ export default function SleepPage() {
   const handleSelectSleep = (id: string) => {
     const params = new URLSearchParams(searchParams);
     params.set("sleep", id);
-    router.push(`/fitness-quiz/motivation?${params.toString()}`);
+    router.push(`/fitness-quiz/location?${params.toString()}`);
   };
 
   return (
     <div className="min-h-screen bg-[#f8f9fa] flex flex-col font-['Montserrat']">
       {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
-        <div className="w-[100%] h-full bg-[#007bff]" />
+        <div className="w-[80%] h-full bg-[#007bff] transition-all duration-500" />
       </div>
 
       {/* Header */}
@@ -37,7 +37,7 @@ export default function SleepPage() {
           <ArrowLeft className="w-5 h-5 text-gray-600" />
         </button>
         <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2">
-          Fitify.
+          Flivy.
         </h1>
         <div className="w-10" />
       </header>

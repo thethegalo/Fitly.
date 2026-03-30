@@ -19,6 +19,11 @@ export default function IAAdaptationPage() {
 
   return (
     <div className="min-h-screen bg-white flex flex-col font-['Montserrat'] overflow-x-hidden">
+      {/* Progress Bar */}
+      <div className="w-full h-1 bg-gray-100">
+        <div className="w-[55%] h-full bg-[#007bff] transition-all duration-500" />
+      </div>
+
       {/* Header */}
       <header className="px-4 h-16 flex items-center justify-between sticky top-0 bg-white z-10">
         <button 

@@ -24,7 +24,7 @@ export default function CommitmentBenefitPage() {
     <div className="min-h-screen bg-white flex flex-col font-['Montserrat']">
       {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
-        <div className="w-[88%] h-full bg-[#007bff]" />
+        <div className="w-[99%] h-full bg-[#007bff] transition-all duration-500" />
       </div>
 
       {/* Header */}
@@ -51,7 +51,7 @@ export default function CommitmentBenefitPage() {
           {/* Muscle Graphic */}
           <div className="relative w-full flex justify-center items-center mb-12 py-4">
             <div className="relative">
-              {/* Blue X Icons as seen in image */}
+              {/* Blue X Icons */}
               <div className="absolute -top-4 -left-12 text-[#007bff]">
                 <X className="w-8 h-8 stroke-[4px]" />
               </div>
@@ -65,7 +65,7 @@ export default function CommitmentBenefitPage() {
                 <X className="w-6 h-6 stroke-[4px]" />
               </div>
 
-              {/* Flexed Arm SVG Illustration */}
+              {/* Flexed Arm Illustration */}
               <div className="w-32 h-32 text-[#007bff] drop-shadow-[0_10px_15px_rgba(0,123,255,0.2)]">
                 <svg viewBox="0 0 100 100" className="w-full h-full" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M20 70c0-10 10-30 30-30 15 0 20 15 20 20 0 10-5 25-15 30H20V70z" />

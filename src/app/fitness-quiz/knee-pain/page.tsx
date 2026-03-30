@@ -34,7 +34,7 @@ export default function KneePainPage() {
     <div className="min-h-screen bg-[#f8f9fa] flex flex-col font-['Montserrat']">
       {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
-        <div className="w-full h-full bg-[#007bff]" />
+        <div className="w-[60%] h-full bg-[#007bff] transition-all duration-500" />
       </div>
 
       {/* Header */}
@@ -70,7 +70,7 @@ export default function KneePainPage() {
               )}
             >
               <span className="text-lg font-bold text-gray-800">Não</span>
-              {hasPain === false && <CheckCircle2 className="w-6 h-6 text-[#007bff] fill-[#007bff] text-white" />}
+              {hasPain === false && <CheckCircle2 className="w-6 h-6 text-[#007bff] fill-[#007bff]" />}
             </button>
 
             <button
@@ -81,7 +81,7 @@ export default function KneePainPage() {
               )}
             >
               <span className="text-lg font-bold text-gray-800">Sim</span>
-              {hasPain === true && <CheckCircle2 className="w-6 h-6 text-[#007bff] fill-[#007bff] text-white" />}
+              {hasPain === true && <CheckCircle2 className="w-6 h-6 text-[#007bff] fill-[#007bff]" />}
             </button>
           </div>
 

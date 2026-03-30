@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -29,7 +30,7 @@ export default function WeightSelectionPage() {
     <div className="min-h-screen bg-white flex flex-col font-['Montserrat']">
       {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
-        <div className="w-[45%] h-full bg-[#007bff]" />
+        <div className="w-[15%] h-full bg-[#007bff] transition-all duration-500" />
       </div>
 
       {/* Header */}

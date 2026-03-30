@@ -29,7 +29,7 @@ export default function HeightSelectionPage() {
     <div className="min-h-screen bg-white flex flex-col font-['Montserrat']">
       {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
-        <div className="w-[30%] h-full bg-[#007bff]" />
+        <div className="w-[10%] h-full bg-[#007bff] transition-all duration-500" />
       </div>
 
       {/* Header */}
@@ -41,7 +41,7 @@ export default function HeightSelectionPage() {
           <ArrowLeft className="w-5 h-5 text-gray-600" />
         </button>
         <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2">
-          Fitify.
+          Flivy.
         </h1>
         <div className="w-10" />
       </header>
@@ -63,6 +63,7 @@ export default function HeightSelectionPage() {
                 placeholder="0"
                 className="text-4xl font-bold text-center outline-none bg-transparent w-32 placeholder:text-gray-200"
                 autoFocus
+                inputMode="decimal"
               />
               <div className="w-[2px] h-8 bg-gray-200 mx-2" />
               <span className="text-sm font-bold text-gray-400 uppercase">cm</span>

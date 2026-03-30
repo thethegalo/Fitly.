@@ -36,7 +36,7 @@ export default function SummaryPage() {
     <div className="min-h-screen bg-white flex flex-col font-['Montserrat'] overflow-x-hidden">
       {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
-        <div className="w-[5%] h-full bg-[#007bff]" />
+        <div className="w-[25%] h-full bg-[#007bff] transition-all duration-500" />
       </div>
 
       {/* Header */}

@@ -37,7 +37,7 @@ export default function BadHabitsPage() {
     <div className="min-h-screen bg-[#f8f9fa] flex flex-col font-['Montserrat']">
       {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
-        <div className="w-[98%] h-full bg-[#007bff]" />
+        <div className="w-[75%] h-full bg-[#007bff] transition-all duration-500" />
       </div>
 
       {/* Header */}

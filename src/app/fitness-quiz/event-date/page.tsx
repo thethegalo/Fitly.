@@ -25,7 +25,7 @@ export default function EventDatePage() {
     if (selectedDate) {
       const params = new URLSearchParams(searchParams);
       params.set("eventDate", selectedDate);
-      router.push(`/fitness-quiz/location?${params.toString()}`);
+      router.push(`/fitness-quiz/prediction?${params.toString()}`);
     }
   };
 
@@ -33,7 +33,7 @@ export default function EventDatePage() {
     <div className="min-h-screen bg-[#f8f9fa] flex flex-col font-['Montserrat']">
       {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
-        <div className="w-[75%] h-full bg-[#007bff]" />
+        <div className="w-[96%] h-full bg-[#007bff] transition-all duration-500" />
       </div>
 
       {/* Header */}
@@ -45,7 +45,7 @@ export default function EventDatePage() {
           <ArrowLeft className="w-5 h-5 text-gray-600" />
         </button>
         <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2">
-          Fitify.
+          Flivy.
         </h1>
         <div className="w-10" />
       </header>
@@ -82,7 +82,7 @@ export default function EventDatePage() {
           </div>
         </div>
 
-        {/* Footer Button - Opcional se quisermos forçar o clique na lista ou ter botão de continuar */}
+        {/* Footer Button */}
         <div className="fixed bottom-0 left-0 right-0 bg-[#f8f9fa]/80 backdrop-blur-md px-6 pb-10 pt-4 flex justify-center">
           <div className="w-full max-w-md">
             <Button 

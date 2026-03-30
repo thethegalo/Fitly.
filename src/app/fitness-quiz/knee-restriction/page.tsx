@@ -20,7 +20,7 @@ export default function KneeRestrictionPage() {
     <div className="min-h-screen bg-white flex flex-col font-['Montserrat'] overflow-x-hidden">
       {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
-        <div className="w-[50%] h-full bg-[#007bff]" />
+        <div className="w-[65%] h-full bg-[#007bff] transition-all duration-500" />
       </div>
 
       {/* Header */}

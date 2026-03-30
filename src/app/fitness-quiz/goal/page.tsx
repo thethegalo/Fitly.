@@ -44,7 +44,7 @@ export default function GoalSelectionPage() {
     <div className="min-h-screen bg-white flex flex-col font-['Montserrat']">
       {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
-        <div className="w-[60%] h-full bg-[#007bff]" />
+        <div className="w-[20%] h-full bg-[#007bff] transition-all duration-500" />
       </div>
 
       {/* Header */}

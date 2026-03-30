@@ -17,7 +17,7 @@ export default function LifestyleMessagePage() {
     <div className="min-h-screen bg-white flex flex-col font-['Montserrat']">
       {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
-        <div className="w-[60%] h-full bg-[#007bff]" />
+        <div className="w-[92%] h-full bg-[#007bff] transition-all duration-500" />
       </div>
 
       {/* Header */}
@@ -44,7 +44,7 @@ export default function LifestyleMessagePage() {
           {/* Thumbs Up Graphic Container */}
           <div className="relative w-full flex justify-center items-center mb-16">
             <div className="relative">
-              {/* Sparkles/Effects around the thumb - Matching the image style */}
+              {/* Sparkles/Effects around the thumb */}
               <div className="absolute -top-12 -left-12 text-[#007bff]/80 animate-pulse">
                 <Sparkle className="w-10 h-10 fill-current" />
               </div>

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
@@ -31,7 +32,6 @@ export default function PredictionPage() {
   const celebrationImage = PlaceHolderImages.find(img => img.id === "celebration-plan");
 
   const handleContinue = () => {
-    // Redireciona para a nova etapa de compromisso de tempo
     router.push(`/fitness-quiz/commitment?${searchParams.toString()}`);
   };
 
@@ -39,7 +39,7 @@ export default function PredictionPage() {
     <div className="min-h-screen bg-[#f8f9fa] flex flex-col font-['Montserrat']">
       {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
-        <div className="w-[80%] h-full bg-[#007bff]" />
+        <div className="w-[97%] h-full bg-[#007bff] transition-all duration-500" />
       </div>
 
       {/* Header */}
@@ -51,7 +51,7 @@ export default function PredictionPage() {
           <ArrowLeft className="w-5 h-5 text-gray-600" />
         </button>
         <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2">
-          Fitify.
+          Flivy.
         </h1>
         <div className="w-10" />
       </header>
@@ -76,7 +76,7 @@ export default function PredictionPage() {
 
           {/* Prediction Text */}
           <p className="text-[#999] text-base font-medium mb-10 leading-relaxed px-2">
-            Ótimas notícias! Com base em usuários do Fitify como você, conseguimos prever <span className="text-[#007bff]">que você atingirá seu objetivo em {formattedDate}.</span>
+            Ótimas notícias! Com base em usuários do Flivy como você, conseguimos prever <span className="text-[#007bff]">que você atingirá seu objetivo em {formattedDate}.</span>
           </p>
 
           {/* Event Card */}
