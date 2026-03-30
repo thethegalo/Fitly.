@@ -174,6 +174,18 @@
       "description": "Featured in dark media logos",
       "imageUrl": "https://join.gofitify.com/images/subscription/featured_in_dark.webp",
       "imageHint": "featured logos"
+    },
+    {
+      "id": "ia-adaptation-image",
+      "description": "IA Adaptation visual",
+      "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/cmnbokglz000f04jr9tz0nttk/blocks/pu7kfp02u3p0nc106h5vno7t?v=1774786802666",
+      "imageHint": "ia evolution"
+    },
+    {
+      "id": "focus-male-memoji",
+      "description": "Male focus area memoji",
+      "imageUrl": "https://join.gofitify.com/images/onboarding/body/branded_memoji/male_area_branded_memoji.webp",
+      "imageHint": "male body focus"
     }
   ]
 }
