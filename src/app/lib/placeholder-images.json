@@ -22,7 +22,7 @@
     {
       "id": "goal-muscle-female",
       "description": "Female athlete gaining muscle",
-      "imageUrl": "https://picsum.photos/seed/muscle-female/600/400",
+      "imageUrl": "https://join.gofitify.com/images/onboarding/goal/branded_memoji/goal_female_toned_branded_memoji.webp",
       "imageHint": "woman muscles"
     },
     {
@@ -34,7 +34,7 @@
     {
       "id": "goal-lose-weight-female",
       "description": "Female athlete losing weight",
-      "imageUrl": "https://picsum.photos/seed/weightloss-female/600/400",
+      "imageUrl": "https://join.gofitify.com/images/onboarding/goal/branded_memoji/goal_female_weight_branded_memoji@2x.webp",
       "imageHint": "woman weightloss"
     },
     {
@@ -46,7 +46,7 @@
     {
       "id": "goal-fit-female",
       "description": "Female athlete getting fit",
-      "imageUrl": "https://picsum.photos/seed/fit-female/600/400",
+      "imageUrl": "https://join.gofitify.com/images/onboarding/goal/branded_memoji/goal_female_fitter_branded_memoji.webp",
       "imageHint": "woman fitness"
     },
     {
@@ -58,7 +58,7 @@
     {
       "id": "summary-female",
       "description": "Motivational female athlete",
-      "imageUrl": "https://picsum.photos/seed/summary-female/600/400",
+      "imageUrl": "https://join.gofitify.com/images/pitch/female-get-toned.webp",
       "imageHint": "woman workout"
     },
     {
@@ -82,25 +82,25 @@
     {
       "id": "body-hourglass-female",
       "description": "Hourglass female body type",
-      "imageUrl": "https://picsum.photos/seed/hourglass-f/400/300",
+      "imageUrl": "https://join.gofitify.com/images/onboarding/body/branded_memoji/body_female_hourglass_branded_memoji.webp",
       "imageHint": "hourglass woman"
     },
     {
       "id": "body-rectangle-female",
       "description": "Rectangle female body type",
-      "imageUrl": "https://picsum.photos/seed/rect-f/400/300",
+      "imageUrl": "https://join.gofitify.com/images/onboarding/body/branded_memoji/body_female_rectangle_branded_memoji@2x.webp",
       "imageHint": "rectangle woman"
     },
     {
       "id": "body-pear-female",
       "description": "Pear female body type",
-      "imageUrl": "https://picsum.photos/seed/pear-f/400/300",
+      "imageUrl": "https://join.gofitify.com/images/onboarding/body/branded_memoji/body_female_pear_branded_memoji.webp",
       "imageHint": "pear woman"
     },
     {
       "id": "body-round-female",
       "description": "Round female body type",
-      "imageUrl": "https://picsum.photos/seed/round-f/400/300",
+      "imageUrl": "https://join.gofitify.com/images/onboarding/body/branded_memoji/body_female_round_branded_memoji.webp",
       "imageHint": "round woman"
     },
     {
@@ -164,16 +164,28 @@
       "imageHint": "fitness woman"
     },
     {
+      "id": "checkout-now-female",
+      "description": "Current body female",
+      "imageUrl": "https://picsum.photos/seed/now-f/400/600",
+      "imageHint": "sad woman"
+    },
+    {
+      "id": "checkout-goal-female",
+      "description": "Goal body female",
+      "imageUrl": "https://picsum.photos/seed/goal-f/400/600",
+      "imageHint": "happy woman"
+    },
+    {
       "id": "checkout-now-male",
       "description": "Current body male",
-      "imageUrl": "https://join.gofitify.com/images/subscription/goal-body/paywall_comparison_before_bigger_m_01@2x.webp",
-      "imageHint": "now body"
+      "imageUrl": "https://picsum.photos/seed/now-m/400/600",
+      "imageHint": "sad man"
     },
     {
       "id": "checkout-goal-male",
       "description": "Goal body male",
-      "imageUrl": "https://join.gofitify.com/images/subscription/goal-body/paywall_comparison_after_extra_bulky_m_01@2x.webp",
-      "imageHint": "goal body"
+      "imageUrl": "https://picsum.photos/seed/goal-m/400/600",
+      "imageHint": "happy man"
     },
     {
       "id": "guarantee-badge",

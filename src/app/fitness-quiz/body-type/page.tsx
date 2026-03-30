@@ -95,7 +95,7 @@ export default function BodyTypeSelectionPage() {
               <button
                 key={type.id}
                 onClick={() => handleSelectBodyType(type.id)}
-                className="w-full bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-md active:scale-[0.98] transition-all flex items-center justify-between text-left group h-36"
+                className="w-full bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-md active:scale-[0.98] transition-all flex items-center justify-between text-left group h-36 border border-gray-50"
               >
                 <span className="pl-8 text-xl font-bold text-gray-800">
                   {type.label}
