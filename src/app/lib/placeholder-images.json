@@ -154,13 +154,13 @@
     {
       "id": "result-athlete-male",
       "description": "Fit male athlete for results page",
-      "imageUrl": "https://picsum.photos/seed/res-male/500/800",
+      "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/cmnbokglz000f04jr9tz0nttk/blocks/wolgzc6g8bv2km814as78cyr?v=1774784119513",
       "imageHint": "fitness man"
     },
     {
       "id": "result-athlete-female",
       "description": "Fit female athlete for results page",
-      "imageUrl": "https://picsum.photos/seed/res-female/500/800",
+      "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/cmnbokglz000f04jr9tz0nttk/blocks/f2llcv5ucu1nqi4cpyzrz6q5?v=1774784145849",
       "imageHint": "fitness woman"
     },
     {

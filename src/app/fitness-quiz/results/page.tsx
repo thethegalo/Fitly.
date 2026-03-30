@@ -47,7 +47,7 @@ export default function ResultsPage() {
   );
 
   return (
-    <div className="min-h-screen bg-white flex flex-col font-['Montserrat']">
+    <div className="min-h-screen bg-white flex flex-col font-['Montserrat'] overflow-x-hidden">
       {/* Header */}
       <header className="px-4 h-16 flex items-center justify-between sticky top-0 bg-white z-20">
         <button 
@@ -63,14 +63,14 @@ export default function ResultsPage() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 px-6 pt-10 pb-32 relative overflow-x-hidden">
-        <h2 className="text-[28px] font-[900] mb-12 text-black leading-tight text-left">
+      <main className="flex-1 px-6 pt-10 pb-32">
+        <h2 className="text-[32px] font-[900] mb-12 text-black leading-tight text-left">
           O seu Plano está pronto
         </h2>
 
-        <div className="flex justify-between items-start relative min-h-[450px]">
+        <div className="flex justify-between items-start gap-4">
           {/* Summary Items */}
-          <div className="space-y-8 z-10 w-full sm:w-1/2">
+          <div className="space-y-8 flex-1 z-10">
             {[
               { icon: Target, label: goalLabels[goalId], sub: "Objetivo" },
               { icon: Calendar, label: planDuration[commitment], sub: "Duração" },
@@ -90,22 +90,23 @@ export default function ResultsPage() {
             ))}
           </div>
 
-          {/* Athlete Image - Positioned as in the reference */}
-          <div className="absolute top-0 -right-4 w-[200px] sm:w-[300px] h-[500px] opacity-100 pointer-events-none">
-            <Image
-              src={athleteImage?.imageUrl || "https://picsum.photos/seed/result/500/800"}
-              alt="Athlete"
-              fill
-              className="object-contain object-right-bottom"
-              priority
-              data-ai-hint={athleteImage?.imageHint || "fitness athlete"}
-              unoptimized
-            />
+          {/* Athlete Image */}
+          <div className="relative w-[180px] sm:w-[300px] aspect-[2/3] shrink-0 rounded-[2rem] overflow-hidden shadow-2xl">
+            {athleteImage?.imageUrl && (
+              <Image
+                src={athleteImage.imageUrl}
+                alt="Athlete"
+                fill
+                className="object-cover"
+                priority
+                unoptimized
+              />
+            )}
           </div>
         </div>
 
         {/* Footer Button Container */}
-        <div className="fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-md px-6 pb-10 pt-4 flex justify-center border-t border-gray-50">
+        <div className="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md px-6 pb-10 pt-4 flex justify-center border-t border-gray-50">
           <div className="w-full max-w-md">
             <Button 
               onClick={() => router.push(`/fitness-quiz/checkout?${searchParams.toString()}`)}
