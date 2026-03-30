@@ -31,10 +31,10 @@ export default function CheckoutPage() {
   };
 
   const images = {
-    now: PlaceHolderImages.find(img => img.id === "checkout-now-male"),
-    goal: PlaceHolderImages.find(img => img.id === "checkout-goal-male"),
-    badge: PlaceHolderImages.find(img => img.id === "guarantee-badge"),
-    featured: PlaceHolderImages.find(img => img.id === "featured-in")
+    now: "https://join.gofitify.com/images/subscription/goal-body/paywall_comparison_before_bigger_m_01@2x.webp",
+    goal: "https://join.gofitify.com/images/subscription/goal-body/paywall_comparison_after_extra_bulky_m_01@2x.webp",
+    badge: "https://join.gofitify.com/images/subscription/money-back/money_back.svg",
+    featured: "https://join.gofitify.com/images/subscription/featured_in_dark.webp"
   };
 
   const [selectedPlan, setSelectedPlan] = useState("4-weeks");
@@ -110,7 +110,7 @@ export default function CheckoutPage() {
 
   return (
     <div className="min-h-screen bg-white flex flex-col font-['Montserrat'] pb-20">
-      {/* Top Banner */}
+      {/* Top Header */}
       <div className="bg-white px-4 h-16 flex items-center justify-between sticky top-0 z-50 border-b border-gray-100 shadow-sm">
         <h1 className="text-2xl font-black tracking-tighter">Fitify.</h1>
         <div className="flex items-center gap-3">
@@ -126,53 +126,51 @@ export default function CheckoutPage() {
 
       <main className="flex-1 max-w-xl mx-auto w-full px-6 pt-10 space-y-16">
         
-        {/* Comparison Section */}
+        {/* Comparison Section Refined to match Screenshot */}
         <section className="space-y-10">
           <div className="flex gap-4">
+            {/* Agora Column */}
             <div className="flex-1 space-y-4">
-              <p className="text-center text-[10px] font-black text-gray-400 uppercase tracking-widest">Agora</p>
-              <div className="relative aspect-[1/1.4] rounded-[2rem] overflow-hidden shadow-inner bg-gray-50 border border-gray-100">
-                {images.now?.imageUrl && (
-                  <Image src={images.now.imageUrl} alt="Agora" fill className="object-cover" unoptimized priority />
-                )}
+              <p className="text-center text-[11px] font-[900] text-gray-300 uppercase tracking-widest">Agora</p>
+              <div className="relative aspect-[1/1.3] rounded-[2.5rem] overflow-hidden shadow-inner bg-gray-50 border border-gray-100">
+                <Image src={images.now} alt="Agora" fill className="object-cover" unoptimized priority />
               </div>
-              <div className="space-y-3">
-                <div className="text-center">
-                  <p className="text-[9px] text-gray-400 font-bold uppercase tracking-wider mb-1">Gordura corporal</p>
-                  <p className="text-[13px] font-black text-black">Muito alta</p>
-                  <div className="w-full h-1 bg-gray-100 rounded-full mt-2 overflow-hidden">
+              <div className="space-y-5 pt-2">
+                <div className="text-center space-y-1.5">
+                  <p className="text-[10px] text-gray-400 font-[800] uppercase tracking-wide">Gordura corporal</p>
+                  <p className="text-[14px] font-black text-black">Muito alta</p>
+                  <div className="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
                     <div className="w-[85%] h-full bg-[#007bff]" />
                   </div>
                 </div>
-                <div className="text-center">
-                  <p className="text-[9px] text-gray-400 font-bold uppercase tracking-wider mb-1">Nível de fitness</p>
-                  <p className="text-[13px] font-black text-black">Iniciante</p>
-                  <div className="w-full h-1 bg-gray-100 rounded-full mt-2 overflow-hidden">
+                <div className="text-center space-y-1.5">
+                  <p className="text-[10px] text-gray-400 font-[800] uppercase tracking-wide">Nível de fitness</p>
+                  <p className="text-[14px] font-black text-black">Iniciante</p>
+                  <div className="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
                     <div className="w-[20%] h-full bg-[#007bff]" />
                   </div>
                 </div>
               </div>
             </div>
 
+            {/* Objetivo Column */}
             <div className="flex-1 space-y-4">
-              <p className="text-center text-[10px] font-black text-[#007bff] uppercase tracking-widest">Seu objetivo</p>
-              <div className="relative aspect-[1/1.4] rounded-[2rem] overflow-hidden shadow-inner bg-blue-50 border border-blue-100">
-                {images.goal?.imageUrl && (
-                  <Image src={images.goal.imageUrl} alt="Objetivo" fill className="object-cover" unoptimized priority />
-                )}
+              <p className="text-center text-[11px] font-[900] text-[#007bff] uppercase tracking-widest">Seu objetivo</p>
+              <div className="relative aspect-[1/1.3] rounded-[2.5rem] overflow-hidden shadow-inner bg-blue-50 border border-blue-100">
+                <Image src={images.goal} alt="Objetivo" fill className="object-cover" unoptimized priority />
               </div>
-              <div className="space-y-3">
-                <div className="text-center">
-                  <p className="text-[9px] text-gray-400 font-bold uppercase tracking-wider mb-1">Gordura corporal</p>
-                  <p className="text-[13px] font-black text-black">Normal</p>
-                  <div className="w-full h-1 bg-gray-100 rounded-full mt-2 overflow-hidden">
+              <div className="space-y-5 pt-2">
+                <div className="text-center space-y-1.5">
+                  <p className="text-[10px] text-gray-400 font-[800] uppercase tracking-wide">Gordura corporal</p>
+                  <p className="text-[14px] font-black text-black">Normal</p>
+                  <div className="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
                     <div className="w-[45%] h-full bg-[#007bff]" />
                   </div>
                 </div>
-                <div className="text-center">
-                  <p className="text-[9px] text-gray-400 font-bold uppercase tracking-wider mb-1">Nível de fitness</p>
-                  <p className="text-[13px] font-black text-black">Avançado</p>
-                  <div className="w-full h-1 bg-gray-100 rounded-full mt-2 overflow-hidden">
+                <div className="text-center space-y-1.5">
+                  <p className="text-[10px] text-gray-400 font-[800] uppercase tracking-wide">Nível de fitness</p>
+                  <p className="text-[14px] font-black text-black">Avançado</p>
+                  <div className="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
                     <div className="w-[90%] h-full bg-[#007bff]" />
                   </div>
                 </div>
@@ -181,9 +179,9 @@ export default function CheckoutPage() {
           </div>
         </section>
 
-        {/* Pricing Title */}
-        <section className="text-center space-y-8">
-          <h2 className="text-2xl font-black leading-[1.15] text-black px-2 uppercase italic">
+        {/* Pricing Title - Bold Italic Styled */}
+        <section className="text-center space-y-10">
+          <h2 className="text-[28px] font-black leading-[1.1] text-black px-2 uppercase italic tracking-tighter">
             O seu plano de treino personalizado está pronto!
           </h2>
           <PricingSection />
@@ -191,7 +189,7 @@ export default function CheckoutPage() {
 
         {/* Highlights */}
         <section className="space-y-8">
-          <h3 className="text-xl font-black text-black text-center uppercase">Destaques do plano</h3>
+          <h3 className="text-[15px] font-black text-black text-center uppercase tracking-wider">Destaques do plano</h3>
           <div className="space-y-6 px-2">
             {[
               { icon: Zap, title: "Emagreça e tonifique", desc: "com seu plano de treino personalizado" },
@@ -213,19 +211,17 @@ export default function CheckoutPage() {
           </div>
         </section>
 
-        {/* Media Mentions - Branded */}
+        {/* Media Mentions */}
         <section className="space-y-8 py-4">
-          <h3 className="text-[13px] font-black text-black text-center uppercase tracking-widest">Como visto em</h3>
-          <div className="relative w-full h-24 opacity-60 grayscale">
-            {images.featured?.imageUrl && (
-              <Image 
-                src={images.featured.imageUrl} 
-                alt="Featured in logos" 
-                fill 
-                className="object-contain" 
-                unoptimized 
-              />
-            )}
+          <h3 className="text-[12px] font-black text-black text-center uppercase tracking-[0.2em] opacity-40">Como visto em</h3>
+          <div className="relative w-full h-16 opacity-50 grayscale flex items-center justify-center px-4">
+            <Image 
+              src={images.featured} 
+              alt="Featured in logos" 
+              fill 
+              className="object-contain" 
+              unoptimized 
+            />
           </div>
         </section>
 
@@ -236,7 +232,7 @@ export default function CheckoutPage() {
             { name: "Marcos M.", stars: 5, text: "Excelente. Eu que tenho uma rotina corrida e não gosto de ir para academia estou adorando, pois consigo me exercitar facilmente em casa com exercícios rápidos e adequados para o meu ritmo e idade." },
             { name: "Fernando V.", stars: 5, text: "Muito bom esse app! Ele planeja treino de acordo com sua necessidade. Como sou sedentarista tive treino inicial leve com 10 min. Foi ótimo!! Fiquei dolorido mas não me descurou quando você tá começando, isso dá vontade de seguir em frente!" },
           ].map((t, i) => (
-            <div key={i} className="bg-white border border-gray-100 rounded-[2rem] p-8 shadow-sm space-y-4">
+            <div key={i} className="bg-white border border-gray-100 rounded-[2.5rem] p-8 shadow-sm space-y-4">
               <div className="flex justify-between items-center">
                 <p className="text-sm font-black text-black">{t.name}</p>
                 <div className="flex gap-0.5">
@@ -251,50 +247,48 @@ export default function CheckoutPage() {
           <p className="text-[9px] text-gray-400 text-center font-bold">* Avaliações da App Store e do Google Play</p>
         </section>
 
-        {/* Repeating Pricing Section */}
+        {/* Re-Pricing for scroll conversion */}
         <section className="text-center space-y-8 pt-10">
-          <h2 className="text-2xl font-black leading-[1.15] text-black px-2 uppercase italic">
+          <h2 className="text-[26px] font-black leading-[1.1] text-black px-2 uppercase italic">
             O seu plano de treino personalizado está pronto!
           </h2>
           <PricingSection />
         </section>
 
         {/* Guarantee Section */}
-        <section className="bg-gray-50 rounded-[2.5rem] p-10 text-center space-y-6">
-          <div className="relative w-28 h-28 mx-auto">
-            {images.badge?.imageUrl && (
-              <Image 
-                src={images.badge.imageUrl} 
-                alt="Garantia" 
-                fill 
-                className="object-contain" 
-                unoptimized 
-              />
-            )}
+        <section className="bg-gray-50 rounded-[3rem] p-10 text-center space-y-6 border border-gray-100">
+          <div className="relative w-24 h-24 mx-auto">
+            <Image 
+              src={images.badge} 
+              alt="Garantia" 
+              fill 
+              className="object-contain" 
+              unoptimized 
+            />
           </div>
-          <h3 className="text-lg font-black text-black uppercase italic">Garantia de reembolso de 30 dias</h3>
-          <p className="text-[11px] font-medium text-gray-500 leading-relaxed px-2">
+          <h3 className="text-[17px] font-black text-black uppercase italic tracking-tight">Garantia de reembolso de 30 dias</h3>
+          <p className="text-[11px] font-medium text-gray-400 leading-relaxed px-2">
             Temos certeza de que você ficará satisfeito com nosso plano de treino. Se você testar o plano por 30 dias e não obtiver resultados, entre em contato conosco e nós devolveremos seu dinheiro.
           </p>
-          <div className="pt-6 space-y-4">
+          <div className="pt-6 space-y-5">
             <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest flex items-center justify-center gap-2">
-              <Lock className="w-3.5 h-3.5" />
+              <Lock className="w-3 h-3" />
               Pagamento seguro e garantido
             </p>
-            <div className="flex justify-center gap-6 opacity-40 grayscale scale-110">
-              <Image src="https://join.gofitify.com/images/subscription/payment/visa.svg" alt="Visa" width={30} height={20} />
-              <Image src="https://join.gofitify.com/images/subscription/payment/mastercard.svg" alt="Mastercard" width={30} height={20} />
-              <Image src="https://join.gofitify.com/images/subscription/payment/amex.svg" alt="Amex" width={30} height={20} />
-              <Image src="https://join.gofitify.com/images/subscription/payment/paypal.svg" alt="Paypal" width={30} height={20} />
-              <Apple className="w-6 h-6" />
+            <div className="flex justify-center items-center gap-6 opacity-40 grayscale h-6">
+              <Image src="https://join.gofitify.com/images/subscription/payment/visa.svg" alt="Visa" width={35} height={12} unoptimized />
+              <Image src="https://join.gofitify.com/images/subscription/payment/mastercard.svg" alt="Mastercard" width={30} height={18} unoptimized />
+              <Image src="https://join.gofitify.com/images/subscription/payment/amex.svg" alt="Amex" width={30} height={18} unoptimized />
+              <Image src="https://join.gofitify.com/images/subscription/payment/paypal.svg" alt="Paypal" width={45} height={12} unoptimized />
+              <Apple className="w-5 h-5 text-black" />
             </div>
           </div>
         </section>
 
         {/* Footer */}
-        <footer className="pt-10 pb-12 text-center space-y-4 border-t border-gray-100">
-           <p className="text-[10px] font-bold text-gray-400">© Fitify Workouts s.r.o., 2025</p>
-           <div className="flex justify-center gap-6 text-[10px] font-bold text-gray-500 underline decoration-gray-300 underline-offset-4">
+        <footer className="pt-10 pb-16 text-center space-y-5 border-t border-gray-100">
+           <p className="text-[10px] font-bold text-gray-400 tracking-tight">© Fitify Workouts s.r.o., 2025</p>
+           <div className="flex justify-center gap-6 text-[10px] font-bold text-gray-500 underline decoration-gray-200 underline-offset-4">
              <button>Política de Privacidade</button>
              <button>Termos de Serviço</button>
            </div>
