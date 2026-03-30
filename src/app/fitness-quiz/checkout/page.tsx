@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Check, Star, Zap, Clock, Dumbbell, ShieldCheck, MessageCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import Link from "next/link";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -32,15 +33,19 @@ export default function CheckoutPage() {
     return `${m}:${s.toString().padStart(2, '0')}`;
   };
 
+  const isFemale = gender === "female";
+  const nowImageId = isFemale ? "checkout-now-female" : "checkout-now-male";
+  const goalImageId = isFemale ? "checkout-goal-female" : "checkout-goal-male";
+
   const images = {
-    now: PlaceHolderImages.find(img => img.id === (gender === "female" ? "checkout-now-female" : "checkout-now-male"))?.imageUrl || "",
-    goal: PlaceHolderImages.find(img => img.id === (gender === "female" ? "checkout-goal-female" : "checkout-goal-male"))?.imageUrl || "",
+    now: PlaceHolderImages.find(img => img.id === nowImageId)?.imageUrl || "",
+    goal: PlaceHolderImages.find(img => img.id === goalImageId)?.imageUrl || "",
     badge: PlaceHolderImages.find(img => img.id === "guarantee-badge")?.imageUrl || "",
     featured: PlaceHolderImages.find(img => img.id === "featured-in")?.imageUrl || "",
   };
 
   const plans = [
-    { id: "1-week", label: "Plano de 1 semanas", price: "R$ 4,38", oldPrice: "R$ 11,20", discount: "61% DE DESCONTO", sub: "por dia" },
+    { id: "1-week", label: "Plano de 1 semana", price: "R$ 4,38", oldPrice: "R$ 11,20", discount: "61% DE DESCONTO", sub: "por dia" },
     { id: "4-weeks", label: "Plano de 4 semanas", price: "R$ 2,38", oldPrice: "R$ 6,10", discount: "61% DE DESCONTO", popular: true, sub: "por dia" },
     { id: "12-weeks", label: "Plano de 12 semanas", price: "R$ 1,59", oldPrice: "R$ 4,07", discount: "61% DE DESCONTO", sub: "por dia" },
   ];
@@ -144,19 +149,13 @@ export default function CheckoutPage() {
     <div className="min-h-screen bg-[#fcfcfc] flex flex-col font-['Montserrat'] pb-20">
       <header className="bg-white px-4 h-16 flex items-center justify-between sticky top-0 z-50 border-b border-gray-100 shadow-sm">
         <h1 className="text-2xl font-black tracking-tighter">Fitify.</h1>
-        <div className="flex items-center gap-3">
-          <div className="hidden xs:flex flex-col items-end">
-             <span className="text-[8px] font-bold text-gray-400 uppercase tracking-tight">Desconto termina em:</span>
-             <span className="text-[10px] text-black font-black">{formatTime(timeLeft)}</span>
-          </div>
-          <Button size="sm" className="bg-[#007bff] hover:bg-[#0056b3] rounded-full text-[10px] font-black px-4 h-8 uppercase">
-            Obter meu plano
-          </Button>
-        </div>
+        <Button size="sm" className="bg-[#007bff] hover:bg-[#0056b3] rounded-full text-[10px] font-black px-6 h-10 uppercase">
+          Obter meu plano
+        </Button>
       </header>
 
       <main className="flex-1 max-w-xl mx-auto w-full px-6 pt-10 space-y-16">
-        <section className="bg-white rounded-[3rem] p-8 shadow-sm border border-gray-50">
+        <section className="bg-white rounded-[3rem] p-8 shadow-[0_10px_40px_rgba(0,0,0,0.03)] border border-gray-50">
           <div className="flex gap-4">
             <div className="flex-1 space-y-4">
               <p className="text-center text-[10px] font-black text-gray-300 uppercase tracking-widest border-b border-gray-50 pb-2">Agora</p>
@@ -257,7 +256,7 @@ export default function CheckoutPage() {
           />
           <ReviewItem 
             name="Fernando V." 
-            text="Muito bom esse app!! Ele planeja treino de acordo com sua necessidade. Como sou sedentária fiz treino inicial leve com 20 min. Foi ótimo!! Fiquei dolorida meu dia já começou animado você já tá começando, isso dá vontade de seguir em frente!! Custa uns 250 por 1 ano!!!"
+            text="Muito bom esse app!! Ele planeja treino de acordo com sua necessidade. Como sou sedentária fiz treino inicial leve com 20 min. Foi ótimo!! Fiquei dolorida meu dia já começou animado você já tá começando, isso dá vontade de seguir em frente!!"
           />
           <p className="text-[9px] text-gray-400 text-center font-bold uppercase tracking-tight">Avaliações da App Store e Google Play</p>
         </section>
@@ -296,5 +295,3 @@ export default function CheckoutPage() {
     </div>
   );
 }
-
-import Link from "next/link";
