@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
@@ -17,13 +16,12 @@ export default function StartingMotivationPage() {
   const handleSelectMotivation = (id: string) => {
     const params = new URLSearchParams(searchParams);
     params.set("startingMotivation", id);
-    // Redireciona para a nova etapa de escolha de dias
     router.push(`/fitness-quiz/workout-days?${params.toString()}`);
   };
 
   return (
     <div className="min-h-screen bg-[#f8f9fa] flex flex-col font-['Montserrat']">
-      {/* Progress Bar - Close to the end */}
+      {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
         <div className="w-[98%] h-full bg-[#007bff]" />
       </div>
@@ -37,7 +35,7 @@ export default function StartingMotivationPage() {
           <ArrowLeft className="w-5 h-5 text-gray-600" />
         </button>
         <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2">
-          Fitify.
+          fitly.
         </h1>
         <div className="w-10" />
       </header>

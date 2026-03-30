@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -14,12 +13,12 @@ export default function Home() {
     <div className="min-h-screen bg-white flex flex-col items-center py-12 px-6 font-['Montserrat'] overflow-x-hidden">
       {/* Logo */}
       <header className="mb-10 text-center">
-        <h1 className="text-[44px] font-[900] tracking-tighter text-black leading-none">Flivy.</h1>
+        <h1 className="text-[44px] font-[900] tracking-tighter text-black leading-none">fitly.</h1>
       </header>
 
       {/* Hero Section */}
       <main className="w-full max-w-[800px] flex flex-col items-center text-center">
-        <h2 className="text-[34px] sm:text-[46px] font-[900] mb-6 leading-[1.1] tracking-tight text-black px-4 uppercase">
+        <h2 className="text-[34px] sm:text-[46px] font-[900] mb-6 leading-[1.1] tracking-tight text-black px-4 uppercase text-center">
           PLANO DE TREINO<br className="hidden sm:block" /> DE CALISTENIA
         </h2>
         

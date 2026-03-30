@@ -1,11 +1,10 @@
-
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'Flivy | Plano de Calistenia Personalizado',
-  description: 'Alcance o corpo dos seus sonhos com o plano de treino personalizado da Flivy.',
+  title: 'fitly. | Plano de Calistenia Personalizado',
+  description: 'Alcance o corpo dos seus sonhos com o plano de treino personalizado da fitly.',
 };
 
 export default function RootLayout({

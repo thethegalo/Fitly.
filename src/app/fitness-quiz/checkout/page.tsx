@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -32,6 +31,8 @@ export default function CheckoutPage() {
   };
 
   const isFemale = gender === "female";
+  
+  // Imagens definitivas baseadas no gênero
   const nowImageId = isFemale ? "checkout-now-female" : "checkout-now-male";
   const goalImageId = isFemale ? "checkout-goal-female" : "checkout-goal-male";
 
@@ -50,16 +51,16 @@ export default function CheckoutPage() {
 
   return (
     <div className="min-h-screen bg-[#fcfcfc] flex flex-col font-['Montserrat'] pb-20">
-      {/* Header Fiel ao Design Fitify */}
+      {/* Header Fiel ao Design Fitify/fitly */}
       <header className="bg-white px-6 h-20 flex items-center justify-between sticky top-0 z-50 border-b border-gray-100">
-        <h1 className="text-3xl font-black tracking-tighter">Fitify.</h1>
+        <h1 className="text-3xl font-black tracking-tighter">fitly.</h1>
         <Button className="bg-[#007bff] hover:bg-[#0056b3] rounded-full text-[12px] font-black px-8 h-12 uppercase transition-all active:scale-[0.98]">
           Obter meu plano
         </Button>
       </header>
 
       <main className="flex-1 max-w-xl mx-auto w-full px-4 pt-8 space-y-12">
-        {/* Card de Comparação EXATO ao Screenshot Fornecido */}
+        {/* Card de Comparação Fiel ao Screenshot */}
         <section className="bg-white rounded-[2rem] p-6 shadow-[0_15px_50px_rgba(0,0,0,0.04)] border border-gray-50 overflow-hidden">
           <div className="flex gap-4">
             {/* AGORA */}
@@ -150,7 +151,7 @@ export default function CheckoutPage() {
                 <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center">
                   <Check className="w-3 h-3 text-white stroke-[4px]" />
                 </div>
-                <span className="text-sm font-black italic tracking-tighter">Fitify_61</span>
+                <span className="text-sm font-black italic tracking-tighter">fitly_61</span>
               </div>
               <span className="text-sm font-black">61% DE DESCONTO</span>
             </div>
@@ -275,7 +276,7 @@ export default function CheckoutPage() {
         </section>
 
         <footer className="py-16 text-center space-y-6 border-t border-gray-100">
-          <p className="text-[10px] text-gray-400 font-bold uppercase tracking-[0.2em]">© Fitify Workouts s.r.o., 2025</p>
+          <p className="text-[10px] text-gray-400 font-bold uppercase tracking-[0.2em]">© fitly. Workouts s.r.o., 2025</p>
           <div className="flex justify-center gap-10 text-[11px] font-black text-gray-400 uppercase tracking-tight">
              <Link href="#" className="underline decoration-gray-200 hover:text-black transition-colors">Política de Privacidade</Link>
              <Link href="#" className="underline decoration-gray-200 hover:text-black transition-colors">Termos de Serviço</Link>
