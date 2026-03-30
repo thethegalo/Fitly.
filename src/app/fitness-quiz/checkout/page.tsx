@@ -32,7 +32,7 @@ export default function CheckoutPage() {
 
   const isFemale = gender === "female";
   
-  // Imagens DEFINITIVAS conforme links fornecidos
+  // Imagens DEFINITIVAS - Feminino vs Masculino
   const nowImage = isFemale 
     ? "https://join.gofitify.com/images/subscription/goal-body/paywall_comparison_before_midsized_f_01.webp"
     : "https://join.gofitify.com/images/subscription/goal-body/paywall_comparison_before_bigger_m_01@2x.webp";
@@ -42,8 +42,8 @@ export default function CheckoutPage() {
     : "https://join.gofitify.com/images/subscription/goal-body/paywall_comparison_after_extra_bulky_m_01@2x.webp";
 
   const images = {
-    badge: PlaceHolderImages.find(img => img.id === "guarantee-badge")?.imageUrl || "",
-    featured: PlaceHolderImages.find(img => img.id === "featured-in")?.imageUrl || "",
+    badge: PlaceHolderImages.find(img => img.id === "guarantee-badge")?.imageUrl || "https://join.gofitify.com/images/subscription/money-back/money_back.svg",
+    featured: PlaceHolderImages.find(img => img.id === "featured-in")?.imageUrl || "https://join.gofitify.com/images/subscription/featured_in_dark.webp",
   };
 
   const plans = [
@@ -206,7 +206,7 @@ export default function CheckoutPage() {
           </Button>
         </section>
 
-        {/* Destaques e Depoimentos fitly. */}
+        {/* Destaques fitly. */}
         <section className="space-y-16">
           <div className="space-y-10">
             <h3 className="text-2xl font-[900] text-black text-center uppercase italic tracking-tight">Destaques do plano</h3>
@@ -234,7 +234,7 @@ export default function CheckoutPage() {
           <div className="space-y-6">
             <h3 className="text-[11px] font-[900] text-gray-300 text-center uppercase tracking-[0.4em]">Como visto em</h3>
             <div className="relative w-full h-16 opacity-30 grayscale flex items-center justify-center">
-              {images.featured && <Image src={images.featured} alt="Featured in" fill className="object-contain" unoptimized={true} />}
+              <Image src={images.featured} alt="Featured in" fill className="object-contain" unoptimized={true} />
             </div>
           </div>
 
@@ -254,10 +254,10 @@ export default function CheckoutPage() {
             <p className="text-[10px] text-gray-400 text-center font-[900] uppercase tracking-widest pt-4">Avaliações da App Store e Google Play</p>
           </div>
 
-          {/* Garantia Selo Dourado fitly. */}
+          {/* Garantia fitly. */}
           <div className="bg-white rounded-[3rem] p-10 text-center space-y-6 border border-gray-100 shadow-xl shadow-gray-50/50 relative overflow-hidden">
             <div className="relative w-32 h-32 mx-auto z-10 mb-2">
-              {images.badge && <Image src={images.badge} alt="Garantia" fill className="object-contain" unoptimized={true} />}
+              <Image src={images.badge} alt="Garantia" fill className="object-contain" unoptimized={true} />
             </div>
             <div className="space-y-4 relative z-10">
               <h3 className="text-2xl font-[900] text-black uppercase italic tracking-tighter">Garantia de reembolso de 30 dias</h3>
@@ -265,21 +265,11 @@ export default function CheckoutPage() {
                 Temos certeza de que você ficará satisfeito com nosso plano de treino. Se você testar o plano por 30 dias e não obtiver resultados, entre em contato conosco e nós devolveremos seu dinheiro.
               </p>
             </div>
-            <div className="pt-8 border-t border-gray-50 flex flex-col items-center gap-6">
-               <p className="text-[10px] font-[900] text-black uppercase tracking-[0.3em]">Pagamento seguro e garantido</p>
-               <div className="flex gap-4 opacity-40">
-                  {[1, 2, 3, 4].map(i => <div key={i} className="w-12 h-7 bg-gray-200 rounded"></div>)}
-               </div>
-            </div>
           </div>
         </section>
 
         <footer className="py-20 text-center space-y-8 border-t border-gray-100">
           <p className="text-[10px] text-gray-400 font-[900] uppercase tracking-[0.3em]">© fitly. Workouts s.r.o., 2025</p>
-          <div className="flex justify-center gap-12 text-[11px] font-[900] text-gray-400 uppercase tracking-tight">
-             <Link href="#" className="underline decoration-gray-200 hover:text-black transition-colors">Política de Privacidade</Link>
-             <Link href="#" className="underline decoration-gray-200 hover:text-black transition-colors">Termos de Serviço</Link>
-          </div>
         </footer>
       </main>
 

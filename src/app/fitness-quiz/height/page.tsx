@@ -26,7 +26,7 @@ export default function HeightSelectionPage() {
 
   return (
     <div className="min-h-screen bg-white flex flex-col font-['Montserrat'] overflow-x-hidden">
-      {/* Progress Bar */}
+      {/* Progress Bar - 7% */}
       <div className="w-full h-1 bg-gray-100">
         <div className="w-[7%] h-full bg-[#007bff] transition-all duration-500" />
       </div>
@@ -52,7 +52,6 @@ export default function HeightSelectionPage() {
         </h2>
 
         <div className="w-full max-w-md flex flex-col items-center">
-          {/* Height Input Container */}
           <div className="w-full border-2 border-black rounded-3xl p-6 mb-6 flex items-center justify-center relative bg-white shadow-sm focus-within:border-[#007bff] transition-colors">
             <div className="flex items-center gap-1">
               <input
@@ -69,7 +68,6 @@ export default function HeightSelectionPage() {
             </div>
           </div>
 
-          {/* Unit Toggle */}
           <div className="bg-gray-50 p-1.5 rounded-full flex items-center gap-1 border border-gray-100">
             <button
               onClick={() => setUnit("cm")}
@@ -96,7 +94,6 @@ export default function HeightSelectionPage() {
           )}
         </div>
 
-        {/* Footer Button */}
         <div className="mt-auto w-full max-w-md pb-12 px-4">
           <Button 
             onClick={handleContinue}

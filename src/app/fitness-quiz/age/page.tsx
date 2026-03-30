@@ -23,7 +23,7 @@ export default function AgeSelectionPage() {
 
   return (
     <div className="min-h-screen bg-white flex flex-col font-['Montserrat'] overflow-x-hidden">
-      {/* Progress Bar */}
+      {/* Progress Bar - 5% */}
       <div className="w-full h-1 bg-gray-100">
         <div className="w-[5%] h-full bg-[#007bff] transition-all duration-500" />
       </div>

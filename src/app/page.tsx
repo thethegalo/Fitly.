@@ -31,8 +31,8 @@ export default function Home() {
           </p>
         </div>
 
-        {/* Gender Selection Cards - Side by Side on Mobile */}
-        <div className="grid grid-cols-2 gap-3 sm:gap-8 w-full">
+        {/* Gender Selection Cards - Lado a Lado no Mobile */}
+        <div className="grid grid-cols-2 gap-3 sm:gap-8 w-full max-w-2xl">
           {/* Female Option */}
           <Link href="/fitness-quiz/age?gender=female" className="group active:scale-[0.98] transition-transform">
             <div className="bg-[#007bff] rounded-[1.5rem] sm:rounded-[2.5rem] overflow-hidden shadow-xl shadow-blue-100/50 h-full flex flex-col">
