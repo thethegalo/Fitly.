@@ -5,12 +5,15 @@ import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { Check, Star, Lock, Apple, Zap, Timer, Dumbbell, Target } from "lucide-react";
+import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function CheckoutPage() {
   const [timeLeft, setTimeLeft] = useState(586);
   const [promoTime, setPromoTime] = useState(586);
+  const searchParams = useSearchParams();
+  const gender = searchParams.get("gender") || "male";
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -26,12 +29,10 @@ export default function CheckoutPage() {
     return `${m}:${s.toString().padStart(2, '0')}`;
   };
 
-  const images = {
-    now: "https://join.gofitify.com/images/subscription/goal-body/paywall_comparison_before_bigger_m_01@2x.webp",
-    goal: "https://join.gofitify.com/images/subscription/goal-body/paywall_comparison_after_extra_bulky_m_01@2x.webp",
-    badge: "https://join.gofitify.com/images/subscription/money-back/money_back.svg",
-    featured: "https://join.gofitify.com/images/subscription/featured_in_dark.webp"
-  };
+  const nowImg = PlaceHolderImages.find(img => img.id === (gender === "female" ? "checkout-now-female" : "checkout-now-male"))?.imageUrl || "";
+  const goalImg = PlaceHolderImages.find(img => img.id === (gender === "female" ? "checkout-goal-female" : "checkout-goal-male"))?.imageUrl || "";
+  const badgeImg = PlaceHolderImages.find(img => img.id === "guarantee-badge")?.imageUrl || "";
+  const featuredImg = PlaceHolderImages.find(img => img.id === "featured-in")?.imageUrl || "";
 
   const [selectedPlan, setSelectedPlan] = useState("4-weeks");
 
@@ -125,7 +126,7 @@ export default function CheckoutPage() {
             <div className="flex-1 space-y-4">
               <p className="text-center text-[11px] font-[900] text-gray-300 uppercase tracking-widest">Agora</p>
               <div className="relative aspect-[1/1.3] rounded-[2.5rem] overflow-hidden shadow-inner bg-gray-50 border border-gray-100">
-                <Image src={images.now} alt="Agora" fill className="object-cover" unoptimized priority />
+                {nowImg && <Image src={nowImg} alt="Agora" fill className="object-cover" unoptimized priority />}
               </div>
               <div className="space-y-5 pt-2">
                 <div className="text-center space-y-1.5">
@@ -148,7 +149,7 @@ export default function CheckoutPage() {
             <div className="flex-1 space-y-4">
               <p className="text-center text-[11px] font-[900] text-[#007bff] uppercase tracking-widest">Seu objetivo</p>
               <div className="relative aspect-[1/1.3] rounded-[2.5rem] overflow-hidden shadow-inner bg-blue-50 border border-blue-100">
-                <Image src={images.goal} alt="Objetivo" fill className="object-cover" unoptimized priority />
+                {goalImg && <Image src={goalImg} alt="Objetivo" fill className="object-cover" unoptimized priority />}
               </div>
               <div className="space-y-5 pt-2">
                 <div className="text-center space-y-1.5">
@@ -180,13 +181,13 @@ export default function CheckoutPage() {
         <section className="space-y-8 py-4">
           <h3 className="text-[12px] font-black text-black text-center uppercase tracking-[0.2em] opacity-40">Como visto em</h3>
           <div className="relative w-full h-16 opacity-50 grayscale flex items-center justify-center px-4">
-            <Image src={images.featured} alt="Featured in logos" fill className="object-contain" unoptimized />
+            {featuredImg && <Image src={featuredImg} alt="Featured in logos" fill className="object-contain" unoptimized />}
           </div>
         </section>
 
         <section className="bg-gray-50 rounded-[3rem] p-10 text-center space-y-6 border border-gray-100">
           <div className="relative w-24 h-24 mx-auto">
-            <Image src={images.badge} alt="Garantia" fill className="object-contain" unoptimized />
+            {badgeImg && <Image src={badgeImg} alt="Garantia" fill className="object-contain" unoptimized />}
           </div>
           <h3 className="text-[17px] font-black text-black uppercase italic tracking-tight">Garantia de reembolso de 30 dias</h3>
           <p className="text-[11px] font-medium text-gray-400 leading-relaxed px-2">
