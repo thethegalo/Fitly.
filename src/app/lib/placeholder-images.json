@@ -140,54 +140,6 @@
       "imageHint": "bodybuilder"
     },
     {
-      "id": "knee-pain-info",
-      "description": "Person with knee pain",
-      "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/cmnbokglz000f04jr9tz0nttk/blocks/jik24trrz894aq04o2o65olb?v=1774787026300",
-      "imageHint": "knee pain"
-    },
-    {
-      "id": "result-athlete-male",
-      "description": "Fit male athlete for results page",
-      "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/cmnbokglz000f04jr9tz0nttk/blocks/wolgzc6g8bv2km814as78cyr?v=1774784119513",
-      "imageHint": "fitness man"
-    },
-    {
-      "id": "result-athlete-female",
-      "description": "Fit female athlete for results page",
-      "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/cmnbokglz000f04jr9tz0nttk/blocks/f2llcv5ucu1nqi4cpyzrz6q5?v=1774784145849",
-      "imageHint": "fitness woman"
-    },
-    {
-      "id": "checkout-now-male",
-      "description": "Current body male",
-      "imageUrl": "https://join.gofitify.com/images/subscription/goal-body/paywall_comparison_before_bigger_m_01@2x.webp",
-      "imageHint": "sad man"
-    },
-    {
-      "id": "checkout-goal-male",
-      "description": "Goal body male",
-      "imageUrl": "https://join.gofitify.com/images/subscription/goal-body/paywall_comparison_after_extra_bulky_m_01@2x.webp",
-      "imageHint": "happy man"
-    },
-    {
-      "id": "guarantee-badge",
-      "description": "Money back guarantee badge",
-      "imageUrl": "https://join.gofitify.com/images/subscription/money-back/money_back.svg",
-      "imageHint": "guarantee badge"
-    },
-    {
-      "id": "featured-in",
-      "description": "Featured in dark media logos",
-      "imageUrl": "https://join.gofitify.com/images/subscription/featured_in_dark.webp",
-      "imageHint": "featured logos"
-    },
-    {
-      "id": "ia-adaptation-image",
-      "description": "IA Adaptation visual",
-      "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/cmnbokglz000f04jr9tz0nttk/blocks/pu7kfp02u3p0nc106h5vno7t?v=1774786802666",
-      "imageHint": "ia evolution"
-    },
-    {
       "id": "event-vacation",
       "description": "Vacation event image",
       "imageUrl": "https://join.gofitify.com/images/pitch/life-event/vacation.webp",

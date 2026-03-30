@@ -61,15 +61,17 @@ export default function SummaryPage() {
           </h2>
 
           <div className="relative aspect-[4/3] w-full rounded-[2.5rem] overflow-hidden mb-12 shadow-[0_20px_50px_rgba(0,0,0,0.1)]">
-            <Image
-              src={imageData?.imageUrl || "https://join.gofitify.com/images/pitch/female-get-toned.webp"}
-              alt="Resultado Fitness"
-              fill
-              className="object-cover"
-              data-ai-hint={imageData?.imageHint || "fitness athlete"}
-              unoptimized
-              priority
-            />
+            {imageData?.imageUrl && (
+              <Image
+                src={imageData.imageUrl}
+                alt="Resultado Fitness"
+                fill
+                className="object-cover"
+                data-ai-hint={imageData.imageHint}
+                unoptimized={true}
+                priority
+              />
+            )}
           </div>
 
           <p className="text-[17px] font-bold text-black px-4 mb-4">

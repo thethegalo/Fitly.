@@ -16,7 +16,7 @@ export default function PredictionPage() {
   const importantEventId = searchParams.get("importantEvent") || "other";
   const eventDateId = searchParams.get("eventDate") || "not-sure";
   
-  // Mapeamento de imagens baseado no placeholder-images.json
+  // Mapeamento dinâmico de imagens baseado no evento selecionado
   const eventImageIdMap: Record<string, string> = {
     "vacation": "event-vacation",
     "wedding": "event-wedding",
@@ -75,7 +75,7 @@ export default function PredictionPage() {
             Tudo que você precisa em um único plano
           </h2>
 
-          {/* Dynamic Image based on selection */}
+          {/* Imagem Dinâmica */}
           <div className="relative aspect-[16/11] w-full rounded-[2.5rem] overflow-hidden mb-12 shadow-sm bg-gray-50">
             <Image
               src={imageUrl}
@@ -88,12 +88,10 @@ export default function PredictionPage() {
             />
           </div>
 
-          {/* Prediction Text matching Screenshot */}
-          <p className="text-[#999] text-[15px] font-medium mb-12 leading-relaxed px-4">
+          <p className="text-[#999] text-[15px] font-medium mb-12 leading-relaxed px-4 text-left">
             Ótimas notícias! Com base em usuários do Flivy como você, conseguimos prever <span className="text-[#007bff] font-bold">que você atingirá seu objetivo em {formattedDate}.</span>
           </p>
 
-          {/* Calendar Icon Badge */}
           <div className="flex justify-center mb-6">
             <div className="bg-white rounded-lg p-2.5 shadow-md border border-gray-100">
               <Calendar className="w-5 h-5 text-black" />
@@ -101,7 +99,7 @@ export default function PredictionPage() {
           </div>
         </div>
 
-        {/* Footer Button - Matching screenshot style */}
+        {/* Botão Fixo na Parte Inferior */}
         <div className="fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-md px-6 pb-10 pt-4 flex justify-center border-t border-gray-50">
           <div className="w-full max-w-md">
             <Button 

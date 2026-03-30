@@ -82,14 +82,16 @@ export default function GoalSelectionPage() {
                   {goal.label}
                 </span>
                 <div className="relative w-40 h-full shrink-0">
-                  <Image
-                    src={imageData?.imageUrl || "https://picsum.photos/seed/goal/400/300"}
-                    alt={goal.label}
-                    fill
-                    className="object-contain object-right py-3 pr-4 transition-transform group-hover:scale-105"
-                    data-ai-hint={imageData?.imageHint || "fitness"}
-                    unoptimized
-                  />
+                  {imageData?.imageUrl && (
+                    <Image
+                      src={imageData.imageUrl}
+                      alt={goal.label}
+                      fill
+                      className="object-contain object-right py-3 pr-4 transition-transform group-hover:scale-105"
+                      data-ai-hint={imageData.imageHint}
+                      unoptimized={true}
+                    />
+                  )}
                 </div>
               </button>
             );

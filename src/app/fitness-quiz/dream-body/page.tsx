@@ -100,7 +100,7 @@ export default function DreamBodySelectionPage() {
                 <span className="pl-8 text-xl font-bold text-gray-800">
                   {body.label}
                 </span>
-                {imageData ? (
+                {imageData?.imageUrl ? (
                   <div className="relative w-44 h-full shrink-0">
                     <Image
                       src={imageData.imageUrl}
