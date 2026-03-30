@@ -2,8 +2,9 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, X } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 export default function CommitmentBenefitPage() {
   const router = useRouter();
@@ -44,40 +45,25 @@ export default function CommitmentBenefitPage() {
       {/* Main Content */}
       <main className="flex-1 flex flex-col items-center px-8 pt-8 text-center">
         <div className="max-w-md w-full">
-          <h2 className="text-2xl sm:text-[28px] font-[900] leading-tight mb-12 text-black px-2">
+          <h2 className="text-[28px] font-[900] leading-[1.15] mb-12 text-black px-2 tracking-tight">
             Comprometer-se por {durationLabel} <span className="text-[#007bff]">aumenta suas chances</span> de alcançar resultados visíveis
           </h2>
 
-          {/* Muscle Graphic */}
-          <div className="relative w-full flex justify-center items-center mb-12 py-4">
-            <div className="relative">
-              {/* Blue X Icons */}
-              <div className="absolute -top-4 -left-12 text-[#007bff]">
-                <X className="w-8 h-8 stroke-[4px]" />
-              </div>
-              <div className="absolute top-4 -right-12 text-[#007bff]">
-                <X className="w-10 h-10 stroke-[4px]" />
-              </div>
-              <div className="absolute bottom-4 -left-10 text-[#007bff]/60">
-                <X className="w-6 h-6 stroke-[4px]" />
-              </div>
-              <div className="absolute bottom-10 -right-10 text-[#007bff]/40">
-                <X className="w-6 h-6 stroke-[4px]" />
-              </div>
-
-              {/* Flexed Arm Illustration */}
-              <div className="w-32 h-32 text-[#007bff] drop-shadow-[0_10px_15px_rgba(0,123,255,0.2)]">
-                <svg viewBox="0 0 100 100" className="w-full h-full" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M20 70c0-10 10-30 30-30 15 0 20 15 20 20 0 10-5 25-15 30H20V70z" />
-                  <path d="M50 40c0-15 10-25 20-25 10 0 20 10 20 20" />
-                  <path d="M90 35c-5 0-10 5-10 10 0 10 10 20 10 25" />
-                  <circle cx="45" cy="55" r="3" fill="currentColor" />
-                </svg>
-              </div>
+          {/* New Image Illustration */}
+          <div className="relative w-full aspect-square max-w-[280px] mx-auto mb-12 flex justify-center items-center">
+            <div className="relative w-full h-full">
+               <Image 
+                src="https://join.gofitify.com/images/pitch/pitch-commitment-blue.webp"
+                alt="Compromisso"
+                fill
+                className="object-contain"
+                unoptimized
+                priority
+              />
             </div>
           </div>
 
-          <p className="text-[17px] font-medium text-black leading-relaxed px-2">
+          <p className="text-[17px] font-medium text-black leading-relaxed px-4 mb-10">
             Certifique-se de continuar assim e você criará hábitos saudáveis que durarão a vida toda.
           </p>
         </div>
@@ -86,7 +72,7 @@ export default function CommitmentBenefitPage() {
         <div className="mt-auto w-full max-w-md pb-12 px-6">
           <Button 
             onClick={handleContinue}
-            className="w-full h-16 rounded-full text-lg font-extrabold bg-[#007bff] hover:bg-[#0056b3] text-white shadow-lg shadow-blue-100 active:scale-[0.98] transition-all"
+            className="w-full h-16 rounded-full text-xl font-extrabold bg-[#007bff] hover:bg-[#0056b3] text-white shadow-xl shadow-blue-100 active:scale-[0.98] transition-all"
           >
             Continuar
           </Button>
