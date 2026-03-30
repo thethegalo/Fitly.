@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
@@ -25,7 +24,7 @@ export default function CommitmentBenefitPage() {
     <div className="min-h-screen bg-white flex flex-col font-['Montserrat']">
       {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
-        <div className="w-[99%] h-full bg-[#007bff] transition-all duration-500" />
+        <div className="w-[98%] h-full bg-[#007bff] transition-all duration-500" />
       </div>
 
       {/* Header */}
@@ -37,7 +36,7 @@ export default function CommitmentBenefitPage() {
           <ArrowLeft className="w-5 h-5 text-gray-600" />
         </button>
         <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2">
-          Flivy.
+          fitly.
         </h1>
         <div className="w-10" />
       </header>
@@ -49,7 +48,6 @@ export default function CommitmentBenefitPage() {
             Comprometer-se por {durationLabel} <span className="text-[#007bff]">aumenta suas chances</span> de alcançar resultados visíveis
           </h2>
 
-          {/* New Image Illustration */}
           <div className="relative w-full aspect-square max-w-[280px] mx-auto mb-12 flex justify-center items-center">
             <div className="relative w-full h-full">
                <Image 
