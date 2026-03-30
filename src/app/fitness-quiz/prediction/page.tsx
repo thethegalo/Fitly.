@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Calendar } from "lucide-react";
-import { format, addMonths } from "date-fns";
+import { format, addMonths, addWeeks } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
 export default function PredictionPage() {
@@ -13,6 +13,7 @@ export default function PredictionPage() {
   const searchParams = useSearchParams();
   
   const importantEventId = searchParams.get("importantEvent") || "other";
+  const eventDateId = searchParams.get("eventDate") || "not-sure";
   
   const eventImages: Record<string, string> = {
     "vacation": "https://join.gofitify.com/images/pitch/life-event/vacation.webp",
@@ -24,9 +25,24 @@ export default function PredictionPage() {
 
   const imageUrl = eventImages[importantEventId] || eventImages.other;
   
-  // Calcula uma data futura fictícia (ex: 18 meses para bater com 2026 dependendo da data atual)
-  // No screenshot o usuário usou 29 de setembro de 2026. Vamos simular algo próximo.
-  const predictionDate = addMonths(new Date(), 18); 
+  // Lógica de cálculo da data de predição baseada na resposta de quando é o evento
+  const calculatePredictionDate = () => {
+    const now = new Date();
+    switch (eventDateId) {
+      case "less-1-month":
+        return addWeeks(now, 3);
+      case "less-3-months":
+        return addMonths(now, 2);
+      case "less-6-months":
+        return addMonths(now, 4);
+      case "more-6-months":
+        return addMonths(now, 8);
+      default:
+        return addMonths(now, 6);
+    }
+  };
+
+  const predictionDate = calculatePredictionDate();
   const formattedDate = format(predictionDate, "dd 'de' MMMM 'de' yyyy", { locale: ptBR });
 
   const handleContinue = () => {
@@ -63,7 +79,7 @@ export default function PredictionPage() {
               alt="Plano de Fitness"
               fill
               className="object-cover"
-              unoptimized
+              unoptimized={true}
               priority
             />
           </div>
