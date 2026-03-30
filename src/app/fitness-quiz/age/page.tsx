@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -23,12 +24,10 @@ export default function AgeSelectionPage() {
 
   return (
     <div className="min-h-screen bg-white flex flex-col font-['Montserrat'] overflow-x-hidden">
-      {/* Progress Bar - 5% */}
       <div className="w-full h-1 bg-gray-100">
         <div className="w-[5%] h-full bg-[#007bff] transition-all duration-500" />
       </div>
 
-      {/* Header */}
       <header className="px-4 h-16 flex items-center justify-between sticky top-0 bg-white z-10">
         <button 
           onClick={() => router.back()}
@@ -36,13 +35,12 @@ export default function AgeSelectionPage() {
         >
           <ArrowLeft className="w-5 h-5 text-gray-600" />
         </button>
-        <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2">
+        <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2 text-black">
           fitly.
         </h1>
         <div className="w-10" />
       </header>
 
-      {/* Main Content */}
       <main className="flex-1 flex flex-col items-center px-6 pt-10">
         <div className="w-full max-w-md text-center">
           <h2 className="text-3xl font-[900] mb-12 text-black leading-tight">
@@ -71,7 +69,6 @@ export default function AgeSelectionPage() {
           </div>
         </div>
 
-        {/* Footer Button */}
         <div className="mt-auto w-full max-w-md pb-10 px-4">
           <Button 
             onClick={handleContinue}

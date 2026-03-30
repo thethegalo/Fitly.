@@ -14,130 +14,16 @@
       "imageHint": "fitness man"
     },
     {
-      "id": "goal-muscle-male",
-      "description": "Male athlete gaining muscle",
-      "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/cmnbokglz000f04jr9tz0nttk/blocks/ku2isvclr4e4mmy4flr2q9hr?v=1774784276865",
-      "imageHint": "man muscles"
+      "id": "checkout-now-female",
+      "description": "Current body female",
+      "imageUrl": "https://join.gofitify.com/images/subscription/goal-body/paywall_comparison_before_midsized_f_01.webp",
+      "imageHint": "before body female"
     },
     {
-      "id": "goal-muscle-female",
-      "description": "Female athlete gaining muscle",
-      "imageUrl": "https://join.gofitify.com/images/onboarding/goal/branded_memoji/goal_female_toned_branded_memoji.webp",
-      "imageHint": "woman muscles"
-    },
-    {
-      "id": "goal-lose-weight-male",
-      "description": "Male athlete losing weight",
-      "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/cmnbokglz000f04jr9tz0nttk/blocks/q6z3mlldk3i6pnkk0cx7h8p4?v=1774784289973",
-      "imageHint": "man weightloss"
-    },
-    {
-      "id": "goal-lose-weight-female",
-      "description": "Female athlete losing weight",
-      "imageUrl": "https://join.gofitify.com/images/onboarding/goal/branded_memoji/goal_female_weight_branded_memoji@2x.webp",
-      "imageHint": "woman weightloss"
-    },
-    {
-      "id": "goal-fit-male",
-      "description": "Male athlete getting fit",
-      "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/a0hdf4606rgax3ktha8dj4do?v=1774784314694",
-      "imageHint": "man fitness"
-    },
-    {
-      "id": "goal-fit-female",
-      "description": "Female athlete getting fit",
-      "imageUrl": "https://join.gofitify.com/images/onboarding/goal/branded_memoji/goal_female_fitter_branded_memoji.webp",
-      "imageHint": "woman fitness"
-    },
-    {
-      "id": "summary-male",
-      "description": "Motivational male athlete for summary",
-      "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/cmnbokglz000f04jr9tz0nttk/blocks/fbggr4c94plmm6qv18i3844k?v=1774784840550",
-      "imageHint": "fitness results"
-    },
-    {
-      "id": "summary-female",
-      "description": "Motivational female athlete",
-      "imageUrl": "https://join.gofitify.com/images/pitch/female-get-toned.webp",
-      "imageHint": "woman workout"
-    },
-    {
-      "id": "body-ecto-male",
-      "description": "Ectomorph male body type",
-      "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/cmnbokglz000f04jr9tz0nttk/blocks/wyca5czkxi0lsqkflwklllpo?v=1774784974671",
-      "imageHint": "skinny man"
-    },
-    {
-      "id": "body-meso-male",
-      "description": "Mesomorph male body type",
-      "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/cmnbokglz000f04jr9tz0nttk/blocks/sf80fon3jglcq8z482326u9w?v=1774784983138",
-      "imageHint": "athletic man"
-    },
-    {
-      "id": "body-endo-male",
-      "description": "Endomorph male body type",
-      "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/cmnbokglz000f04jr9tz0nttk/blocks/y41f9d5ccbckpksldjs38rj1?v=1774784991046",
-      "imageHint": "heavy man"
-    },
-    {
-      "id": "body-hourglass-female",
-      "description": "Hourglass female body type",
-      "imageUrl": "https://join.gofitify.com/images/onboarding/body/branded_memoji/body_female_hourglass_branded_memoji.webp",
-      "imageHint": "hourglass woman"
-    },
-    {
-      "id": "body-rectangle-female",
-      "description": "Rectangle female body type",
-      "imageUrl": "https://join.gofitify.com/images/onboarding/body/branded_memoji/body_female_rectangle_branded_memoji@2x.webp",
-      "imageHint": "rectangle woman"
-    },
-    {
-      "id": "body-pear-female",
-      "description": "Pear female body type",
-      "imageUrl": "https://join.gofitify.com/images/onboarding/body/branded_memoji/body_female_pear_branded_memoji.webp",
-      "imageHint": "pear woman"
-    },
-    {
-      "id": "body-round-female",
-      "description": "Round female body type",
-      "imageUrl": "https://join.gofitify.com/images/onboarding/body/branded_memoji/body_female_round_branded_memoji.webp",
-      "imageHint": "round woman"
-    },
-    {
-      "id": "dream-thin-female",
-      "description": "Thin dream female body",
-      "imageUrl": "https://join.gofitify.com/images/onboarding/dream-shape/dream_shape_female_thin@2x.webp",
-      "imageHint": "thin body"
-    },
-    {
-      "id": "dream-toned-female",
-      "description": "Toned dream female body",
-      "imageUrl": "https://join.gofitify.com/images/onboarding/dream-shape/dream_shape_female_toned.webp",
-      "imageHint": "toned body"
-    },
-    {
-      "id": "dream-curvy-female",
-      "description": "Curvy dream female body",
-      "imageUrl": "https://join.gofitify.com/images/onboarding/dream-shape/dream_shape_female_curvy@2x.webp",
-      "imageHint": "curvy body"
-    },
-    {
-      "id": "dream-atl-male",
-      "description": "Athletic dream male body",
-      "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/cmnbokglz000f04jr9tz0nttk/blocks/hmvnp7jb764aedjjuwfys3o2?v=1774785255389",
-      "imageHint": "athletic man"
-    },
-    {
-      "id": "dream-equi-male",
-      "description": "Balanced dream male body",
-      "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/cmnbokglz000f04jr9tz0nttk/blocks/qv57efl6hfcu4owu45ldzmqd?v=1774785265558",
-      "imageHint": "muscular man"
-    },
-    {
-      "id": "dream-forte-male",
-      "description": "Strong dream male body",
-      "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/cmnbokglz000f04jr9tz0nttk/blocks/dz7e5ju4vx5adndkkc02x7i8?v=1774785272678",
-      "imageHint": "bodybuilder"
+      "id": "checkout-goal-female",
+      "description": "Goal body female",
+      "imageUrl": "https://join.gofitify.com/images/subscription/goal-body/paywall_comparison_after_curvy_f_01@2x.webp",
+      "imageHint": "after body female"
     },
     {
       "id": "checkout-now-male",
@@ -152,16 +38,22 @@
       "imageHint": "after body male"
     },
     {
-      "id": "checkout-now-female",
-      "description": "Current body female",
-      "imageUrl": "https://join.gofitify.com/images/subscription/goal-body/paywall_comparison_before_midsized_f_01.webp",
-      "imageHint": "before body female"
+      "id": "testimonial-1",
+      "description": "Testimonial user photo 1",
+      "imageUrl": "https://i.pinimg.com/564x/6b/8b/50/6b8b503e0f33b09bd9f39e38e2e4a28a.jpg",
+      "imageHint": "user profile"
     },
     {
-      "id": "checkout-goal-female",
-      "description": "Goal body female",
-      "imageUrl": "https://join.gofitify.com/images/subscription/goal-body/paywall_comparison_after_curvy_f_01@2x.webp",
-      "imageHint": "after body female"
+      "id": "testimonial-2",
+      "description": "Testimonial user photo 2",
+      "imageUrl": "https://media.licdn.com/dms/image/v2/C4D03AQEupUcQKb6Xyw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1638273030767?e=2147483647&v=beta&t=9nC78fBeVqhuLM_LAeZO0RVRnWCpBJxS_EJ529oXDmE",
+      "imageHint": "user profile"
+    },
+    {
+      "id": "testimonial-3",
+      "description": "Testimonial user photo 3",
+      "imageUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cGVzc29hcyUyMGFsZWF0JUMzJUIzcmlhc3xlbnwwfHwwfHx8MA%3D%3D",
+      "imageHint": "user profile"
     },
     {
       "id": "guarantee-badge",
@@ -174,18 +66,6 @@
       "description": "Featured in dark media logos",
       "imageUrl": "https://join.gofitify.com/images/subscription/featured_in_dark.webp",
       "imageHint": "featured logos"
-    },
-    {
-      "id": "ia-adaptation-image",
-      "description": "IA Adaptation visual",
-      "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/cmnbokglz000f04jr9tz0nttk/blocks/pu7kfp02u3p0nc106h5vno7t?v=1774786802666",
-      "imageHint": "ia evolution"
-    },
-    {
-      "id": "focus-male-memoji",
-      "description": "Male focus area memoji",
-      "imageUrl": "https://join.gofitify.com/images/onboarding/body/branded_memoji/male_area_branded_memoji.webp",
-      "imageHint": "male body focus"
     }
   ]
 }
