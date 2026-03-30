@@ -51,7 +51,7 @@ export default function CheckoutPage() {
         <div className="bg-[#007bff] text-white py-3 px-6 flex justify-between items-center">
           <div className="flex items-center gap-2">
             <Check className="w-4 h-4" />
-            <span className="text-sm font-black">Flivy_61</span>
+            <span className="text-sm font-black">Fitify_61</span>
           </div>
           <span className="text-sm font-black">61% DE DESCONTO</span>
         </div>
@@ -252,8 +252,14 @@ export default function CheckoutPage() {
 
         {/* Guarantee Section */}
         <section className="bg-gray-50 rounded-[2.5rem] p-10 text-center space-y-6">
-          <div className="relative w-28 h-28 mx-auto">
-             <Image src={images.badge?.imageUrl || ""} alt="Garantia" fill className="object-contain" unoptimized />
+          <div className="relative w-32 h-32 mx-auto">
+             <Image 
+                src={images.badge?.imageUrl || "https://join.gofitify.com/images/subscription/money-back/money_back.svg"} 
+                alt="Garantia" 
+                fill 
+                className="object-contain" 
+                unoptimized 
+              />
           </div>
           <h3 className="text-lg font-black text-black uppercase italic">Garantia de reembolso de 30 dias</h3>
           <p className="text-[11px] font-medium text-gray-500 leading-relaxed px-2">
