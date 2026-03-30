@@ -95,7 +95,7 @@ export default function DreamBodySelectionPage() {
               <button
                 key={body.id}
                 onClick={() => handleSelectDreamBody(body.id)}
-                className="w-full bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-md active:scale-[0.98] transition-all flex items-center justify-between text-left group h-[110px] border border-gray-50"
+                className="w-full bg-white rounded-3xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.1)] active:scale-[0.98] transition-all flex items-center justify-between text-left group h-[110px] border border-gray-50"
               >
                 <span className="pl-8 text-xl font-bold text-gray-800">
                   {body.label}
@@ -108,7 +108,7 @@ export default function DreamBodySelectionPage() {
                       fill
                       className="object-contain object-right py-2 transition-transform group-hover:scale-105"
                       data-ai-hint={imageData.imageHint}
-                      unoptimized
+                      unoptimized={true}
                     />
                   </div>
                 ) : (
