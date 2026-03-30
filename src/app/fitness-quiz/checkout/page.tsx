@@ -5,16 +5,15 @@ import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { Check, Star, ShieldCheck, Zap, Lock, CreditCard, Apple, Timer, Dumbbell, Target, Clock } from "lucide-react";
+import { Check, Star, Lock, Apple, Zap, Timer, Dumbbell, Target } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { cn } from "@/lib/utils";
 
 export default function CheckoutPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const gender = searchParams.get("gender") || "male";
   
-  const [timeLeft, setTimeLeft] = useState(586); // ~9:46
+  const [timeLeft, setTimeLeft] = useState(586);
   const [promoTime, setPromoTime] = useState(586);
 
   useEffect(() => {
@@ -34,13 +33,14 @@ export default function CheckoutPage() {
   const images = {
     now: PlaceHolderImages.find(img => img.id === "checkout-now-male"),
     goal: PlaceHolderImages.find(img => img.id === "checkout-goal-male"),
-    badge: PlaceHolderImages.find(img => img.id === "guarantee-badge")
+    badge: PlaceHolderImages.find(img => img.id === "guarantee-badge"),
+    featured: PlaceHolderImages.find(img => img.id === "featured-in")
   };
 
   const [selectedPlan, setSelectedPlan] = useState("4-weeks");
 
   const plans = [
-    { id: "1-week", label: "Plano de 1 semanas", price: "R$ 4,38", oldPrice: "R$ 11,20", discount: "61% DE DESCONTO", sub: "por dia" },
+    { id: "1-week", label: "Plano de 1 semana", price: "R$ 4,38", oldPrice: "R$ 11,20", discount: "61% DE DESCONTO", sub: "por dia" },
     { id: "4-weeks", label: "Plano de 4 semanas", price: "R$ 2,38", oldPrice: "R$ 6,10", discount: "61% DE DESCONTO", popular: true, sub: "por dia" },
     { id: "12-weeks", label: "Plano de 12 semanas", price: "R$ 1,59", oldPrice: "R$ 4,07", discount: "61% DE DESCONTO", sub: "por dia" },
   ];
@@ -51,7 +51,7 @@ export default function CheckoutPage() {
         <div className="bg-[#007bff] text-white py-3 px-6 flex justify-between items-center">
           <div className="flex items-center gap-2">
             <Check className="w-4 h-4" />
-            <span className="text-sm font-black">Fitify_61</span>
+            <span className="text-sm font-black italic tracking-tighter">Fitify_61</span>
           </div>
           <span className="text-sm font-black">61% DE DESCONTO</span>
         </div>
@@ -114,7 +114,10 @@ export default function CheckoutPage() {
       <div className="bg-white px-4 h-16 flex items-center justify-between sticky top-0 z-50 border-b border-gray-100 shadow-sm">
         <h1 className="text-2xl font-black tracking-tighter">Fitify.</h1>
         <div className="flex items-center gap-3">
-          <span className="text-[10px] font-bold text-gray-400 uppercase tracking-tight hidden xs:inline">Desconto termina em: <span className="text-black font-black">{formatTime(timeLeft)}</span></span>
+          <div className="hidden xs:flex flex-col items-end">
+             <span className="text-[8px] font-bold text-gray-400 uppercase tracking-tight">Desconto termina em:</span>
+             <span className="text-[10px] text-black font-black">{formatTime(timeLeft)}</span>
+          </div>
           <Button size="sm" className="bg-[#007bff] hover:bg-[#0056b3] rounded-full text-[10px] font-black px-4 h-8 uppercase">
             Obter meu plano
           </Button>
@@ -129,7 +132,9 @@ export default function CheckoutPage() {
             <div className="flex-1 space-y-4">
               <p className="text-center text-[10px] font-black text-gray-400 uppercase tracking-widest">Agora</p>
               <div className="relative aspect-[1/1.4] rounded-[2rem] overflow-hidden shadow-inner bg-gray-50 border border-gray-100">
-                <Image src={images.now?.imageUrl || ""} alt="Agora" fill className="object-cover" unoptimized />
+                {images.now?.imageUrl && (
+                  <Image src={images.now.imageUrl} alt="Agora" fill className="object-cover" unoptimized priority />
+                )}
               </div>
               <div className="space-y-3">
                 <div className="text-center">
@@ -152,7 +157,9 @@ export default function CheckoutPage() {
             <div className="flex-1 space-y-4">
               <p className="text-center text-[10px] font-black text-[#007bff] uppercase tracking-widest">Seu objetivo</p>
               <div className="relative aspect-[1/1.4] rounded-[2rem] overflow-hidden shadow-inner bg-blue-50 border border-blue-100">
-                <Image src={images.goal?.imageUrl || ""} alt="Objetivo" fill className="object-cover" unoptimized />
+                {images.goal?.imageUrl && (
+                  <Image src={images.goal.imageUrl} alt="Objetivo" fill className="object-cover" unoptimized priority />
+                )}
               </div>
               <div className="space-y-3">
                 <div className="text-center">
@@ -206,17 +213,19 @@ export default function CheckoutPage() {
           </div>
         </section>
 
-        {/* Media Mentions */}
+        {/* Media Mentions - Branded */}
         <section className="space-y-8 py-4">
           <h3 className="text-[13px] font-black text-black text-center uppercase tracking-widest">Como visto em</h3>
-          <div className="grid grid-cols-3 gap-y-10 items-center opacity-30 grayscale px-4">
-             <div className="flex justify-center"><p className="font-serif font-black text-xl">CNN</p></div>
-             <div className="flex justify-center"><p className="font-sans font-black text-[13px]">healthline</p></div>
-             <div className="flex justify-center"><p className="font-serif italic font-bold text-xl">VOGUE</p></div>
-             <div className="flex justify-center"><p className="font-serif font-bold text-xs uppercase">BAZAAR</p></div>
-             <div className="flex justify-center"><p className="font-serif font-black text-sm uppercase">The Times</p></div>
-             <div className="flex justify-center"><p className="font-sans font-black text-xs uppercase">TechRadar</p></div>
-             <div className="flex justify-center col-span-3"><p className="font-serif italic font-bold text-xl">ELLE</p></div>
+          <div className="relative w-full h-24 opacity-60 grayscale">
+            {images.featured?.imageUrl && (
+              <Image 
+                src={images.featured.imageUrl} 
+                alt="Featured in logos" 
+                fill 
+                className="object-contain" 
+                unoptimized 
+              />
+            )}
           </div>
         </section>
 
@@ -225,7 +234,7 @@ export default function CheckoutPage() {
           {[
             { name: "Maria Elisa G.", stars: 5, text: "Eu amo o aplicativo! Tenho 54 anos e consigo fazer todos os exercícios. Sempre fiz academia, mas com a idade, este é o primeiro aplicativo perfeito e feito conforme a nossa perfil. Parabéns." },
             { name: "Marcos M.", stars: 5, text: "Excelente. Eu que tenho uma rotina corrida e não gosto de ir para academia estou adorando, pois consigo me exercitar facilmente em casa com exercícios rápidos e adequados para o meu ritmo e idade." },
-            { name: "Fernando V.", stars: 5, text: "Muito bom esse app! Ele planeja treino de acordo com sua necessidade. Como sou sedentarista tive treino inicial leve com 10 min. Foi ótimo!! Fiquei dolorido mas não me descurou quando você tá começando, isso dá vontade de seguir em frente! Custa uns 200 por 1 ano!!" },
+            { name: "Fernando V.", stars: 5, text: "Muito bom esse app! Ele planeja treino de acordo com sua necessidade. Como sou sedentarista tive treino inicial leve com 10 min. Foi ótimo!! Fiquei dolorido mas não me descurou quando você tá começando, isso dá vontade de seguir em frente!" },
           ].map((t, i) => (
             <div key={i} className="bg-white border border-gray-100 rounded-[2rem] p-8 shadow-sm space-y-4">
               <div className="flex justify-between items-center">
@@ -242,7 +251,7 @@ export default function CheckoutPage() {
           <p className="text-[9px] text-gray-400 text-center font-bold">* Avaliações da App Store e do Google Play</p>
         </section>
 
-        {/* Repeating Pricing Title */}
+        {/* Repeating Pricing Section */}
         <section className="text-center space-y-8 pt-10">
           <h2 className="text-2xl font-black leading-[1.15] text-black px-2 uppercase italic">
             O seu plano de treino personalizado está pronto!
@@ -252,14 +261,16 @@ export default function CheckoutPage() {
 
         {/* Guarantee Section */}
         <section className="bg-gray-50 rounded-[2.5rem] p-10 text-center space-y-6">
-          <div className="relative w-32 h-32 mx-auto">
-             <Image 
-                src={images.badge?.imageUrl || "https://join.gofitify.com/images/subscription/money-back/money_back.svg"} 
+          <div className="relative w-28 h-28 mx-auto">
+            {images.badge?.imageUrl && (
+              <Image 
+                src={images.badge.imageUrl} 
                 alt="Garantia" 
                 fill 
                 className="object-contain" 
                 unoptimized 
               />
+            )}
           </div>
           <h3 className="text-lg font-black text-black uppercase italic">Garantia de reembolso de 30 dias</h3>
           <p className="text-[11px] font-medium text-gray-500 leading-relaxed px-2">
