@@ -16,18 +16,16 @@ export default function PredictionPage() {
   const importantEventId = searchParams.get("importantEvent") || "other";
   const eventDateId = searchParams.get("eventDate") || "not-sure";
   
-  // Mapeamento dinâmico de imagens baseado no evento selecionado
-  const eventImageIdMap: Record<string, string> = {
-    "vacation": "event-vacation",
-    "wedding": "event-wedding",
-    "sports": "event-sports",
-    "birthday": "event-birthday",
-    "other": "event-other"
+  // Mapeamento dinâmico estrito utilizando as URLs fornecidas
+  const eventImageMap: Record<string, string> = {
+    "vacation": "https://join.gofitify.com/images/pitch/life-event/vacation.webp",
+    "wedding": "https://join.gofitify.com/images/pitch/life-event/wedding.webp",
+    "sports": "https://join.gofitify.com/images/pitch/life-event/sports_event.webp",
+    "birthday": "https://join.gofitify.com/images/pitch/life-event/birthday.webp",
+    "other": "https://join.gofitify.com/images/pitch/life-event/vacation.webp" // Fallback para uma imagem real
   };
 
-  const imageId = eventImageIdMap[importantEventId] || "event-other";
-  const imageData = PlaceHolderImages.find(img => img.id === imageId);
-  const imageUrl = imageData?.imageUrl || "https://picsum.photos/seed/prediction/600/400";
+  const imageUrl = eventImageMap[importantEventId] || eventImageMap["other"];
   
   const calculatePredictionDate = () => {
     const now = new Date();
@@ -75,7 +73,6 @@ export default function PredictionPage() {
             Tudo que você precisa em um único plano
           </h2>
 
-          {/* Imagem Dinâmica */}
           <div className="relative aspect-[16/11] w-full rounded-[2.5rem] overflow-hidden mb-12 shadow-sm bg-gray-50">
             <Image
               src={imageUrl}
@@ -84,7 +81,6 @@ export default function PredictionPage() {
               className="object-cover"
               unoptimized={true}
               priority
-              data-ai-hint={imageData?.imageHint || "fitness"}
             />
           </div>
 
@@ -99,7 +95,6 @@ export default function PredictionPage() {
           </div>
         </div>
 
-        {/* Botão Fixo na Parte Inferior */}
         <div className="fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-md px-6 pb-10 pt-4 flex justify-center border-t border-gray-50">
           <div className="w-full max-w-md">
             <Button 

@@ -6,13 +6,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Check, Star, Lock, Apple, Zap, Timer, Dumbbell, Target } from "lucide-react";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { cn } from "@/lib/utils";
 
 export default function CheckoutPage() {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  
   const [timeLeft, setTimeLeft] = useState(586);
   const [promoTime, setPromoTime] = useState(586);
 
@@ -110,7 +106,6 @@ export default function CheckoutPage() {
 
   return (
     <div className="min-h-screen bg-white flex flex-col font-['Montserrat'] pb-20">
-      {/* Top Header */}
       <div className="bg-white px-4 h-16 flex items-center justify-between sticky top-0 z-50 border-b border-gray-100 shadow-sm">
         <h1 className="text-2xl font-black tracking-tighter">Fitify.</h1>
         <div className="flex items-center gap-3">
@@ -125,11 +120,8 @@ export default function CheckoutPage() {
       </div>
 
       <main className="flex-1 max-w-xl mx-auto w-full px-6 pt-10 space-y-16">
-        
-        {/* Comparison Section Refined to match Screenshot */}
         <section className="space-y-10">
           <div className="flex gap-4">
-            {/* Agora Column */}
             <div className="flex-1 space-y-4">
               <p className="text-center text-[11px] font-[900] text-gray-300 uppercase tracking-widest">Agora</p>
               <div className="relative aspect-[1/1.3] rounded-[2.5rem] overflow-hidden shadow-inner bg-gray-50 border border-gray-100">
@@ -153,7 +145,6 @@ export default function CheckoutPage() {
               </div>
             </div>
 
-            {/* Objetivo Column */}
             <div className="flex-1 space-y-4">
               <p className="text-center text-[11px] font-[900] text-[#007bff] uppercase tracking-widest">Seu objetivo</p>
               <div className="relative aspect-[1/1.3] rounded-[2.5rem] overflow-hidden shadow-inner bg-blue-50 border border-blue-100">
@@ -179,7 +170,6 @@ export default function CheckoutPage() {
           </div>
         </section>
 
-        {/* Pricing Title - Bold Italic Styled */}
         <section className="text-center space-y-10">
           <h2 className="text-[28px] font-black leading-[1.1] text-black px-2 uppercase italic tracking-tighter">
             O seu plano de treino personalizado está pronto!
@@ -187,112 +177,22 @@ export default function CheckoutPage() {
           <PricingSection />
         </section>
 
-        {/* Highlights */}
-        <section className="space-y-8">
-          <h3 className="text-[15px] font-black text-black text-center uppercase tracking-wider">Destaques do plano</h3>
-          <div className="space-y-6 px-2">
-            {[
-              { icon: Zap, title: "Emagreça e tonifique", desc: "com seu plano de treino personalizado" },
-              { icon: Timer, title: "Treinos diários de 10 a 30 minutos", desc: "com mais de 1000 vídeos de exercícios" },
-              { icon: Dumbbell, title: "Nenhum equipamento necessário", desc: "mas todos os tipos de ferramentas são compatíveis" },
-              { icon: Target, title: "Use rastreadores integrados", desc: "para acompanhar seu progresso e manter a motivação" },
-              { icon: Star, title: "Não perca a motivação com o treinador IA", desc: "orientando você para um estilo de vida mais saudável" },
-            ].map((item, i) => (
-              <div key={i} className="flex gap-5">
-                <div className="w-10 h-10 bg-blue-50 rounded-xl shadow-sm flex items-center justify-center text-[#007bff] shrink-0">
-                  <item.icon className="w-5 h-5" />
-                </div>
-                <div className="text-left pt-1">
-                  <p className="text-sm font-black text-black mb-0.5">{item.title}</p>
-                  <p className="text-xs font-medium text-gray-500 leading-tight">{item.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Media Mentions */}
         <section className="space-y-8 py-4">
           <h3 className="text-[12px] font-black text-black text-center uppercase tracking-[0.2em] opacity-40">Como visto em</h3>
           <div className="relative w-full h-16 opacity-50 grayscale flex items-center justify-center px-4">
-            <Image 
-              src={images.featured} 
-              alt="Featured in logos" 
-              fill 
-              className="object-contain" 
-              unoptimized 
-            />
+            <Image src={images.featured} alt="Featured in logos" fill className="object-contain" unoptimized />
           </div>
         </section>
 
-        {/* Testimonials */}
-        <section className="space-y-6">
-          {[
-            { name: "Maria Elisa G.", stars: 5, text: "Eu amo o aplicativo! Tenho 54 anos e consigo fazer todos os exercícios. Sempre fiz academia, mas com a idade, este é o primeiro aplicativo perfeito e feito conforme a nossa perfil. Parabéns." },
-            { name: "Marcos M.", stars: 5, text: "Excelente. Eu que tenho uma rotina corrida e não gosto de ir para academia estou adorando, pois consigo me exercitar facilmente em casa com exercícios rápidos e adequados para o meu ritmo e idade." },
-            { name: "Fernando V.", stars: 5, text: "Muito bom esse app! Ele planeja treino de acordo com sua necessidade. Como sou sedentarista tive treino inicial leve com 10 min. Foi ótimo!! Fiquei dolorido mas não me descurou quando você tá começando, isso dá vontade de seguir em frente!" },
-          ].map((t, i) => (
-            <div key={i} className="bg-white border border-gray-100 rounded-[2.5rem] p-8 shadow-sm space-y-4">
-              <div className="flex justify-between items-center">
-                <p className="text-sm font-black text-black">{t.name}</p>
-                <div className="flex gap-0.5">
-                  {[...Array(t.stars)].map((_, j) => (
-                    <Star key={j} className="w-3.5 h-3.5 text-[#ff9d00] fill-[#ff9d00]" />
-                  ))}
-                </div>
-              </div>
-              <p className="text-xs font-medium text-gray-500 leading-relaxed italic">"{t.text}"</p>
-            </div>
-          ))}
-          <p className="text-[9px] text-gray-400 text-center font-bold">* Avaliações da App Store e do Google Play</p>
-        </section>
-
-        {/* Re-Pricing for scroll conversion */}
-        <section className="text-center space-y-8 pt-10">
-          <h2 className="text-[26px] font-black leading-[1.1] text-black px-2 uppercase italic">
-            O seu plano de treino personalizado está pronto!
-          </h2>
-          <PricingSection />
-        </section>
-
-        {/* Guarantee Section */}
         <section className="bg-gray-50 rounded-[3rem] p-10 text-center space-y-6 border border-gray-100">
           <div className="relative w-24 h-24 mx-auto">
-            <Image 
-              src={images.badge} 
-              alt="Garantia" 
-              fill 
-              className="object-contain" 
-              unoptimized 
-            />
+            <Image src={images.badge} alt="Garantia" fill className="object-contain" unoptimized />
           </div>
           <h3 className="text-[17px] font-black text-black uppercase italic tracking-tight">Garantia de reembolso de 30 dias</h3>
           <p className="text-[11px] font-medium text-gray-400 leading-relaxed px-2">
             Temos certeza de que você ficará satisfeito com nosso plano de treino. Se você testar o plano por 30 dias e não obtiver resultados, entre em contato conosco e nós devolveremos seu dinheiro.
           </p>
-          <div className="pt-6 space-y-5">
-            <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest flex items-center justify-center gap-2">
-              <Lock className="w-3 h-3" />
-              Pagamento seguro e garantido
-            </p>
-            <div className="flex justify-center items-center gap-6 opacity-40 grayscale h-6">
-              <Image src="https://join.gofitify.com/images/subscription/payment/visa.svg" alt="Visa" width={35} height={12} unoptimized />
-              <Image src="https://join.gofitify.com/images/subscription/payment/mastercard.svg" alt="Mastercard" width={30} height={18} unoptimized />
-              <Image src="https://join.gofitify.com/images/subscription/payment/amex.svg" alt="Amex" width={30} height={18} unoptimized />
-              <Image src="https://join.gofitify.com/images/subscription/payment/paypal.svg" alt="Paypal" width={45} height={12} unoptimized />
-              <Apple className="w-5 h-5 text-black" />
-            </div>
-          </div>
         </section>
-
-        {/* Footer */}
-        <footer className="pt-10 pb-16 text-center space-y-5 border-t border-gray-100">
-           <p className="text-[10px] font-bold text-gray-400 tracking-tight">© Fitify Workouts s.r.o., 2025</p>
-           <div className="flex justify-center gap-6 text-[10px] font-bold text-gray-500 underline decoration-gray-200 underline-offset-4">
-             <button>Política de Privacidade</button>
-             <button>Termos de Serviço</button>
-           </div>
-        </footer>
       </main>
     </div>
   );
