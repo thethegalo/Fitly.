@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft, Calendar } from "lucide-react";
 import { format, addMonths, addWeeks } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function PredictionPage() {
   const router = useRouter();
@@ -15,17 +16,19 @@ export default function PredictionPage() {
   const importantEventId = searchParams.get("importantEvent") || "other";
   const eventDateId = searchParams.get("eventDate") || "not-sure";
   
-  const eventImages: Record<string, string> = {
-    "vacation": "https://join.gofitify.com/images/pitch/life-event/vacation.webp",
-    "wedding": "https://join.gofitify.com/images/pitch/life-event/wedding.webp",
-    "sports": "https://join.gofitify.com/images/pitch/life-event/sports_event.webp",
-    "birthday": "https://join.gofitify.com/images/pitch/life-event/birthday.webp",
-    "other": "https://picsum.photos/seed/prediction/600/400"
+  // Mapeamento de imagens baseado no placeholder-images.json
+  const eventImageIdMap: Record<string, string> = {
+    "vacation": "event-vacation",
+    "wedding": "event-wedding",
+    "sports": "event-sports",
+    "birthday": "event-birthday",
+    "other": "event-other"
   };
 
-  const imageUrl = eventImages[importantEventId] || eventImages.other;
+  const imageId = eventImageIdMap[importantEventId] || "event-other";
+  const imageData = PlaceHolderImages.find(img => img.id === imageId);
+  const imageUrl = imageData?.imageUrl || "https://picsum.photos/seed/prediction/600/400";
   
-  // Lógica de cálculo da data de predição baseada na resposta de quando é o evento
   const calculatePredictionDate = () => {
     const now = new Date();
     switch (eventDateId) {
@@ -81,6 +84,7 @@ export default function PredictionPage() {
               className="object-cover"
               unoptimized={true}
               priority
+              data-ai-hint={imageData?.imageHint || "fitness"}
             />
           </div>
 
@@ -98,13 +102,15 @@ export default function PredictionPage() {
         </div>
 
         {/* Footer Button - Matching screenshot style */}
-        <div className="mt-auto w-full max-w-md pb-10 px-4">
-          <Button 
-            onClick={handleContinue}
-            className="w-full h-16 rounded-full text-xl font-[900] bg-[#007bff] hover:bg-[#0056b3] text-white shadow-xl shadow-blue-200 transition-all active:scale-[0.98]"
-          >
-            Continuar
-          </Button>
+        <div className="fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-md px-6 pb-10 pt-4 flex justify-center border-t border-gray-50">
+          <div className="w-full max-w-md">
+            <Button 
+              onClick={handleContinue}
+              className="w-full h-16 rounded-full text-xl font-[900] bg-[#007bff] hover:bg-[#0056b3] text-white shadow-xl shadow-blue-200 transition-all active:scale-[0.98]"
+            >
+              Continuar
+            </Button>
+          </div>
         </div>
       </main>
     </div>
