@@ -146,12 +146,6 @@
       "imageHint": "knee pain"
     },
     {
-      "id": "celebration-plan",
-      "description": "Celebration with balloons and people",
-      "imageUrl": "https://picsum.photos/seed/celeb/600/400",
-      "imageHint": "celebration people"
-    },
-    {
       "id": "result-athlete-male",
       "description": "Fit male athlete for results page",
       "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/cmnbokglz000f04jr9tz0nttk/blocks/wolgzc6g8bv2km814as78cyr?v=1774784119513",
@@ -210,6 +204,36 @@
       "description": "Male focus area memoji",
       "imageUrl": "https://join.gofitify.com/images/onboarding/body/branded_memoji/male_area_branded_memoji.webp",
       "imageHint": "male body focus"
+    },
+    {
+      "id": "event-vacation",
+      "description": "Vacation event image",
+      "imageUrl": "https://join.gofitify.com/images/pitch/life-event/vacation.webp",
+      "imageHint": "vacation"
+    },
+    {
+      "id": "event-wedding",
+      "description": "Wedding event image",
+      "imageUrl": "https://join.gofitify.com/images/pitch/life-event/wedding.webp",
+      "imageHint": "wedding"
+    },
+    {
+      "id": "event-sports",
+      "description": "Sports event image",
+      "imageUrl": "https://join.gofitify.com/images/pitch/life-event/sports_event.webp",
+      "imageHint": "sports"
+    },
+    {
+      "id": "event-birthday",
+      "description": "Birthday event image",
+      "imageUrl": "https://join.gofitify.com/images/pitch/life-event/birthday.webp",
+      "imageHint": "birthday"
+    },
+    {
+      "id": "event-other",
+      "description": "Other event image",
+      "imageUrl": "https://picsum.photos/seed/other/600/400",
+      "imageHint": "other event"
     }
   ]
 }

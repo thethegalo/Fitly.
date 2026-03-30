@@ -5,7 +5,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Calendar } from "lucide-react";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { format, addMonths } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
@@ -15,38 +14,32 @@ export default function PredictionPage() {
   
   const importantEventId = searchParams.get("importantEvent") || "other";
   
-  const eventLabels: Record<string, string> = {
-    "vacation": "Férias",
-    "wedding": "Noivado / Casamento",
-    "sports": "Evento esportivo",
-    "birthday": "Aniversário",
-    "other": "Outro evento importante"
+  const eventImages: Record<string, string> = {
+    "vacation": "https://join.gofitify.com/images/pitch/life-event/vacation.webp",
+    "wedding": "https://join.gofitify.com/images/pitch/life-event/wedding.webp",
+    "sports": "https://join.gofitify.com/images/pitch/life-event/sports_event.webp",
+    "birthday": "https://join.gofitify.com/images/pitch/life-event/birthday.webp",
+    "other": "https://picsum.photos/seed/prediction/600/400"
   };
 
-  const eventName = eventLabels[importantEventId] || "Seu evento importante";
+  const imageUrl = eventImages[importantEventId] || eventImages.other;
   
-  // Calcula uma data futura fictícia (ex: daqui a 6 meses)
-  const predictionDate = addMonths(new Date(), 6);
+  // Calcula uma data futura fictícia (ex: 18 meses para bater com 2026 dependendo da data atual)
+  // No screenshot o usuário usou 29 de setembro de 2026. Vamos simular algo próximo.
+  const predictionDate = addMonths(new Date(), 18); 
   const formattedDate = format(predictionDate, "dd 'de' MMMM 'de' yyyy", { locale: ptBR });
-
-  const celebrationImage = PlaceHolderImages.find(img => img.id === "celebration-plan");
 
   const handleContinue = () => {
     router.push(`/fitness-quiz/commitment?${searchParams.toString()}`);
   };
 
   return (
-    <div className="min-h-screen bg-[#f8f9fa] flex flex-col font-['Montserrat']">
-      {/* Progress Bar */}
-      <div className="w-full h-1 bg-gray-100">
-        <div className="w-[97%] h-full bg-[#007bff] transition-all duration-500" />
-      </div>
-
+    <div className="min-h-screen bg-white flex flex-col font-['Montserrat'] overflow-x-hidden">
       {/* Header */}
-      <header className="px-4 h-16 flex items-center justify-between bg-white">
+      <header className="px-4 h-16 flex items-center justify-between bg-white relative">
         <button 
           onClick={() => router.back()}
-          className="w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors"
+          className="w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors z-10"
         >
           <ArrowLeft className="w-5 h-5 text-gray-600" />
         </button>
@@ -59,53 +52,43 @@ export default function PredictionPage() {
       {/* Main Content */}
       <main className="flex-1 flex flex-col items-center px-6 pt-10 pb-24 text-center">
         <div className="max-w-md w-full">
-          <h2 className="text-2xl sm:text-[28px] font-[900] leading-tight mb-8 text-black px-4">
+          <h2 className="text-[28px] font-[900] leading-tight mb-12 text-black px-4">
             Tudo que você precisa em um único plano
           </h2>
 
-          {/* Celebration Image */}
-          <div className="relative aspect-[16/11] w-full rounded-[2.5rem] overflow-hidden mb-8 shadow-sm">
+          {/* Dynamic Image based on selection */}
+          <div className="relative aspect-[16/11] w-full rounded-[2.5rem] overflow-hidden mb-12 shadow-sm bg-gray-50">
             <Image
-              src={celebrationImage?.imageUrl || "https://picsum.photos/seed/prediction/600/400"}
-              alt="Celebração"
+              src={imageUrl}
+              alt="Plano de Fitness"
               fill
               className="object-cover"
-              data-ai-hint={celebrationImage?.imageHint || "celebration"}
+              unoptimized
+              priority
             />
           </div>
 
-          {/* Prediction Text */}
-          <p className="text-[#999] text-base font-medium mb-10 leading-relaxed px-2">
-            Ótimas notícias! Com base em usuários do Flivy como você, conseguimos prever <span className="text-[#007bff]">que você atingirá seu objetivo em {formattedDate}.</span>
+          {/* Prediction Text matching Screenshot */}
+          <p className="text-[#999] text-[15px] font-medium mb-12 leading-relaxed px-4">
+            Ótimas notícias! Com base em usuários do Flivy como você, conseguimos prever <span className="text-[#007bff] font-bold">que você atingirá seu objetivo em {formattedDate}.</span>
           </p>
 
-          {/* Event Card */}
-          <div className="relative mt-4">
-            {/* Calendar Icon Badge */}
-            <div className="absolute -top-5 left-1/2 -translate-x-1/2 z-10">
-              <div className="bg-white rounded-lg p-2 shadow-md border border-gray-100">
-                <Calendar className="w-5 h-5 text-black" />
-              </div>
-            </div>
-            
-            <div className="bg-white rounded-[2rem] p-8 pt-10 shadow-[0_10px_40px_rgba(0,0,0,0.03)] border border-gray-50">
-              <p className="text-[17px] font-bold text-black leading-tight">
-                Prepare-se para brilhar e surpreender a todos durante <span className="text-[#007bff]">{eventName}!</span>
-              </p>
+          {/* Calendar Icon Badge */}
+          <div className="flex justify-center mb-6">
+            <div className="bg-white rounded-lg p-2.5 shadow-md border border-gray-100">
+              <Calendar className="w-5 h-5 text-black" />
             </div>
           </div>
         </div>
 
-        {/* Footer Button */}
-        <div className="fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-md px-6 pb-10 pt-4 flex justify-center border-t border-gray-50">
-          <div className="w-full max-w-md">
-            <Button 
-              onClick={handleContinue}
-              className="w-full h-16 rounded-full text-lg font-extrabold bg-[#007bff] hover:bg-[#0056b3] text-white shadow-lg shadow-blue-100 transition-all"
-            >
-              Continuar
-            </Button>
-          </div>
+        {/* Footer Button - Matching screenshot style */}
+        <div className="mt-auto w-full max-w-md pb-10 px-4">
+          <Button 
+            onClick={handleContinue}
+            className="w-full h-16 rounded-full text-xl font-[900] bg-[#007bff] hover:bg-[#0056b3] text-white shadow-xl shadow-blue-200 transition-all active:scale-[0.98]"
+          >
+            Continuar
+          </Button>
         </div>
       </main>
     </div>
