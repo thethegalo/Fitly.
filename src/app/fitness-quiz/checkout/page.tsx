@@ -58,15 +58,24 @@ export default function CheckoutPage() {
         </Button>
       </header>
 
-      <main className="flex-1 max-w-xl mx-auto w-full px-6 pt-8 space-y-12">
+      <main className="flex-1 max-w-xl mx-auto w-full px-4 pt-8 space-y-12">
         {/* Card de Comparação Fiel ao Screenshot */}
-        <section className="bg-white rounded-[3rem] p-8 shadow-[0_15px_50px_rgba(0,0,0,0.04)] border border-gray-50 overflow-hidden">
+        <section className="bg-white rounded-[3rem] p-6 sm:p-8 shadow-[0_15px_50px_rgba(0,0,0,0.04)] border border-gray-50">
           <div className="flex gap-4">
             {/* AGORA */}
             <div className="flex-1 space-y-5">
-              <p className="text-center text-[11px] font-black text-gray-300 uppercase tracking-widest border-b border-gray-50 pb-3">Agora</p>
+              <p className="text-center text-[11px] font-black text-gray-300 uppercase tracking-[0.2em] border-b border-gray-50 pb-3">Agora</p>
               <div className="relative aspect-[1/1.3] rounded-[2.5rem] overflow-hidden bg-gray-50 border border-gray-100">
-                {images.now && <Image src={images.now} alt="Agora" fill className="object-cover" unoptimized priority />}
+                {images.now && (
+                  <Image 
+                    src={images.now} 
+                    alt="Corpo Atual" 
+                    fill 
+                    className="object-cover" 
+                    unoptimized={true} 
+                    priority 
+                  />
+                )}
               </div>
               <div className="space-y-4 px-1">
                 <div className="text-center space-y-1">
@@ -88,9 +97,18 @@ export default function CheckoutPage() {
 
             {/* SEU OBJETIVO */}
             <div className="flex-1 space-y-5">
-              <p className="text-center text-[11px] font-black text-[#007bff] uppercase tracking-widest border-b border-blue-50 pb-3">Seu objetivo</p>
+              <p className="text-center text-[11px] font-black text-[#007bff] uppercase tracking-[0.2em] border-b border-blue-50 pb-3">Seu objetivo</p>
               <div className="relative aspect-[1/1.3] rounded-[2.5rem] overflow-hidden bg-blue-50 border border-blue-100 shadow-inner">
-                {images.goal && <Image src={images.goal} alt="Objetivo" fill className="object-cover" unoptimized priority />}
+                {images.goal && (
+                  <Image 
+                    src={images.goal} 
+                    alt="Corpo Desejado" 
+                    fill 
+                    className="object-cover" 
+                    unoptimized={true} 
+                    priority 
+                  />
+                )}
               </div>
               <div className="space-y-4 px-1">
                 <div className="text-center space-y-1">
@@ -208,7 +226,7 @@ export default function CheckoutPage() {
           <div className="space-y-6">
             <h3 className="text-[11px] font-black text-gray-300 text-center uppercase tracking-[0.3em]">Como visto em</h3>
             <div className="relative w-full h-16 opacity-40 grayscale flex items-center justify-center">
-              {images.featured && <Image src={images.featured} alt="Featured in" fill className="object-contain" unoptimized />}
+              {images.featured && <Image src={images.featured} alt="Featured in" fill className="object-contain" unoptimized={true} />}
             </div>
           </div>
 
@@ -230,7 +248,7 @@ export default function CheckoutPage() {
 
           <div className="bg-white rounded-[3rem] p-10 text-center space-y-6 border border-gray-100 shadow-sm relative overflow-hidden">
             <div className="relative w-28 h-28 mx-auto z-10">
-              {images.badge && <Image src={images.badge} alt="Garantia" fill className="object-contain" unoptimized />}
+              {images.badge && <Image src={images.badge} alt="Garantia" fill className="object-contain" unoptimized={true} />}
             </div>
             <div className="space-y-2 relative z-10">
               <h3 className="text-lg font-black text-black uppercase italic tracking-tight">Garantia de reembolso de 30 dias</h3>

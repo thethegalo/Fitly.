@@ -122,6 +122,24 @@
       "imageHint": "curvy body"
     },
     {
+      "id": "dream-atl-male",
+      "description": "Athletic dream male body",
+      "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/cmnbokglz000f04jr9tz0nttk/blocks/hmvnp7jb764aedjjuwfys3o2?v=1774785255389",
+      "imageHint": "athletic man"
+    },
+    {
+      "id": "dream-equi-male",
+      "description": "Balanced dream male body",
+      "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/cmnbokglz000f04jr9tz0nttk/blocks/qv57efl6hfcu4owu45ldzmqd?v=1774785265558",
+      "imageHint": "muscular man"
+    },
+    {
+      "id": "dream-forte-male",
+      "description": "Strong dream male body",
+      "imageUrl": "https://s3.typebot.io/public/workspaces/cmml2oniw000g04l7gwmqelu1/typebots/cmnbokglz000f04jr9tz0nttk/blocks/dz7e5ju4vx5adndkkc02x7i8?v=1774785272678",
+      "imageHint": "bodybuilder"
+    },
+    {
       "id": "checkout-now-male",
       "description": "Current body male",
       "imageUrl": "https://join.gofitify.com/images/subscription/goal-body/paywall_comparison_before_bigger_m_01@2x.webp",
