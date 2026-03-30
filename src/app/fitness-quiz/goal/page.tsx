@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
@@ -41,10 +40,10 @@ export default function GoalSelectionPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white flex flex-col font-['Montserrat']">
+    <div className="min-h-screen bg-white flex flex-col font-['Montserrat'] overflow-x-hidden">
       {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
-        <div className="w-[20%] h-full bg-[#007bff] transition-all duration-500" />
+        <div className="w-[14%] h-full bg-[#007bff] transition-all duration-500" />
       </div>
 
       {/* Header */}
@@ -56,7 +55,7 @@ export default function GoalSelectionPage() {
           <ArrowLeft className="w-5 h-5 text-gray-600" />
         </button>
         <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2">
-          Flivy.
+          fitly.
         </h1>
         <div className="w-10" />
       </header>
@@ -76,7 +75,7 @@ export default function GoalSelectionPage() {
               <button
                 key={goal.id}
                 onClick={() => handleSelectGoal(goal.id)}
-                className="w-full bg-white rounded-[2rem] overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.1)] transition-all flex items-center justify-between text-left group border border-gray-50 h-32"
+                className="w-full bg-white rounded-[2rem] overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.1)] transition-all flex items-center justify-between text-left group border border-gray-50 h-32 active:scale-[0.98]"
               >
                 <span className="pl-8 text-[18px] font-black text-gray-800 leading-tight pr-4">
                   {goal.label}

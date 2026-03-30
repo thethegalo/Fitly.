@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -27,10 +26,10 @@ export default function WeightSelectionPage() {
   const isValid = weight !== "" && parseFloat(weight) >= 30 && parseFloat(weight) <= 400;
 
   return (
-    <div className="min-h-screen bg-white flex flex-col font-['Montserrat']">
+    <div className="min-h-screen bg-white flex flex-col font-['Montserrat'] overflow-x-hidden">
       {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
-        <div className="w-[15%] h-full bg-[#007bff] transition-all duration-500" />
+        <div className="w-[10%] h-full bg-[#007bff] transition-all duration-500" />
       </div>
 
       {/* Header */}
@@ -42,7 +41,7 @@ export default function WeightSelectionPage() {
           <ArrowLeft className="w-5 h-5 text-gray-600" />
         </button>
         <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2">
-          Flivy.
+          fitly.
         </h1>
         <div className="w-10" />
       </header>
@@ -54,28 +53,28 @@ export default function WeightSelectionPage() {
         </h2>
 
         <div className="w-full max-w-md flex flex-col items-center">
-          <div className="w-full border border-gray-300 rounded-xl p-4 mb-6 flex items-center justify-center relative bg-white">
+          <div className="w-full border-2 border-black rounded-3xl p-6 mb-6 flex items-center justify-center relative bg-white shadow-sm focus-within:border-[#007bff] transition-colors">
             <div className="flex items-center gap-1">
               <input
                 type="number"
                 value={weight}
                 onChange={(e) => setWeight(e.target.value)}
                 placeholder="0"
-                className="text-4xl font-bold text-center outline-none bg-transparent w-32 placeholder:text-gray-200"
+                className="text-4xl font-black text-center outline-none bg-transparent w-32 placeholder:text-gray-100 text-black"
                 autoFocus
                 inputMode="decimal"
               />
               <div className="w-[2px] h-8 bg-gray-200 mx-2" />
-              <span className="text-sm font-bold text-gray-400 uppercase">{unit}</span>
+              <span className="text-sm font-black text-gray-400 uppercase">{unit}</span>
             </div>
           </div>
 
-          <div className="bg-gray-50 p-1 rounded-full flex items-center gap-1 border border-gray-100">
+          <div className="bg-gray-50 p-1.5 rounded-full flex items-center gap-1 border border-gray-100">
             <button
               onClick={() => setUnit("kg")}
               className={cn(
-                "px-6 py-1.5 rounded-full text-xs font-bold transition-all",
-                unit === "kg" ? "bg-[#007bff] text-white shadow-sm" : "text-gray-400"
+                "px-8 py-2 rounded-full text-xs font-black transition-all",
+                unit === "kg" ? "bg-[#007bff] text-white shadow-md" : "text-gray-400"
               )}
             >
               kg
@@ -83,8 +82,8 @@ export default function WeightSelectionPage() {
             <button
               onClick={() => setUnit("lbs")}
               className={cn(
-                "px-6 py-1.5 rounded-full text-xs font-bold transition-all",
-                unit === "lbs" ? "bg-[#007bff] text-white shadow-sm" : "text-gray-400"
+                "px-8 py-2 rounded-full text-xs font-black transition-all",
+                unit === "lbs" ? "bg-[#007bff] text-white shadow-md" : "text-gray-400"
               )}
             >
               lbs
@@ -92,18 +91,18 @@ export default function WeightSelectionPage() {
           </div>
 
           {weight !== "" && !isValid && (
-            <p className="text-destructive text-xs mt-6 font-semibold">Insira um peso válido entre 30kg e 400kg.</p>
+            <p className="text-destructive text-xs mt-6 font-black animate-pulse">Insira um peso válido entre 30kg e 400kg.</p>
           )}
         </div>
 
-        <div className="mt-auto w-full max-w-md pb-12">
+        <div className="mt-auto w-full max-w-md pb-12 px-4">
           <Button 
             onClick={handleContinue}
             disabled={!isValid}
             className={cn(
-              "w-full h-16 rounded-full text-lg font-extrabold transition-all",
+              "w-full h-16 rounded-full text-lg font-[900] transition-all active:scale-[0.98]",
               isValid 
-                ? "bg-[#007bff] hover:bg-[#0056b3] text-white shadow-lg shadow-blue-100" 
+                ? "bg-[#007bff] hover:bg-[#0056b3] text-white shadow-xl shadow-blue-100" 
                 : "bg-[#b7d9ff] text-white cursor-not-allowed opacity-80"
             )}
           >
