@@ -3,9 +3,11 @@
 
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function FocusSelectionPage() {
   const router = useRouter();
@@ -33,6 +35,7 @@ export default function FocusSelectionPage() {
   ];
 
   const options = gender === "female" ? femaleFocusOptions : maleFocusOptions;
+  const focusImage = PlaceHolderImages.find(img => img.id === "focus-male-memoji");
 
   const toggleFocus = (id: string) => {
     setSelectedFocus(prev => 
@@ -49,64 +52,80 @@ export default function FocusSelectionPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8f9fa] flex flex-col font-['Montserrat']">
+    <div className="min-h-screen bg-white flex flex-col font-['Montserrat'] overflow-x-hidden">
       {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
         <div className="w-[40%] h-full bg-[#007bff] transition-all duration-500" />
       </div>
 
       {/* Header */}
-      <header className="px-4 h-16 flex items-center justify-between bg-white">
+      <header className="px-4 h-16 flex items-center justify-between sticky top-0 bg-white z-10">
         <button 
           onClick={() => router.back()}
-          className="w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors"
+          className="w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center active:bg-gray-100 transition-colors"
         >
           <ArrowLeft className="w-5 h-5 text-gray-600" />
         </button>
-        <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2">
+        <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2 text-black">
           Flivy.
         </h1>
         <div className="w-10" />
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col items-center px-6 pt-10 pb-24">
-        <h2 className="text-[28px] font-[900] mb-4 text-left w-full max-w-md text-black leading-tight">
-          Em que você quer focar?
-        </h2>
-        
-        <p className="text-[#999] text-[15px] font-medium mb-10 text-left w-full max-w-md">
-          Selecione todas as opções que se aplicam
-        </p>
+      <main className="flex-1 flex flex-col items-center px-6 pt-6 pb-32">
+        <div className="w-full max-w-md text-center">
+          <h2 className="text-[28px] font-[900] mb-2 text-black leading-tight text-left">
+            Em que você quer focar?
+          </h2>
+          <p className="text-[#999] text-sm font-medium mb-8 text-left">
+            Selecione todas as opções que se aplicam
+          </p>
 
-        <div className="w-full max-w-md space-y-3">
-          {options.map((option) => {
-            const isSelected = selectedFocus.includes(option.id);
-            return (
-              <button
-                key={option.id}
-                onClick={() => toggleFocus(option.id)}
-                className={cn(
-                  "w-full bg-white rounded-2xl h-16 px-6 flex items-center justify-between text-left transition-all border-2",
-                  isSelected ? "border-[#007bff] shadow-sm" : "border-transparent"
-                )}
-              >
-                <span className="text-base font-bold text-gray-800">
-                  {option.label}
-                </span>
-                <div className={cn(
-                  "w-7 h-7 rounded-full border-2 flex items-center justify-center transition-all",
-                  isSelected ? "bg-[#007bff] border-[#007bff]" : "border-gray-200"
-                )}>
-                  {isSelected && <Check className="w-4 h-4 text-white" />}
-                </div>
-              </button>
-            );
-          })}
+          {/* Focus Image Illustration */}
+          {gender === "male" && focusImage && (
+            <div className="relative w-full aspect-[4/3] mb-8 bg-gray-50 rounded-[2rem] overflow-hidden shadow-sm">
+              <Image 
+                src={focusImage.imageUrl}
+                alt="Focus areas"
+                fill
+                className="object-contain"
+                data-ai-hint={focusImage.imageHint}
+                unoptimized
+                priority
+              />
+            </div>
+          )}
+
+          <div className="space-y-3">
+            {options.map((option) => {
+              const isSelected = selectedFocus.includes(option.id);
+              return (
+                <button
+                  key={option.id}
+                  onClick={() => toggleFocus(option.id)}
+                  className={cn(
+                    "w-full bg-[#f8f9fa] rounded-2xl h-16 px-6 flex items-center justify-between text-left transition-all border-2 active:scale-[0.98]",
+                    isSelected ? "border-[#007bff] bg-white shadow-sm" : "border-transparent"
+                  )}
+                >
+                  <span className="text-base font-bold text-gray-800">
+                    {option.label}
+                  </span>
+                  <div className={cn(
+                    "w-7 h-7 rounded-full border-2 flex items-center justify-center transition-all",
+                    isSelected ? "bg-[#007bff] border-[#007bff]" : "border-gray-200 bg-white"
+                  )}>
+                    {isSelected && <Check className="w-4 h-4 text-white" />}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Fixed Footer Button Container */}
-        <div className="fixed bottom-0 left-0 right-0 bg-[#f8f9fa]/80 backdrop-blur-md px-6 pb-10 pt-4 flex justify-center">
+        <div className="fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-md px-6 pb-10 pt-4 flex justify-center border-t border-gray-50">
           <div className="w-full max-w-md">
             <Button 
               onClick={handleContinue}
