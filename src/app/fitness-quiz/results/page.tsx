@@ -46,10 +46,18 @@ export default function ResultsPage() {
     img => img.id === (gender === "female" ? "result-athlete-female" : "result-athlete-male")
   );
 
+  const summaryItems = [
+    { icon: Target, label: goalLabels[goalId], sub: "Objetivo" },
+    { icon: Calendar, label: planDuration[commitment], sub: "Duração" },
+    { icon: Timer, label: durationLabels[durationId], sub: "Exercício" },
+    { icon: Dumbbell, label: levelLabels[levelId], sub: "Nível" },
+    { icon: Scale, label: `${weight} kg`, sub: "Desejado" },
+  ];
+
   return (
     <div className="min-h-screen bg-white flex flex-col font-['Montserrat'] overflow-x-hidden">
       {/* Header */}
-      <header className="px-4 h-16 flex items-center justify-between sticky top-0 bg-white z-20">
+      <header className="px-4 h-16 flex items-center justify-between sticky top-0 bg-white z-50">
         <button 
           onClick={() => router.back()}
           className="w-10 h-10 flex items-center justify-center hover:bg-gray-50 rounded-full transition-colors"
@@ -63,35 +71,29 @@ export default function ResultsPage() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 px-6 pt-10 pb-32">
+      <main className="flex-1 px-6 pt-10 pb-32 max-w-2xl mx-auto w-full">
         <h2 className="text-[32px] font-[900] mb-12 text-black leading-tight text-left">
           O seu Plano está pronto
         </h2>
 
-        <div className="flex justify-between items-start gap-4">
-          {/* Summary Items */}
-          <div className="space-y-8 flex-1 z-10">
-            {[
-              { icon: Target, label: goalLabels[goalId], sub: "Objetivo" },
-              { icon: Calendar, label: planDuration[commitment], sub: "Duração" },
-              { icon: Timer, label: durationLabels[durationId], sub: "Exercício" },
-              { icon: Dumbbell, label: levelLabels[levelId], sub: "Nível" },
-              { icon: Scale, label: `${weight} kg`, sub: "Desejado" },
-            ].map((item, i) => (
-              <div key={i} className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-[#007bff] rounded-full flex items-center justify-center text-white shrink-0 shadow-lg shadow-blue-100/50">
-                  <item.icon className="w-6 h-6" />
+        <div className="flex flex-row items-start justify-between gap-4">
+          {/* Summary Items List */}
+          <div className="flex-1 space-y-8 pr-4">
+            {summaryItems.map((item, i) => (
+              <div key={i} className="flex items-center gap-4 group">
+                <div className="w-12 h-12 bg-[#007bff] rounded-full flex items-center justify-center text-white shrink-0 shadow-lg shadow-blue-100/50 transition-transform group-hover:scale-105">
+                  <item.icon className="w-6 h-6 stroke-[2.5px]" />
                 </div>
                 <div>
-                  <p className="text-[17px] font-bold text-black leading-tight">{item.label}</p>
-                  <p className="text-[12px] font-medium text-gray-400">{item.sub}</p>
+                  <p className="text-[17px] font-black text-black leading-tight tracking-tight">{item.label}</p>
+                  <p className="text-[12px] font-bold text-gray-300 uppercase tracking-wide">{item.sub}</p>
                 </div>
               </div>
             ))}
           </div>
 
-          {/* Athlete Image */}
-          <div className="relative w-[180px] sm:w-[300px] aspect-[2/3] shrink-0 rounded-[2.5rem] overflow-hidden shadow-2xl bg-gray-50">
+          {/* Athlete Illustration Image */}
+          <div className="relative w-[220px] xs:w-[260px] aspect-[1/1.5] shrink-0 rounded-[2.5rem] overflow-hidden shadow-2xl bg-gray-50 border border-gray-100/50">
             {athleteImage?.imageUrl && (
               <Image
                 src={athleteImage.imageUrl}
@@ -105,12 +107,12 @@ export default function ResultsPage() {
           </div>
         </div>
 
-        {/* Footer Button Container */}
-        <div className="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md px-6 pb-10 pt-4 flex justify-center border-t border-gray-50">
+        {/* Floating Bottom Button */}
+        <div className="fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-md px-6 pb-10 pt-4 flex justify-center border-t border-gray-50 z-50">
           <div className="w-full max-w-md">
             <Button 
               onClick={() => router.push(`/fitness-quiz/checkout?${searchParams.toString()}`)}
-              className="w-full h-16 rounded-full text-xl font-[900] bg-[#007bff] hover:bg-[#0056b3] text-white shadow-xl shadow-blue-200 transition-all active:scale-[0.98]"
+              className="w-full h-16 rounded-full text-xl font-black bg-[#007bff] hover:bg-[#0056b3] text-white shadow-xl shadow-blue-200 transition-all active:scale-[0.98] uppercase tracking-tight"
             >
               Continuar
             </Button>

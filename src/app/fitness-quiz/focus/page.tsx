@@ -35,7 +35,8 @@ export default function FocusSelectionPage() {
   ];
 
   const options = gender === "female" ? femaleFocusOptions : maleFocusOptions;
-  const focusImage = PlaceHolderImages.find(img => img.id === "focus-male-memoji");
+  const focusImageId = gender === "female" ? "focus-female-memoji" : "focus-male-memoji";
+  const focusImage = PlaceHolderImages.find(img => img.id === focusImageId);
 
   const toggleFocus = (id: string) => {
     setSelectedFocus(prev => 
@@ -83,7 +84,7 @@ export default function FocusSelectionPage() {
           </p>
 
           {/* Focus Image Illustration */}
-          {gender === "male" && focusImage && (
+          {focusImage && (
             <div className="relative w-full aspect-[4/3] mb-8 bg-gray-50 rounded-[2rem] overflow-hidden shadow-sm">
               <Image 
                 src={focusImage.imageUrl}
