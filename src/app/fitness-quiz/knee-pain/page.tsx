@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -17,99 +16,48 @@ export default function KneePainPage() {
   const handleContinue = () => {
     const params = new URLSearchParams(searchParams);
     params.set("kneePain", hasPain ? "yes" : "no");
-    if (hasPain && severity) {
-      params.set("kneeSeverity", severity);
-    }
-
-    if (hasPain) {
-      router.push(`/fitness-quiz/knee-restriction?${params.toString()}`);
-    } else {
-      router.push(`/fitness-quiz/pushups?${params.toString()}`);
-    }
+    if (hasPain && severity) params.set("kneeSeverity", severity);
+    router.push(hasPain ? `/fitness-quiz/knee-restriction?${params.toString()}` : `/fitness-quiz/pushups?${params.toString()}`);
   };
 
   const isComplete = hasPain === false || (hasPain === true && severity !== null);
 
   return (
     <div className="min-h-screen bg-[#f8f9fa] flex flex-col font-['Montserrat']">
-      {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
         <div className="w-[60%] h-full bg-[#007bff] transition-all duration-500" />
       </div>
 
-      {/* Header */}
       <header className="px-4 h-16 flex items-center justify-between bg-white border-b border-gray-100">
-        <button 
-          onClick={() => router.back()}
-          className="w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors"
-        >
+        <button onClick={() => router.back()} className="w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors">
           <ArrowLeft className="w-5 h-5 text-gray-600" />
         </button>
-        <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2">
-          Flivy.
-        </h1>
+        <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2 text-black">fitly.</h1>
         <div className="w-10" />
       </header>
 
-      {/* Main Content */}
       <main className="flex-1 flex flex-col items-center px-6 pt-10 pb-24">
         <div className="w-full max-w-md">
-          <h2 className="text-2xl sm:text-[28px] font-[900] mb-8 text-black leading-tight">
-            Você sofre de dor no joelho?
-          </h2>
-
+          <h2 className="text-2xl sm:text-[28px] font-[900] mb-8 text-black leading-tight">Você sofre de dor no joelho?</h2>
           <div className="space-y-3 mb-10">
-            <button
-              onClick={() => {
-                setHasPain(false);
-                setSeverity(null);
-              }}
-              className={cn(
-                "w-full bg-white rounded-2xl h-16 px-6 flex items-center justify-between text-left transition-all border-2 active:scale-[0.98]",
-                hasPain === false ? "border-[#007bff] shadow-sm" : "border-transparent"
-              )}
-            >
+            <button onClick={() => { setHasPain(false); setSeverity(null); }} className={cn("w-full bg-white rounded-2xl h-16 px-6 flex items-center justify-between text-left transition-all border-2 active:scale-[0.98]", hasPain === false ? "border-[#007bff] shadow-sm" : "border-transparent")}>
               <span className="text-lg font-bold text-gray-800">Não</span>
               {hasPain === false && <CheckCircle2 className="w-6 h-6 text-[#007bff] fill-[#007bff]" />}
             </button>
-
-            <button
-              onClick={() => setHasPain(true)}
-              className={cn(
-                "w-full bg-white rounded-2xl h-16 px-6 flex items-center justify-between text-left transition-all border-2 active:scale-[0.98]",
-                hasPain === true ? "border-[#007bff] shadow-sm" : "border-transparent"
-              )}
-            >
+            <button onClick={() => setHasPain(true)} className={cn("w-full bg-white rounded-2xl h-16 px-6 flex items-center justify-between text-left transition-all border-2 active:scale-[0.98]", hasPain === true ? "border-[#007bff] shadow-sm" : "border-transparent")}>
               <span className="text-lg font-bold text-gray-800">Sim</span>
               {hasPain === true && <CheckCircle2 className="w-6 h-6 text-[#007bff] fill-[#007bff]" />}
             </button>
           </div>
-
           {hasPain === true && (
             <div className="animate-in fade-in slide-in-from-top-4 duration-500">
-              <h3 className="text-xl font-bold mb-6 text-black">
-                Quão sério é o problema?
-              </h3>
-              
+              <h3 className="text-xl font-bold mb-6 text-black">Quão sério é o problema?</h3>
               <div className="space-y-3">
-                <button
-                  onClick={() => setSeverity("mild")}
-                  className={cn(
-                    "w-full bg-white rounded-2xl p-5 text-left transition-all border-2 active:scale-[0.98]",
-                    severity === "mild" ? "border-[#007bff] shadow-sm" : "border-transparent"
-                  )}
-                >
+                <button onClick={() => setSeverity("mild")} className={cn("w-full bg-white rounded-2xl p-5 text-left transition-all border-2 active:scale-[0.98]", severity === "mild" ? "border-[#007bff] shadow-sm" : "border-transparent")}>
                   <p className="text-base font-bold text-black mb-1">Dor leve</p>
                   <p className="text-sm font-medium text-gray-400">Só dói ao fazer saltos dinâmicos</p>
                 </button>
-
-                <button
-                  onClick={() => setSeverity("serious")}
-                  className={cn(
-                    "w-full bg-white rounded-2xl p-5 text-left transition-all border-2 active:scale-[0.98]",
-                    severity === "serious" ? "border-[#007bff] shadow-sm" : "border-transparent"
-                  )}
-                >
+                <button onClick={() => setSeverity("serious")} className={cn("w-full bg-white rounded-2xl p-5 text-left transition-all border-2 active:scale-[0.98]", severity === "serious" ? "border-[#007bff] shadow-sm" : "border-transparent")}>
                   <p className="text-base font-bold text-black mb-1">Muito sério</p>
                   <p className="text-sm font-medium text-gray-400">Até exercícios como agachamentos são dolorosos</p>
                 </button>
@@ -117,21 +65,9 @@ export default function KneePainPage() {
             </div>
           )}
         </div>
-
         <div className="fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-md px-6 pb-10 pt-4 flex justify-center border-t border-gray-50">
           <div className="w-full max-w-md">
-            <Button 
-              onClick={handleContinue}
-              disabled={!isComplete}
-              className={cn(
-                "w-full h-16 rounded-full text-lg font-extrabold transition-all",
-                isComplete
-                ? "bg-[#007bff] hover:bg-[#0056b3] text-white shadow-lg shadow-blue-100" 
-                : "bg-[#b7d9ff] text-white cursor-not-allowed opacity-80"
-              )}
-            >
-              Continuar
-            </Button>
+            <Button onClick={handleContinue} disabled={!isComplete} className={cn("w-full h-16 rounded-full text-lg font-extrabold transition-all", isComplete ? "bg-[#007bff] hover:bg-[#0056b3] text-white shadow-lg shadow-blue-100" : "bg-[#b7d9ff] text-white cursor-not-allowed opacity-80")}>Continuar</Button>
           </div>
         </div>
       </main>

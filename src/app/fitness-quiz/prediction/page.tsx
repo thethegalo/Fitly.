@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
@@ -7,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft, Calendar } from "lucide-react";
 import { format, addMonths, addWeeks } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function PredictionPage() {
   const router = useRouter();
@@ -16,13 +14,12 @@ export default function PredictionPage() {
   const importantEventId = searchParams.get("importantEvent") || "other";
   const eventDateId = searchParams.get("eventDate") || "not-sure";
   
-  // Mapeamento dinâmico estrito utilizando as URLs fornecidas
   const eventImageMap: Record<string, string> = {
     "vacation": "https://join.gofitify.com/images/pitch/life-event/vacation.webp",
     "wedding": "https://join.gofitify.com/images/pitch/life-event/wedding.webp",
     "sports": "https://join.gofitify.com/images/pitch/life-event/sports_event.webp",
     "birthday": "https://join.gofitify.com/images/pitch/life-event/birthday.webp",
-    "other": "https://join.gofitify.com/images/pitch/life-event/vacation.webp" // Fallback para uma imagem real
+    "other": "https://join.gofitify.com/images/pitch/life-event/vacation.webp"
   };
 
   const imageUrl = eventImageMap[importantEventId] || eventImageMap["other"];
@@ -52,7 +49,9 @@ export default function PredictionPage() {
 
   return (
     <div className="min-h-screen bg-white flex flex-col font-['Montserrat'] overflow-x-hidden">
-      {/* Header */}
+      <div className="w-full h-1 bg-gray-100">
+        <div className="w-[97%] h-full bg-[#007bff] transition-all duration-500" />
+      </div>
       <header className="px-4 h-16 flex items-center justify-between bg-white relative">
         <button 
           onClick={() => router.back()}
@@ -61,12 +60,11 @@ export default function PredictionPage() {
           <ArrowLeft className="w-5 h-5 text-gray-600" />
         </button>
         <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2">
-          Flivy.
+          fitly.
         </h1>
         <div className="w-10" />
       </header>
 
-      {/* Main Content */}
       <main className="flex-1 flex flex-col items-center px-6 pt-10 pb-24 text-center">
         <div className="max-w-md w-full">
           <h2 className="text-[28px] font-[900] leading-tight mb-12 text-black px-4">
@@ -85,7 +83,7 @@ export default function PredictionPage() {
           </div>
 
           <p className="text-[#999] text-[15px] font-medium mb-12 leading-relaxed px-4 text-left">
-            Ótimas notícias! Com base em usuários do Flivy como você, conseguimos prever <span className="text-[#007bff] font-bold">que você atingirá seu objetivo em {formattedDate}.</span>
+            Ótimas notícias! Com base em usuários do fitly. como você, conseguimos prever <span className="text-[#007bff] font-bold">que você atingirá seu objetivo em {formattedDate}.</span>
           </p>
 
           <div className="flex justify-center mb-6">

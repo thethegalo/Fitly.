@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
@@ -24,7 +23,7 @@ export default function WorkoutDurationPage() {
     <div className="min-h-screen bg-[#f8f9fa] flex flex-col font-['Montserrat']">
       {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
-        <div className="w-[99.2%] h-full bg-[#007bff] transition-all duration-500" />
+        <div className="w-[99.5%] h-full bg-[#007bff] transition-all duration-500" />
       </div>
 
       {/* Header */}
@@ -36,7 +35,7 @@ export default function WorkoutDurationPage() {
           <ArrowLeft className="w-5 h-5 text-gray-600" />
         </button>
         <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2">
-          Flivy.
+          fitly.
         </h1>
         <div className="w-10" />
       </header>
