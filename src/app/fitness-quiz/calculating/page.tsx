@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -9,6 +8,7 @@ export default function CalculatingPage() {
   const searchParams = useSearchParams();
   const [progress, setProgress] = useState(0);
   const [phraseIndex, setPhraseIndex] = useState(0);
+  const [mounted, setMounted] = useState(false);
 
   const phrases = [
     "Analisando seus dados",
@@ -19,6 +19,7 @@ export default function CalculatingPage() {
   ];
 
   useEffect(() => {
+    setMounted(true);
     const duration = 5000;
     const interval = 50;
     const step = 100 / (duration / interval);
@@ -48,35 +49,37 @@ export default function CalculatingPage() {
     };
   }, [router, searchParams, phrases.length]);
 
-  const radius = 70;
+  if (!mounted) return null;
+
+  const radius = 60; // Reduced from 70
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (progress / 100) * circumference;
 
   return (
     <div className="min-h-screen bg-white flex flex-col font-['Montserrat']">
-      <header className="px-4 h-16 flex items-center justify-center bg-white border-b border-gray-100">
-        <h1 className="text-2xl font-[900] tracking-tighter text-black">
+      <header className="px-4 h-14 flex items-center justify-center bg-white border-b border-gray-100 sticky top-0 z-10">
+        <h1 className="text-xl font-[900] tracking-tighter text-black">
           fitly.
         </h1>
       </header>
 
       <main className="flex-1 flex flex-col items-center justify-center px-6 pb-20">
-        <div className="relative flex items-center justify-center mb-16">
-          <svg className="w-48 h-48 transform -rotate-90">
+        <div className="relative flex items-center justify-center mb-10">
+          <svg className="w-40 h-40 transform -rotate-90">
             <circle
-              cx="96"
-              cy="96"
+              cx="80"
+              cy="80"
               r={radius}
               stroke="#f1f5f9"
-              strokeWidth="12"
+              strokeWidth="10"
               fill="transparent"
             />
             <circle
-              cx="96"
-              cy="96"
+              cx="80"
+              cy="80"
               r={radius}
               stroke="#007bff"
-              strokeWidth="12"
+              strokeWidth="10"
               strokeDasharray={circumference}
               style={{ strokeDashoffset: offset }}
               strokeLinecap="round"
@@ -85,12 +88,12 @@ export default function CalculatingPage() {
             />
           </svg>
           
-          <span className="absolute text-3xl font-[900] text-[#007bff]">
+          <span className="absolute text-2xl font-[900] text-[#007bff]">
             {Math.floor(progress)}%
           </span>
         </div>
 
-        <h2 className="text-[26px] font-[900] text-center text-black px-4 leading-tight animate-pulse">
+        <h2 className="text-xl sm:text-2xl font-[900] text-center text-black px-4 leading-tight animate-pulse">
           {phrases[phraseIndex]}
         </h2>
       </main>
