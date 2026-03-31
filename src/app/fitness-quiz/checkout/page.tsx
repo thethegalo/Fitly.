@@ -4,17 +4,22 @@ import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { Check, Star, Zap, Clock, Dumbbell, ShieldCheck, MessageCircle } from "lucide-react";
+import { Check, Star, Zap, Clock, Dumbbell, ShieldCheck, MessageCircle, ChevronDown, HelpCircle, Package, Gift, Trophy } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 export default function CheckoutPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const gender = searchParams.get("gender") || "male";
 
-  const [promoTime, setPromoTime] = useState(586);
-  const [selectedPlan, setSelectedPlan] = useState("4-weeks");
+  const [promoTime, setPromoTime] = useState(582);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -31,7 +36,6 @@ export default function CheckoutPage() {
 
   const isFemale = gender === "female";
   
-  // Imagens oficiais solicitadas para o feminino e masculino
   const nowImage = isFemale 
     ? "https://join.gofitify.com/images/subscription/goal-body/paywall_comparison_before_midsized_f_01.webp"
     : "https://join.gofitify.com/images/subscription/goal-body/paywall_comparison_before_bigger_m_01@2x.webp";
@@ -43,11 +47,9 @@ export default function CheckoutPage() {
   const badgeImage = "https://join.gofitify.com/images/subscription/money-back/money_back.svg";
   const featuredImage = "https://join.gofitify.com/images/subscription/featured_in_dark.webp";
 
-  const plans = [
-    { id: "1-week", label: "Plano de 1 semana", price: "R$ 4,38", oldPrice: "R$ 11,20", discount: "61% DE DESCONTO", sub: "por dia" },
-    { id: "4-weeks", label: "Plano de 4 semanas", price: "R$ 2,38", oldPrice: "R$ 6,10", discount: "61% DE DESCONTO", popular: true, sub: "por dia" },
-    { id: "12-weeks", label: "Plano de 12 semanas", price: "R$ 1,59", oldPrice: "R$ 4,07", discount: "61% DE DESCONTO", sub: "por dia" },
-  ];
+  const handleCheckout = () => {
+    window.location.href = "https://lastlink.com/p/C27B39680/checkout-payment/";
+  };
 
   const testimonials = [
     {
@@ -68,10 +70,13 @@ export default function CheckoutPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#fcfcfc] flex flex-col font-['Montserrat'] pb-24 overflow-x-hidden">
+    <div className="min-h-screen bg-[#fcfcfc] flex flex-col font-['Montserrat'] pb-32 overflow-x-hidden">
       <header className="bg-white px-6 h-20 flex items-center justify-between sticky top-0 z-50 border-b border-gray-100">
         <h1 className="text-3xl font-[900] tracking-tighter text-black">fitly.</h1>
-        <Button className="bg-[#007bff] hover:bg-[#0056b3] rounded-full text-[12px] font-[900] px-8 h-12 uppercase transition-all active:scale-[0.98] shadow-md">
+        <Button 
+          onClick={handleCheckout}
+          className="bg-[#007bff] hover:bg-[#0056b3] rounded-full text-[12px] font-[900] px-8 h-12 uppercase transition-all active:scale-[0.98] shadow-md"
+        >
           Obter meu plano
         </Button>
       </header>
@@ -149,71 +154,62 @@ export default function CheckoutPage() {
           </div>
         </section>
 
-        <section className="space-y-6 w-full max-w-md mx-auto">
-          <h2 className="text-[28px] font-[900] leading-[1.1] text-black text-center uppercase italic tracking-tighter">
-            O SEU PLANO DE TREINO PERSONALIZADO ESTÁ PRONTO!
-          </h2>
+        <section className="space-y-8 w-full max-w-md mx-auto">
+          <div className="text-center space-y-2">
+            <h2 className="text-[28px] font-[900] leading-[1.1] text-black uppercase italic tracking-tighter">
+              O SEU PLANO PERSONALIZADO ESTÁ PRONTO!
+            </h2>
+          </div>
 
-          <div className="bg-[#f0f7ff] rounded-2xl overflow-hidden border border-blue-100">
-            <div className="bg-[#007bff] text-white py-3.5 px-6 flex justify-between items-center">
-              <div className="flex items-center gap-2">
-                <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center">
-                  <Check className="w-3 h-3 text-white stroke-[4px]" />
-                </div>
-                <span className="text-sm font-[900] italic tracking-tighter uppercase">fitly_61</span>
-              </div>
-              <span className="text-sm font-[900] uppercase">61% DE DESCONTO</span>
+          <div className="bg-[#f0f7ff] rounded-3xl overflow-hidden border border-blue-100 p-6 text-center space-y-6">
+            <div className="inline-flex items-center gap-2 bg-[#007bff] text-white px-4 py-1.5 rounded-full text-[11px] font-[900] uppercase tracking-wider mb-2">
+              <Zap className="w-3 h-3 fill-white" />
+              Oferta Especial Ativada
             </div>
-            <div className="py-3 text-[#007bff] text-[11px] font-[900] uppercase tracking-wider text-center flex items-center justify-center gap-2">
-              Código promocional ativo por: 
+            
+            <div className="space-y-1">
+              <p className="text-gray-400 line-through text-lg font-bold">R$ 67,00</p>
+              <p className="text-5xl font-[900] text-[#007bff]">R$ 19,90</p>
+              <p className="text-gray-400 text-sm font-bold uppercase tracking-widest">Pagamento Único</p>
+            </div>
+
+            <div className="bg-white/60 py-3 rounded-2xl text-[#007bff] text-[11px] font-[900] uppercase tracking-wider flex items-center justify-center gap-2">
+              Expira em: 
               <span className="bg-[#007bff] text-white px-2 py-0.5 rounded text-[10px] font-mono shadow-sm">{formatTime(promoTime)}</span>
             </div>
+
+            <Button 
+              onClick={handleCheckout}
+              className="w-full h-16 rounded-full bg-[#007bff] hover:bg-[#0056b3] text-lg font-[900] text-white shadow-xl shadow-blue-100 uppercase tracking-tight transition-all active:scale-[0.98]"
+            >
+              Obter meu plano agora
+            </Button>
           </div>
 
-          <div className="space-y-3">
-            {plans.map((plan) => (
-              <button
-                key={plan.id}
-                onClick={() => setSelectedPlan(plan.id)}
-                className={cn(
-                  "w-full bg-white rounded-2xl p-5 text-left border-2 transition-all relative active:scale-[0.98]",
-                  selectedPlan === plan.id ? "border-[#007bff] shadow-lg" : "border-gray-100"
-                )}
-              >
-                {plan.popular && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#007bff] text-white text-[10px] font-[900] px-5 py-1 rounded-full uppercase z-10 shadow-md">
-                    Mais popular
+          <div className="bg-white rounded-[2rem] p-8 border border-gray-100 shadow-sm space-y-6">
+            <h3 className="text-lg font-[900] text-black uppercase italic flex items-center gap-2">
+              <Package className="w-5 h-5 text-[#007bff]" />
+              O que você vai receber:
+            </h3>
+            <div className="grid grid-cols-1 gap-4">
+              {[
+                { icon: Trophy, title: "Plano de Calistenia", desc: "Adaptado ao seu nível e objetivos" },
+                { icon: MessageCircle, title: "Suporte com IA 24/7", desc: "Tire dúvidas sobre exercícios e dieta" },
+                { icon: ShieldCheck, title: "Rastreador de Progresso", desc: "Visualize sua evolução em tempo real" },
+                { icon: Gift, title: "Guia de Nutrição", desc: "Dicas essenciais para acelerar resultados" }
+              ].map((item, i) => (
+                <div key={i} className="flex gap-4 items-start">
+                  <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center shrink-0 text-[#007bff]">
+                    <item.icon className="w-5 h-5" />
                   </div>
-                )}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <div className={cn(
-                      "w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition-all",
-                      selectedPlan === plan.id ? "border-[#007bff] bg-[#007bff]" : "border-gray-200"
-                    )}>
-                      {selectedPlan === plan.id && <Check className="w-3.5 h-3.5 text-white stroke-[4px]" />}
-                    </div>
-                    <div>
-                      <p className="text-[16px] font-[900] text-black leading-tight">{plan.label}</p>
-                      <div className="flex items-center gap-2 mt-1.5">
-                        <span className="text-[9px] font-[900] text-[#007bff] px-2 py-0.5 bg-blue-50 rounded uppercase">{plan.discount}</span>
-                        <span className="text-[11px] text-gray-300 line-through font-black">{plan.oldPrice}</span>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="text-right text-black">
-                    <p className="text-[10px] text-gray-400 font-[900] mb-0.5 uppercase">{plan.id === "1-week" ? "R$ 30,66" : "apenas"}</p>
-                    <p className="text-2xl font-[900] leading-none">{plan.price}</p>
-                    <p className="text-[10px] font-[900] text-gray-400 mt-1 uppercase">{plan.sub}</p>
+                  <div>
+                    <p className="text-sm font-[900] text-black leading-tight uppercase">{item.title}</p>
+                    <p className="text-xs font-medium text-gray-400 mt-0.5">{item.desc}</p>
                   </div>
                 </div>
-              </button>
-            ))}
+              ))}
+            </div>
           </div>
-
-          <Button className="w-full h-16 rounded-full bg-[#007bff] hover:bg-[#0056b3] text-lg font-[900] text-white shadow-xl shadow-blue-100 uppercase tracking-tight transition-all active:scale-[0.98]">
-            Obter meu plano
-          </Button>
         </section>
 
         <section className="space-y-16">
@@ -238,6 +234,39 @@ export default function CheckoutPage() {
                  </div>
                ))}
             </div>
+          </div>
+
+          <div className="space-y-8 bg-white rounded-[2rem] p-8 border border-gray-100">
+            <h3 className="text-2xl font-[900] text-black text-center uppercase italic flex items-center justify-center gap-3">
+              <HelpCircle className="w-7 h-7 text-[#007bff]" />
+              Dúvidas Frequentes
+            </h3>
+            <Accordion type="single" collapsible className="w-full">
+              <AccordionItem value="item-1" className="border-gray-100">
+                <AccordionTrigger className="text-left font-bold text-black uppercase text-sm">Como recebo meu plano?</AccordionTrigger>
+                <AccordionContent className="text-gray-500 font-medium">
+                  Imediatamente após a confirmação do pagamento, você receberá o acesso ao seu plano personalizado diretamente no seu e-mail e através do link de confirmação.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="item-2" className="border-gray-100">
+                <AccordionTrigger className="text-left font-bold text-black uppercase text-sm">Preciso de equipamentos?</AccordionTrigger>
+                <AccordionContent className="text-gray-500 font-medium">
+                  Não! O fitly. foca em calistenia (peso do corpo), o que significa que você pode treinar em qualquer lugar, a qualquer hora.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="item-3" className="border-gray-100">
+                <AccordionTrigger className="text-left font-bold text-black uppercase text-sm">Serve para iniciantes?</AccordionTrigger>
+                <AccordionContent className="text-gray-500 font-medium">
+                  Com certeza. Nossa IA adapta o nível dos exercícios com base no seu perfil atual para garantir que você evolua com segurança.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="item-4" className="border-gray-100">
+                <AccordionTrigger className="text-left font-bold text-black uppercase text-sm">Tem garantia?</AccordionTrigger>
+                <AccordionContent className="text-gray-500 font-medium">
+                  Sim! Oferecemos uma garantia de satisfação de 30 dias. Se não estiver satisfeito, devolvemos seu investimento.
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
           </div>
 
           <div className="space-y-6">
@@ -272,10 +301,14 @@ export default function CheckoutPage() {
         </footer>
       </main>
 
-      <div className="fixed bottom-0 left-0 right-0 p-4 bg-white/80 backdrop-blur-xl border-t border-gray-100 z-[60] flex justify-center lg:hidden">
-        <Button className="w-full max-w-md h-16 rounded-full bg-[#007bff] hover:bg-[#0056b3] text-lg font-[900] text-white shadow-xl shadow-blue-100 uppercase tracking-tight">
-          Obter meu plano
+      <div className="fixed bottom-0 left-0 right-0 p-4 bg-white/80 backdrop-blur-xl border-t border-gray-100 z-[60] flex flex-col items-center gap-2 lg:hidden">
+        <Button 
+          onClick={handleCheckout}
+          className="w-full max-w-md h-16 rounded-full bg-[#007bff] hover:bg-[#0056b3] text-lg font-[900] text-white shadow-xl shadow-blue-100 uppercase tracking-tight"
+        >
+          Obter meu plano agora
         </Button>
+        <p className="text-[10px] font-bold text-[#007bff] uppercase tracking-widest">Apenas R$ 19,90 hoje</p>
       </div>
     </div>
   );
