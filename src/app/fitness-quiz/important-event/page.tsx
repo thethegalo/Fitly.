@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -30,12 +31,10 @@ export default function ImportantEventPage() {
 
   return (
     <div className="min-h-screen bg-[#f8f9fa] flex flex-col font-['Montserrat']">
-      {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
-        <div className="w-[94%] h-full bg-[#007bff] transition-all duration-500" />
+        <div className="w-[92%] h-full bg-[#007bff] transition-all duration-500" />
       </div>
 
-      {/* Header */}
       <header className="px-4 h-16 flex items-center justify-between bg-white border-b border-gray-100">
         <button 
           onClick={() => router.back()}
@@ -49,7 +48,6 @@ export default function ImportantEventPage() {
         <div className="w-10" />
       </header>
 
-      {/* Main Content */}
       <main className="flex-1 flex flex-col items-center px-6 pt-10 pb-24">
         <div className="w-full max-w-md text-left">
           <h2 className="text-[28px] font-[900] mb-4 text-black leading-tight">

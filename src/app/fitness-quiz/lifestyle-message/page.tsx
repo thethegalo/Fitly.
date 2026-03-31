@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
@@ -15,7 +16,7 @@ export default function LifestyleMessagePage() {
   return (
     <div className="min-h-screen bg-white flex flex-col font-['Montserrat']">
       <div className="w-full h-1 bg-gray-100">
-        <div className="w-[90%] h-full bg-[#007bff] transition-all duration-500" />
+        <div className="w-[89%] h-full bg-[#007bff] transition-all duration-500" />
       </div>
 
       <header className="px-4 h-16 flex items-center justify-between bg-white">
@@ -28,7 +29,7 @@ export default function LifestyleMessagePage() {
 
       <main className="flex-1 flex flex-col items-center px-8 pt-10 text-center">
         <div className="max-w-md w-full">
-          <h2 className="text-[26px] font-[900] leading-tight mb-16 text-black">O fitly. irá ajudá-lo a levar uma vida <span className="text-[#007bff]">mais saudável e feliz</span></h2>
+          <h2 className="text-[26px] font-[900] leading-tight mb-16 text-black">O <span className="text-[#007bff]">fitly.</span> irá ajudá-lo a levar uma vida mais saudável e feliz</h2>
           <div className="relative w-full flex justify-center items-center mb-16">
             <div className="relative">
               <div className="absolute -top-12 -left-12 text-[#007bff]/80 animate-pulse"><Sparkle className="w-10 h-10 fill-current" /></div>

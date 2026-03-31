@@ -1,5 +1,7 @@
+
 "use client";
 
+import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -10,6 +12,7 @@ import { ptBR } from "date-fns/locale";
 export default function PredictionPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const [formattedDate, setFormattedDate] = useState<string | null>(null);
   
   const importantEventId = searchParams.get("importantEvent") || "other";
   const eventDateId = searchParams.get("eventDate") || "not-sure";
@@ -24,24 +27,26 @@ export default function PredictionPage() {
 
   const imageUrl = eventImageMap[importantEventId] || eventImageMap["other"];
   
-  const calculatePredictionDate = () => {
-    const now = new Date();
-    switch (eventDateId) {
-      case "less-1-month":
-        return addWeeks(now, 3);
-      case "less-3-months":
-        return addMonths(now, 2);
-      case "less-6-months":
-        return addMonths(now, 4);
-      case "more-6-months":
-        return addMonths(now, 8);
-      default:
-        return addMonths(now, 6);
-    }
-  };
+  useEffect(() => {
+    const calculatePredictionDate = () => {
+      const now = new Date();
+      switch (eventDateId) {
+        case "less-1-month":
+          return addWeeks(now, 3);
+        case "less-3-months":
+          return addMonths(now, 2);
+        case "less-6-months":
+          return addMonths(now, 4);
+        case "more-6-months":
+          return addMonths(now, 8);
+        default:
+          return addMonths(now, 6);
+      }
+    };
 
-  const predictionDate = calculatePredictionDate();
-  const formattedDate = format(predictionDate, "dd 'de' MMMM 'de' yyyy", { locale: ptBR });
+    const predictionDate = calculatePredictionDate();
+    setFormattedDate(format(predictionDate, "dd 'de' MMMM 'de' yyyy", { locale: ptBR }));
+  }, [eventDateId]);
 
   const handleContinue = () => {
     router.push(`/fitness-quiz/commitment?${searchParams.toString()}`);
@@ -50,7 +55,7 @@ export default function PredictionPage() {
   return (
     <div className="min-h-screen bg-white flex flex-col font-['Montserrat'] overflow-x-hidden">
       <div className="w-full h-1 bg-gray-100">
-        <div className="w-[97%] h-full bg-[#007bff] transition-all duration-500" />
+        <div className="w-[95%] h-full bg-[#007bff] transition-all duration-500" />
       </div>
       <header className="px-4 h-16 flex items-center justify-between bg-white relative">
         <button 
@@ -67,7 +72,7 @@ export default function PredictionPage() {
 
       <main className="flex-1 flex flex-col items-center px-6 pt-10 pb-24 text-center">
         <div className="max-w-md w-full">
-          <h2 className="text-[28px] font-[900] leading-tight mb-12 text-black px-4">
+          <h2 className="text-[28px] font-[900] leading-tight mb-12 text-black px-4 italic uppercase tracking-tighter">
             Tudo que você precisa em um único plano
           </h2>
 
@@ -82,13 +87,15 @@ export default function PredictionPage() {
             />
           </div>
 
-          <p className="text-[#999] text-[15px] font-medium mb-12 leading-relaxed px-4 text-left">
-            Ótimas notícias! Com base em usuários do fitly. como você, conseguimos prever <span className="text-[#007bff] font-bold">que você atingirá seu objetivo em {formattedDate}.</span>
-          </p>
-
-          <div className="flex justify-center mb-6">
-            <div className="bg-white rounded-lg p-2.5 shadow-md border border-gray-100">
-              <Calendar className="w-5 h-5 text-black" />
+          <div className="text-left px-4 mb-12 space-y-4">
+            <p className="text-[#999] text-[15px] font-medium leading-relaxed">
+              Ótimas notícias! Com base em usuários do <span className="text-black font-black">fitly.</span> como você, conseguimos prever que você atingirá seu objetivo em:
+            </p>
+            <div className="flex items-center gap-3 bg-[#f0f7ff] p-4 rounded-2xl border border-blue-100">
+              <Calendar className="w-6 h-6 text-[#007bff]" />
+              <span className="text-[#007bff] font-black text-lg">
+                {formattedDate || "Calculando..."}
+              </span>
             </div>
           </div>
         </div>

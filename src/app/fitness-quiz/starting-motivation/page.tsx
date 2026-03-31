@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
@@ -22,7 +23,7 @@ export default function StartingMotivationPage() {
   return (
     <div className="min-h-screen bg-[#f8f9fa] flex flex-col font-['Montserrat']">
       <div className="w-full h-1 bg-gray-100">
-        <div className="w-[98%] h-full bg-[#007bff]" />
+        <div className="w-[99.5%] h-full bg-[#007bff] transition-all duration-500" />
       </div>
 
       <header className="px-4 h-16 flex items-center justify-between bg-white border-b border-gray-100">
@@ -41,7 +42,7 @@ export default function StartingMotivationPage() {
       <main className="flex-1 flex flex-col items-center px-6 pt-10">
         <div className="w-full max-w-md">
           <h2 className="text-[28px] font-[900] mb-10 text-left text-black leading-tight">
-            Você se sente motivado(a) para começar?
+            Você se sente motivado(a) para começar no <span className="text-[#007bff]">fitly.</span>?
           </h2>
 
           <div className="space-y-3">

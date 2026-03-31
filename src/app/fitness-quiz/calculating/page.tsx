@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -14,7 +15,7 @@ export default function CalculatingPage() {
     "Calculando o seu IMC",
     "Personalizando seu plano",
     "Ajustando intensidade",
-    "Finalizando tudo..."
+    "Finalizando tudo no fitly."
   ];
 
   useEffect(() => {

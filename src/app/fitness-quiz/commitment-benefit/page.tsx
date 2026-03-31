@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
@@ -22,12 +23,10 @@ export default function CommitmentBenefitPage() {
 
   return (
     <div className="min-h-screen bg-white flex flex-col font-['Montserrat']">
-      {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
-        <div className="w-[98%] h-full bg-[#007bff] transition-all duration-500" />
+        <div className="w-[97%] h-full bg-[#007bff] transition-all duration-500" />
       </div>
 
-      {/* Header */}
       <header className="px-4 h-16 flex items-center justify-between">
         <button 
           onClick={() => router.back()}
@@ -41,11 +40,10 @@ export default function CommitmentBenefitPage() {
         <div className="w-10" />
       </header>
 
-      {/* Main Content */}
       <main className="flex-1 flex flex-col items-center px-8 pt-8 text-center">
         <div className="max-w-md w-full">
           <h2 className="text-[28px] font-[900] leading-[1.15] mb-12 text-black px-2 tracking-tight">
-            Comprometer-se por {durationLabel} <span className="text-[#007bff]">aumenta suas chances</span> de alcançar resultados visíveis
+            Comprometer-se por {durationLabel} <span className="text-[#007bff]">aumenta suas chances</span> de alcançar resultados visíveis no <span className="text-black font-black">fitly.</span>
           </h2>
 
           <div className="relative w-full aspect-square max-w-[280px] mx-auto mb-12 flex justify-center items-center">
@@ -62,11 +60,10 @@ export default function CommitmentBenefitPage() {
           </div>
 
           <p className="text-[17px] font-medium text-black leading-relaxed px-4 mb-10">
-            Certifique-se de continuar assim e você criará hábitos saudáveis que durarão a vida toda.
+            Certifique-se de continuar assim e você criará hábitos saudáveis que durarão a vida toda com o suporte do <span className="font-bold">fitly.</span>
           </p>
         </div>
 
-        {/* Footer Button */}
         <div className="mt-auto w-full max-w-md pb-12 px-6">
           <Button 
             onClick={handleContinue}

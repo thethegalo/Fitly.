@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect, use } from "react";
@@ -9,6 +10,11 @@ import { Check, X, ArrowRight, RotateCcw, Home, Sparkles, Trophy } from "lucide-
 import { Quiz, Question } from "@/lib/types";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
+import Link from "next/link";
+
+export async function generateStaticParams() {
+  return [];
+}
 
 export default function ParticipantQuizPage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = use(params);
@@ -82,11 +88,11 @@ export default function ParticipantQuizPage({ params }: { params: Promise<{ id: 
 
   if (quiz.questions.length === 0) {
     return (
-      <div className="max-w-2xl mx-auto px-4 py-20 text-center">
-        <h1 className="text-3xl font-bold mb-4">Empty Quiz</h1>
-        <p className="text-muted-foreground mb-8">This quiz doesn't have any questions yet.</p>
-        <Button asChild className="rounded-full px-8">
-          <Link href="/">Back Home</Link>
+      <div className="max-w-2xl mx-auto px-4 py-20 text-center font-['Montserrat']">
+        <h1 className="text-3xl font-black text-black mb-4">Quiz Vazio</h1>
+        <p className="text-gray-400 font-bold mb-8">Este quiz do fitly. ainda não possui perguntas.</p>
+        <Button asChild className="rounded-full px-8 bg-[#007bff] font-bold">
+          <Link href="/">Voltar para o Início</Link>
         </Button>
       </div>
     );
@@ -95,44 +101,34 @@ export default function ParticipantQuizPage({ params }: { params: Promise<{ id: 
   if (isFinished) {
     const percentage = Math.round((results.score / quiz.questions.length) * 100);
     return (
-      <div className="max-w-2xl mx-auto px-4 py-12">
-        <Card className="border-none shadow-lg text-center overflow-hidden">
-          <div className="bg-primary py-12 px-6 text-primary-foreground relative">
-            <Trophy className="w-16 h-16 mx-auto mb-4 text-yellow-400" />
-            <h2 className="text-4xl font-bold mb-2">Quiz Completed!</h2>
-            <p className="opacity-90">Great job on finishing the "{quiz.title}" quiz.</p>
-            <div className="absolute top-0 right-0 p-8 opacity-10">
-              <Sparkles className="w-32 h-32" />
-            </div>
+      <div className="max-w-2xl mx-auto px-4 py-12 font-['Montserrat']">
+        <Card className="border-none shadow-2xl rounded-[2.5rem] text-center overflow-hidden">
+          <div className="bg-[#007bff] py-16 px-6 text-white relative">
+            <Trophy className="w-20 h-20 mx-auto mb-6 text-white" strokeWidth={1.5} />
+            <h2 className="text-4xl font-black mb-2 uppercase tracking-tighter italic">Quiz Concluído!</h2>
+            <p className="font-bold opacity-80 uppercase tracking-widest text-xs">Excelente trabalho no fitly.</p>
           </div>
-          <CardContent className="pt-10 pb-10 space-y-8">
-            <div className="flex justify-center gap-12">
+          <CardContent className="pt-12 pb-12 space-y-10">
+            <div className="flex justify-center gap-16">
               <div className="text-center">
-                <div className="text-5xl font-bold text-primary mb-1">{results.score}</div>
-                <div className="text-sm text-muted-foreground uppercase tracking-widest">Score</div>
+                <div className="text-6xl font-black text-black mb-1">{results.score}</div>
+                <div className="text-[10px] text-gray-400 font-black uppercase tracking-[0.3em]">Pontos</div>
               </div>
               <div className="text-center">
-                <div className="text-5xl font-bold text-accent mb-1">{percentage}%</div>
-                <div className="text-sm text-muted-foreground uppercase tracking-widest">Accuracy</div>
+                <div className="text-6xl font-black text-[#007bff] mb-1">{percentage}%</div>
+                <div className="text-[10px] text-gray-400 font-black uppercase tracking-[0.3em]">Precisão</div>
               </div>
             </div>
 
-            <div className="max-w-sm mx-auto h-3 bg-muted rounded-full overflow-hidden">
-              <div 
-                className="h-full bg-accent transition-all duration-1000" 
-                style={{ width: `${percentage}%` }}
-              />
-            </div>
-
-            <div className="pt-6 flex flex-col sm:flex-row gap-4 justify-center">
-              <Button onClick={handleRestart} variant="outline" className="rounded-full px-8">
-                <RotateCcw className="w-4 h-4 mr-2" />
-                Try Again
+            <div className="pt-8 flex flex-col sm:flex-row gap-4 justify-center">
+              <Button onClick={handleRestart} variant="outline" className="rounded-full h-16 px-10 font-black border-black text-black hover:bg-black hover:text-white transition-all">
+                <RotateCcw className="w-5 h-5 mr-2" />
+                Tentar Novamente
               </Button>
-              <Button asChild className="bg-accent hover:bg-accent/90 rounded-full px-8">
+              <Button asChild className="bg-[#007bff] hover:bg-[#0056b3] rounded-full h-16 px-10 font-black text-white shadow-xl shadow-blue-100 uppercase tracking-tight">
                 <Link href="/">
-                  <Home className="w-4 h-4 mr-2" />
-                  Return Home
+                  <Home className="w-5 h-5 mr-2" />
+                  Ir para Home
                 </Link>
               </Button>
             </div>
@@ -143,50 +139,55 @@ export default function ParticipantQuizPage({ params }: { params: Promise<{ id: 
   }
 
   const currentQuestion = quiz.questions[currentQuestionIndex];
-  const progress = ((currentQuestionIndex) / quiz.questions.length) * 100;
+  const progress = ((currentQuestionIndex + 1) / quiz.questions.length) * 100;
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-12">
-      <div className="mb-8 space-y-4">
+    <div className="max-w-3xl mx-auto px-4 py-12 font-['Montserrat']">
+      <div className="mb-12 space-y-6">
         <div className="flex justify-between items-end">
-          <div>
-            <Badge variant="outline" className="text-primary border-primary/20 mb-2">
-              Question {currentQuestionIndex + 1} of {quiz.questions.length}
-            </Badge>
-            <h1 className="text-2xl font-bold text-primary">{quiz.title}</h1>
+          <div className="space-y-2">
+            <div className="inline-flex bg-[#f0f7ff] text-[#007bff] px-4 py-1.5 rounded-full text-[11px] font-black uppercase tracking-wider">
+              Pergunta {currentQuestionIndex + 1} de {quiz.questions.length}
+            </div>
+            <h1 className="text-3xl font-black text-black tracking-tighter uppercase italic">{quiz.title}</h1>
           </div>
-          <div className="text-sm font-medium text-muted-foreground">
-            {Math.round(progress)}% Complete
+          <div className="text-xs font-black text-gray-300 uppercase tracking-widest">
+            {Math.round(progress)}% Concluído
           </div>
         </div>
-        <Progress value={progress} className="h-2 bg-muted" />
+        <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden">
+          <div 
+            className="h-full bg-[#007bff] transition-all duration-500 ease-out" 
+            style={{ width: `${progress}%` }}
+          />
+        </div>
       </div>
 
-      <Card className="border-none shadow-sm overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-500">
-        <CardHeader className="pb-8 pt-10 px-10">
-          <CardTitle className="text-2xl text-center leading-relaxed">
+      <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden animate-in fade-in slide-in-from-bottom-6 duration-700 bg-white">
+        <CardHeader className="pb-10 pt-12 px-10">
+          <CardTitle className="text-2xl sm:text-3xl text-black font-black text-center leading-[1.15] tracking-tight">
             {currentQuestion.text}
           </CardTitle>
         </CardHeader>
-        <CardContent className="px-10 pb-10 space-y-4">
-          <div className="grid grid-cols-1 gap-3">
+        <CardContent className="px-10 pb-12 space-y-4">
+          <div className="grid grid-cols-1 gap-4">
             {currentQuestion.options.map((option, idx) => {
               const isSelected = selectedAnswer === option;
               const isCorrect = option === currentQuestion.correctAnswer;
               
-              let buttonClass = "justify-start text-left h-auto py-4 px-6 text-base rounded-xl transition-all border-2 ";
+              let buttonClass = "w-full flex items-center h-20 px-8 text-left text-lg font-bold rounded-2xl transition-all border-2 active:scale-[0.98] ";
               
               if (!isSubmitted) {
                 buttonClass += isSelected 
-                  ? "bg-accent/5 border-accent text-accent" 
-                  : "bg-white border-transparent hover:border-muted-foreground/30";
+                  ? "bg-white border-[#007bff] text-black shadow-lg shadow-blue-50" 
+                  : "bg-gray-50 border-transparent hover:border-gray-100 text-gray-700";
               } else {
                 if (isCorrect) {
-                  buttonClass += "bg-green-50 border-green-500 text-green-700";
+                  buttonClass += "bg-[#f0fdf4] border-green-500 text-green-700";
                 } else if (isSelected && !isCorrect) {
-                  buttonClass += "bg-red-50 border-red-500 text-red-700";
+                  buttonClass += "bg-[#fef2f2] border-red-500 text-red-700";
                 } else {
-                  buttonClass += "bg-white border-transparent opacity-50";
+                  buttonClass += "bg-white border-transparent opacity-40";
                 }
               }
 
@@ -197,54 +198,52 @@ export default function ParticipantQuizPage({ params }: { params: Promise<{ id: 
                   disabled={isSubmitted}
                   className={buttonClass}
                 >
-                  <div className="flex items-center w-full">
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center mr-4 shrink-0 text-sm font-bold ${
-                      isSelected ? 'bg-accent text-white' : 'bg-muted text-muted-foreground'
-                    } ${isSubmitted && isCorrect ? 'bg-green-500 text-white' : ''} ${isSubmitted && isSelected && !isCorrect ? 'bg-red-500 text-white' : ''}`}>
-                      {String.fromCharCode(65 + idx)}
-                    </div>
-                    <span className="flex-1">{option}</span>
-                    {isSubmitted && isCorrect && <Check className="w-5 h-5 ml-2" />}
-                    {isSubmitted && isSelected && !isCorrect && <X className="w-5 h-5 ml-2" />}
+                  <div className={`w-10 h-10 rounded-full flex items-center justify-center mr-6 shrink-0 text-sm font-black transition-colors ${
+                    isSelected ? 'bg-[#007bff] text-white' : 'bg-white text-gray-400 border border-gray-100'
+                  } ${isSubmitted && isCorrect ? 'bg-green-500 text-white' : ''} ${isSubmitted && isSelected && !isCorrect ? 'bg-red-500 text-white' : ''}`}>
+                    {String.fromCharCode(65 + idx)}
                   </div>
+                  <span className="flex-1 leading-tight">{option}</span>
+                  {isSubmitted && isCorrect && <Check className="w-6 h-6 ml-4 text-green-600 shrink-0" />}
+                  {isSubmitted && isSelected && !isCorrect && <X className="w-6 h-6 ml-4 text-red-600 shrink-0" />}
                 </button>
               );
             })}
           </div>
 
           {isSubmitted && currentQuestion.explanation && (
-            <div className="mt-6 p-6 bg-primary/5 rounded-xl border-l-4 border-primary animate-in fade-in slide-in-from-left-4">
-              <h4 className="font-bold text-primary mb-1 flex items-center gap-2">
-                <Sparkles className="w-4 h-4" />
-                Expert Insight
+            <div className="mt-8 p-8 bg-[#f0f7ff] rounded-3xl border border-blue-100 animate-in fade-in slide-in-from-top-4 duration-500">
+              <h4 className="font-black text-[#007bff] mb-2 flex items-center gap-2 text-xs uppercase tracking-widest">
+                <Sparkles className="w-4 h-4 fill-[#007bff]" />
+                Explicação fitly.
               </h4>
-              <p className="text-sm text-muted-foreground leading-relaxed">
+              <p className="text-base text-gray-700 font-medium leading-relaxed italic">
                 {currentQuestion.explanation}
               </p>
             </div>
           )}
         </CardContent>
-        <CardFooter className="bg-muted/30 p-6 flex justify-end">
+        <CardFooter className="bg-gray-50/50 p-8 flex justify-end">
           {!isSubmitted ? (
             <Button 
               onClick={handleSubmitQuestion} 
               disabled={!selectedAnswer}
-              className="bg-accent hover:bg-accent/90 rounded-full px-10"
+              className="bg-[#007bff] hover:bg-[#0056b3] rounded-full h-16 px-12 font-black text-white text-lg shadow-xl shadow-blue-100 uppercase tracking-tight transition-all active:scale-[0.98]"
             >
-              Confirm Answer
+              Confirmar
             </Button>
           ) : (
             <Button 
               onClick={handleNextQuestion}
-              className="bg-primary hover:bg-primary/90 rounded-full px-10"
+              className="bg-black hover:bg-gray-900 rounded-full h-16 px-12 font-black text-white text-lg uppercase tracking-tight transition-all active:scale-[0.98]"
             >
               {currentQuestionIndex < quiz.questions.length - 1 ? (
                 <>
-                  Next Question
-                  <ArrowRight className="w-4 h-4 ml-2" />
+                  Próxima
+                  <ArrowRight className="w-5 h-5 ml-2" />
                 </>
               ) : (
-                "Finish Quiz"
+                "Finalizar"
               )}
             </Button>
           )}
@@ -253,5 +252,3 @@ export default function ParticipantQuizPage({ params }: { params: Promise<{ id: 
     </div>
   );
 }
-
-import Link from "next/link";
