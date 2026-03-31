@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -45,7 +46,7 @@ export default function CheckoutPage() {
 
       <main className="flex-1 max-w-xl mx-auto w-full px-4 pt-8 space-y-12">
         {/* Comparativo Antes/Depois */}
-        <section className="bg-white rounded-[2.5rem] p-6 shadow-sm border border-gray-50 overflow-hidden">
+        <section className="bg-white rounded-[2.5rem] p-6 shadow-sm border border-gray-100 overflow-hidden">
           <div className="flex gap-4">
             <div className="flex-1 space-y-4 text-black text-center">
               <div className="font-[900] text-lg uppercase italic tracking-tight">Agora</div>
