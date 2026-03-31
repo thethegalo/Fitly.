@@ -5,16 +5,10 @@ import { useState, useEffect, use } from "react";
 import { useRouter } from "next/navigation";
 import { useQuizStore } from "@/hooks/use-quiz-store";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Check, X, ArrowRight, RotateCcw, Home, Sparkles, Trophy } from "lucide-react";
-import { Quiz, Question } from "@/lib/types";
-import { Progress } from "@/components/ui/progress";
-import { Badge } from "@/components/ui/badge";
+import { Quiz } from "@/lib/types";
 import Link from "next/link";
-
-export async function generateStaticParams() {
-  return [];
-}
 
 export default function ParticipantQuizPage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = use(params);

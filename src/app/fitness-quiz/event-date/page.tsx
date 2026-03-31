@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -32,7 +33,7 @@ export default function EventDatePage() {
     <div className="min-h-screen bg-[#f8f9fa] flex flex-col font-['Montserrat']">
       {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
-        <div className="w-[96%] h-full bg-[#007bff] transition-all duration-500" />
+        <div className="w-[94%] h-full bg-[#007bff] transition-all duration-500" />
       </div>
 
       {/* Header */}

@@ -12,6 +12,7 @@ import { ptBR } from "date-fns/locale";
 export default function PredictionPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const [mounted, setMounted] = useState(false);
   const [formattedDate, setFormattedDate] = useState<string | null>(null);
   
   const importantEventId = searchParams.get("importantEvent") || "other";
@@ -28,6 +29,7 @@ export default function PredictionPage() {
   const imageUrl = eventImageMap[importantEventId] || eventImageMap["other"];
   
   useEffect(() => {
+    setMounted(true);
     const calculatePredictionDate = () => {
       const now = new Date();
       switch (eventDateId) {
@@ -52,10 +54,12 @@ export default function PredictionPage() {
     router.push(`/fitness-quiz/commitment?${searchParams.toString()}`);
   };
 
+  if (!mounted) return null;
+
   return (
     <div className="min-h-screen bg-white flex flex-col font-['Montserrat'] overflow-x-hidden">
       <div className="w-full h-1 bg-gray-100">
-        <div className="w-[95%] h-full bg-[#007bff] transition-all duration-500" />
+        <div className="w-[96%] h-full bg-[#007bff] transition-all duration-500" />
       </div>
       <header className="px-4 h-16 flex items-center justify-between bg-white relative">
         <button 

@@ -23,7 +23,7 @@ export default function CommitmentSelectionPage() {
   return (
     <div className="min-h-screen bg-[#f8f9fa] flex flex-col font-['Montserrat']">
       <div className="w-full h-1 bg-gray-100">
-        <div className="w-[96%] h-full bg-[#007bff] transition-all duration-500" />
+        <div className="w-[97%] h-full bg-[#007bff] transition-all duration-500" />
       </div>
 
       <header className="px-4 h-16 flex items-center justify-between bg-white border-b border-gray-100">

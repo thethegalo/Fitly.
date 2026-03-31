@@ -7,16 +7,12 @@ import { useQuizStore } from "@/hooks/use-quiz-store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
-import { Plus, Trash2, Save, ArrowLeft, Check, AlertCircle } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Plus, Trash2, Save, ArrowLeft, Check } from "lucide-react";
 import { v4 as uuidv4 } from "uuid";
 import { Question, Quiz } from "@/lib/types";
 import { useToast } from "@/hooks/use-toast";
 import { Badge } from "@/components/ui/badge";
-
-export async function generateStaticParams() {
-  return [];
-}
 
 export default function QuizEditorPage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = use(params);
@@ -43,7 +39,7 @@ export default function QuizEditorPage({ params }: { params: Promise<{ id: strin
       updateQuiz(quiz);
       toast({
         title: "Quiz Salvo",
-        description: "Todas as alterações foram salvas com sucesso."
+        description: "Todas as alterações foram salvas com sucesso no fitly."
       });
     }
   };

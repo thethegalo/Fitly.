@@ -1,5 +1,7 @@
+
 "use client";
 
+import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -9,6 +11,7 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 export default function ResultsPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const [mounted, setMounted] = useState(false);
   
   const gender = searchParams.get("gender") || "male";
   const goalId = searchParams.get("goal") || "gain-muscle";
@@ -16,6 +19,10 @@ export default function ResultsPage() {
   const levelId = searchParams.get("fitnessLevel") || "good";
   const commitment = searchParams.get("commitment") || "three-months";
   const weight = searchParams.get("weight") || "80";
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const goalLabels: Record<string, string> = {
     "gain-muscle": gender === "female" ? "Fique tonificada" : "Ganhar músculo",
@@ -52,6 +59,8 @@ export default function ResultsPage() {
     { icon: Dumbbell, label: levelLabels[levelId], sub: "Nível" },
     { icon: Scale, label: `${weight} kg`, sub: "Desejado" },
   ];
+
+  if (!mounted) return null;
 
   return (
     <div className="min-h-screen bg-white flex flex-col font-['Montserrat'] overflow-x-hidden">
