@@ -52,15 +52,13 @@ export default function CalculatingPage() {
   const offset = circumference - (progress / 100) * circumference;
 
   return (
-    <div className="min-h-screen bg-[#f8f9fa] flex flex-col font-['Montserrat']">
-      {/* Header */}
+    <div className="min-h-screen bg-white flex flex-col font-['Montserrat']">
       <header className="px-4 h-16 flex items-center justify-center bg-white border-b border-gray-100">
-        <h1 className="text-2xl font-[900] tracking-tighter">
-          Flivy.
+        <h1 className="text-2xl font-[900] tracking-tighter text-black">
+          fitly.
         </h1>
       </header>
 
-      {/* Main Content */}
       <main className="flex-1 flex flex-col items-center justify-center px-6 pb-20">
         <div className="relative flex items-center justify-center mb-16">
           <svg className="w-48 h-48 transform -rotate-90">

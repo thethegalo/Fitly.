@@ -21,12 +21,10 @@ export default function StartingMotivationPage() {
 
   return (
     <div className="min-h-screen bg-[#f8f9fa] flex flex-col font-['Montserrat']">
-      {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
         <div className="w-[98%] h-full bg-[#007bff]" />
       </div>
 
-      {/* Header */}
       <header className="px-4 h-16 flex items-center justify-between bg-white border-b border-gray-100">
         <button 
           onClick={() => router.back()}
@@ -34,13 +32,12 @@ export default function StartingMotivationPage() {
         >
           <ArrowLeft className="w-5 h-5 text-gray-600" />
         </button>
-        <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2">
+        <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2 text-black">
           fitly.
         </h1>
         <div className="w-10" />
       </header>
 
-      {/* Main Content */}
       <main className="flex-1 flex flex-col items-center px-6 pt-10">
         <div className="w-full max-w-md">
           <h2 className="text-[28px] font-[900] mb-10 text-left text-black leading-tight">

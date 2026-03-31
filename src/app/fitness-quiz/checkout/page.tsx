@@ -6,7 +6,6 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Check, Star, Zap, Clock, Dumbbell, ShieldCheck, MessageCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 
 export default function CheckoutPage() {
@@ -32,6 +31,7 @@ export default function CheckoutPage() {
 
   const isFemale = gender === "female";
   
+  // Imagens oficiais solicitadas para o feminino e masculino
   const nowImage = isFemale 
     ? "https://join.gofitify.com/images/subscription/goal-body/paywall_comparison_before_midsized_f_01.webp"
     : "https://join.gofitify.com/images/subscription/goal-body/paywall_comparison_before_bigger_m_01@2x.webp";

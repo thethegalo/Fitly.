@@ -41,12 +41,10 @@ export default function GoalSelectionPage() {
 
   return (
     <div className="min-h-screen bg-white flex flex-col font-['Montserrat'] overflow-x-hidden">
-      {/* Progress Bar */}
       <div className="w-full h-1 bg-gray-100">
-        <div className="w-[14%] h-full bg-[#007bff] transition-all duration-500" />
+        <div className="w-[20%] h-full bg-[#007bff] transition-all duration-500" />
       </div>
 
-      {/* Header */}
       <header className="px-4 h-16 flex items-center justify-between sticky top-0 bg-white z-10">
         <button 
           onClick={() => router.back()}
@@ -54,13 +52,12 @@ export default function GoalSelectionPage() {
         >
           <ArrowLeft className="w-5 h-5 text-gray-600" />
         </button>
-        <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2">
+        <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2 text-black">
           fitly.
         </h1>
         <div className="w-10" />
       </header>
 
-      {/* Main Content */}
       <main className="flex-1 flex flex-col items-center px-6 pt-10">
         <h2 className="text-[28px] font-[900] mb-12 text-center text-black leading-tight px-4">
           Qual é o seu objetivo?

@@ -10,7 +10,6 @@ export default function WorkoutDaysPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   
-  // Recomendação inicial: Seg, Qua, Sex (3 dias)
   const [selectedDays, setSelectedDays] = useState<string[]>(["seg", "qua", "sex"]);
   const [todayIdx, setTodayIdx] = useState<number>(-1);
 
@@ -25,10 +24,8 @@ export default function WorkoutDaysPage() {
   ];
 
   useEffect(() => {
-    // Determinar o dia da semana atual (0 = Dom, 1 = Seg...)
     const now = new Date();
     let day = now.getDay();
-    // Ajustar para Seg=0...Dom=6
     const adjustedIdx = day === 0 ? 6 : day - 1;
     setTodayIdx(adjustedIdx);
   }, []);
@@ -47,12 +44,10 @@ export default function WorkoutDaysPage() {
 
   return (
     <div className="min-h-screen bg-[#f8f9fa] flex flex-col font-['Montserrat'] overflow-x-hidden">
-      {/* Progress Bar fitly. */}
       <div className="w-full h-1 bg-gray-100">
-        <div className="w-[99%] h-full bg-[#007bff] transition-all duration-500" />
+        <div className="w-[100%] h-full bg-[#007bff] transition-all duration-500" />
       </div>
 
-      {/* Header fitly. */}
       <header className="px-4 h-16 flex items-center justify-between bg-white border-b border-gray-100">
         <button 
           onClick={() => router.back()}
@@ -60,13 +55,12 @@ export default function WorkoutDaysPage() {
         >
           <ArrowLeft className="w-5 h-5 text-gray-600" />
         </button>
-        <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2">
+        <h1 className="text-2xl font-[900] tracking-tighter absolute left-1/2 -translate-x-1/2 text-black">
           fitly.
         </h1>
         <div className="w-10" />
       </header>
 
-      {/* Main Content fitly. */}
       <main className="flex-1 flex flex-col items-center px-6 pt-10 pb-24">
         <div className="w-full max-w-md text-left">
           <h2 className="text-[28px] font-[900] mb-4 text-black leading-tight">
@@ -120,7 +114,6 @@ export default function WorkoutDaysPage() {
           </div>
         </div>
 
-        {/* Footer Button fitly. */}
         <div className="fixed bottom-0 left-0 right-0 bg-[#f8f9fa]/80 backdrop-blur-md px-6 pb-10 pt-4 flex justify-center border-t border-gray-100/50">
           <div className="w-full max-w-md">
             <Button 
