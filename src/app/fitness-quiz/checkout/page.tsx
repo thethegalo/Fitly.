@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -33,7 +32,6 @@ export default function CheckoutPage() {
 
   const isFemale = gender === "female";
   
-  // Imagens DEFINITIVAS com fallback para segurança
   const nowImage = isFemale 
     ? "https://join.gofitify.com/images/subscription/goal-body/paywall_comparison_before_midsized_f_01.webp"
     : "https://join.gofitify.com/images/subscription/goal-body/paywall_comparison_before_bigger_m_01@2x.webp";
@@ -42,8 +40,8 @@ export default function CheckoutPage() {
     ? "https://join.gofitify.com/images/subscription/goal-body/paywall_comparison_after_curvy_f_01@2x.webp"
     : "https://join.gofitify.com/images/subscription/goal-body/paywall_comparison_after_extra_bulky_m_01@2x.webp";
 
-  const badgeImage = PlaceHolderImages.find(img => img.id === "guarantee-badge")?.imageUrl;
-  const featuredImage = PlaceHolderImages.find(img => img.id === "featured-in")?.imageUrl;
+  const badgeImage = "https://join.gofitify.com/images/subscription/money-back/money_back.svg";
+  const featuredImage = "https://join.gofitify.com/images/subscription/featured_in_dark.webp";
 
   const plans = [
     { id: "1-week", label: "Plano de 1 semana", price: "R$ 4,38", oldPrice: "R$ 11,20", discount: "61% DE DESCONTO", sub: "por dia" },
@@ -54,17 +52,17 @@ export default function CheckoutPage() {
   const testimonials = [
     {
       name: "Maria Elisa G.",
-      photo: PlaceHolderImages.find(img => img.id === "testimonial-1")?.imageUrl,
+      photo: "https://i.pinimg.com/564x/6b/8b/50/6b8b503e0f33b09bd9f39e38e2e4a28a.jpg",
       text: "Eu amo o aplicativo! Tenho 54 anos e consigo fazer todos os exercícios. Sempre fiz academia, mas, com a idade, este é o primeiro aplicativo perfeito e feito conforme o nosso perfil. Parabéns."
     },
     {
       name: "Marcos M.",
-      photo: PlaceHolderImages.find(img => img.id === "testimonial-2")?.imageUrl,
+      photo: "https://media.licdn.com/dms/image/v2/C4D03AQEupUcQKb6Xyw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1638273030767?e=2147483647&v=beta&t=9nC78fBeVqhuLM_LAeZO0RVRnWCpBJxS_EJ529oXDmE",
       text: "Excelente. Eu que tenho uma rotina corrida e não gosto de ir para academia estou adorando, pois consigo me exercitar facilmente em casa com exercícios rápidos e adequados para o meu ritmo e idade."
     },
     {
       name: "Fernando V.",
-      photo: PlaceHolderImages.find(img => img.id === "testimonial-3")?.imageUrl,
+      photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cGVzc29hcyUyMGFsZWF0JUMzJUIzcmlhc3xlbnwwfHwwfHx8MA%3D%3D",
       text: "Muito bom esse app!! Ele planeja treino de acordo com sua necessidade. Como sou sedentária fiz treino inicial leve com 20 min. Foi ótimo!! Fiquei dolorida meu dia já começou animado você já tá começando, isso dá vontade de seguir em frente!!"
     }
   ];
@@ -79,7 +77,6 @@ export default function CheckoutPage() {
       </header>
 
       <main className="flex-1 max-w-xl mx-auto w-full px-4 pt-8 space-y-12">
-        {/* Comparativo */}
         <section className="bg-white rounded-[2.5rem] p-6 shadow-[0_15px_50px_rgba(0,0,0,0.04)] border border-gray-50 overflow-hidden">
           <div className="flex gap-4">
             <div className="flex-1 space-y-4">
@@ -152,7 +149,6 @@ export default function CheckoutPage() {
           </div>
         </section>
 
-        {/* Oferta */}
         <section className="space-y-6 w-full max-w-md mx-auto">
           <h2 className="text-[28px] font-[900] leading-[1.1] text-black text-center uppercase italic tracking-tighter">
             O SEU PLANO DE TREINO PERSONALIZADO ESTÁ PRONTO!
@@ -220,7 +216,6 @@ export default function CheckoutPage() {
           </Button>
         </section>
 
-        {/* Destaques */}
         <section className="space-y-16">
           <div className="space-y-10">
             <h3 className="text-2xl font-[900] text-black text-center uppercase italic tracking-tight">Destaques do plano</h3>
@@ -248,9 +243,7 @@ export default function CheckoutPage() {
           <div className="space-y-6">
             <h3 className="text-[11px] font-[900] text-gray-300 text-center uppercase tracking-[0.4em]">Como visto em</h3>
             <div className="relative w-full h-16 opacity-30 grayscale flex items-center justify-center">
-              {featuredImage && (
-                <Image src={featuredImage} alt="Featured in" fill className="object-contain" unoptimized={true} />
-              )}
+              <Image src={featuredImage} alt="Featured in" fill className="object-contain" unoptimized={true} />
             </div>
           </div>
 
@@ -263,9 +256,7 @@ export default function CheckoutPage() {
 
           <div className="bg-white rounded-[3rem] p-10 text-center space-y-6 border border-gray-100 shadow-xl shadow-gray-50/50 relative overflow-hidden">
             <div className="relative w-32 h-32 mx-auto z-10 mb-2">
-              {badgeImage && (
-                <Image src={badgeImage} alt="Garantia" fill className="object-contain" unoptimized={true} />
-              )}
+              <Image src={badgeImage} alt="Garantia" fill className="object-contain" unoptimized={true} />
             </div>
             <div className="space-y-4 relative z-10 text-black">
               <h3 className="text-2xl font-[900] uppercase italic tracking-tighter">Garantia de reembolso de 30 dias</h3>
